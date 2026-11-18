@@ -19,10 +19,10 @@
   <line x1="770" y1="680" x2="1000" y2="740" />
   <line x1="720" y1="750" x2="1000" y2="740" />
   <line x1="720" y1="820" x2="1000" y2="740" />
-  <line x1="780" y1="890" x2="1000" y2="740" />
+  <line x1="940" y1="845" x2="1000" y2="740" />
   <line x1="1250" y1="720" x2="1000" y2="740" />
   <line x1="1270" y1="790" x2="1000" y2="740" />
-  <line x1="1240" y1="860" x2="1000" y2="740" />
+  <line x1="1060" y1="845" x2="1000" y2="740" />
   <line x1="200" y1="1070" x2="420" y2="1140" />
   <line x1="180" y1="1140" x2="420" y2="1140" />
   <line x1="190" y1="1210" x2="420" y2="1140" />
@@ -92,14 +92,14 @@
   <text x="720" y="755" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">hari</text>
   <ellipse cx="720" cy="820" rx="47.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
   <text x="720" y="825" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">waktu</text>
-  <ellipse cx="780" cy="890" rx="52.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
-  <text x="780" y="895" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">lokasi</text>
+  <ellipse cx="940" cy="845" rx="52.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <text x="940" y="850" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">lokasi</text>
   <ellipse cx="1250" cy="720" rx="67.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
   <text x="1250" y="725" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">sasaran_peserta</text>
   <ellipse cx="1270" cy="790" rx="57.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
   <text x="1270" y="795" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">pelaksana</text>
-  <ellipse cx="1240" cy="860" rx="52.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
-  <text x="1240" y="865" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">status</text>
+  <ellipse cx="1060" cy="845" rx="52.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <text x="1060" y="850" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">status</text>
   <ellipse cx="200" cy="1070" rx="75" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
   <text x="200" y="1075" font-size="13" font-weight="bold" text-decoration="underline" fill="#000000" text-anchor="middle">id_dokumentasi(PK)</text>
   <ellipse cx="180" cy="1140" rx="62.5" ry="22.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
