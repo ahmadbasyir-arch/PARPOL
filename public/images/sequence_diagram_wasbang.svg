@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2425 1065" width="2425" height="1065" style="background:#f8fafc; font-family:'Segoe UI', Roboto, Arial, sans-serif;">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker>
+  <marker id="openArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.5"/></marker>
+</defs>
+<rect x="40" y="12" width="2345" height="36" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5"/>
+<text x="1212.5" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b4372">SISTEM INFORMASI PENGARSIPAN DOKUMENTASI KEGIATAN LUAR BIDANG WASBANG</text>
+<text x="1212.5" y="41" text-anchor="middle" font-size="10" fill="#4b5563">Badan Kesatuan Bangsa dan Politik Kabupaten Tanah Laut — Koleksi Sequence Diagram Alur Sistem Terintegrasi</text>
+<g id="seq_1_login">
+<rect x="40" y="60" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="40" y="60" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="40" y="80" width="560" height="14" fill="#2a6fba"/>
+<text x="320" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 1 Sequence Diagram Login</text>
+<text x="320" y="89" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Login Wasbang</text>
+<circle cx="95" cy="120" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="95" y1="127" x2="95" y2="142" stroke="#000000" stroke-width="1.5"/>
+<line x1="83" y1="132" x2="107" y2="132" stroke="#000000" stroke-width="1.5"/>
+<line x1="95" y1="142" x2="86" y2="156" stroke="#000000" stroke-width="1.5"/>
+<line x1="95" y1="142" x2="104" y2="156" stroke="#000000" stroke-width="1.5"/>
+<text x="95" y="167" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="95" y1="172" x2="95" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="240" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="300" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">AuthController</text>
+<line x1="300" y1="148" x2="300" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="440" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="500" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">um: UserModel</text>
+<line x1="500" y1="148" x2="500" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="294" y="200" width="12" height="190" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="494" y="235" width="12" height="100" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="101" y1="210" x2="294" y2="210" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="117.2" y="196" width="160.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="197.5" y="206" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: login($email, $password)</text>
+<line x1="306" y1="245" x2="494" y2="245" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="296.5" y="231" width="207" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="400" y="241" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: getUserLogin(email dan password)</text>
+<line x1="494" y1="305" x2="306" y2="305" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="282" y="291" width="236" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="400" y="301" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: return &quot;Data user valid &amp; sesi aktif&quot;</text>
+<line x1="294" y1="365" x2="101" y2="365" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="65" y="351" width="265" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="197.5" y="361" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;Redirect ke halaman wasbang index&quot;</text>
+</g>
+<g id="seq_2_logout">
+<rect x="635" y="60" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="635" y="60" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="635" y="80" width="560" height="14" fill="#2a6fba"/>
+<text x="915" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 2 Sequence Diagram Logout</text>
+<text x="915" y="89" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Logout Wasbang</text>
+<circle cx="745" cy="120" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="745" y1="127" x2="745" y2="142" stroke="#000000" stroke-width="1.5"/>
+<line x1="733" y1="132" x2="757" y2="132" stroke="#000000" stroke-width="1.5"/>
+<line x1="745" y1="142" x2="736" y2="156" stroke="#000000" stroke-width="1.5"/>
+<line x1="745" y1="142" x2="754" y2="156" stroke="#000000" stroke-width="1.5"/>
+<text x="745" y="167" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="745" y1="172" x2="745" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="965" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1025" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">AuthController</text>
+<line x1="1025" y1="148" x2="1025" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1019" y="215" width="12" height="170" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="751" y1="235" x2="1019" y2="235" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="851.1" y="221" width="67.8" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="885" y="231" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: logout()</text>
+<line x1="1019" y1="335" x2="751" y2="335" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="775.7" y="321" width="218.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="885" y="331" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: return &quot;Redirect ke halaman login&quot;</text>
+</g>
+<g id="seq_3_tambah">
+<rect x="1230" y="60" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="1230" y="60" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="1230" y="80" width="560" height="14" fill="#2a6fba"/>
+<text x="1510" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 3 Sequence Diagram Tambah Kegiatan</text>
+<text x="1510" y="89" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Tambah Kegiatan Wasbang</text>
+<circle cx="1285" cy="120" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1285" y1="127" x2="1285" y2="142" stroke="#000000" stroke-width="1.5"/>
+<line x1="1273" y1="132" x2="1297" y2="132" stroke="#000000" stroke-width="1.5"/>
+<line x1="1285" y1="142" x2="1276" y2="156" stroke="#000000" stroke-width="1.5"/>
+<line x1="1285" y1="142" x2="1294" y2="156" stroke="#000000" stroke-width="1.5"/>
+<text x="1285" y="167" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="1285" y1="172" x2="1285" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1430" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1490" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="1490" y1="148" x2="1490" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1630" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1690" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">wm: WasbangKegiatan</text>
+<line x1="1690" y1="148" x2="1690" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1484" y="200" width="12" height="210" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="1684" y="240" width="12" height="110" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="1291" y1="210" x2="1484" y2="210" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1362.3" y="196" width="50.4" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1387.5" y="206" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: add()</text>
+<line x1="1496" y1="250" x2="1684" y2="250" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1495.2" y="236" width="189.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1590" y="246" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: insert($dataKegiatan, $media)</text>
+<line x1="1684" y1="315" x2="1496" y2="315" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1486.5" y="301" width="207" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1590" y="311" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: return &quot;view ke halaman wasbang&quot;</text>
+<line x1="1484" y1="380" x2="1291" y2="380" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1255" y="366" width="265" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1387.5" y="376" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;redirect ke halaman wasbang index&quot;</text>
+</g>
+<g id="seq_4_edit">
+<rect x="1825" y="60" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="1825" y="60" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="1825" y="80" width="560" height="14" fill="#2a6fba"/>
+<text x="2105" y="76" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 4 Sequence Diagram Edit Kegiatan</text>
+<text x="2105" y="89" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Edit Kegiatan Wasbang</text>
+<circle cx="1880" cy="120" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1880" y1="127" x2="1880" y2="142" stroke="#000000" stroke-width="1.5"/>
+<line x1="1868" y1="132" x2="1892" y2="132" stroke="#000000" stroke-width="1.5"/>
+<line x1="1880" y1="142" x2="1871" y2="156" stroke="#000000" stroke-width="1.5"/>
+<line x1="1880" y1="142" x2="1889" y2="156" stroke="#000000" stroke-width="1.5"/>
+<text x="1880" y="167" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="1880" y1="172" x2="1880" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="2025" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="2085" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="2085" y1="148" x2="2085" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="2225" y="120" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="2285" y="138" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">wm: WasbangKegiatan</text>
+<line x1="2285" y1="148" x2="2285" y2="490" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="2079" y="185" width="12" height="295" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="2279" y="210" width="12" height="60" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="2279" y="355" width="12" height="65" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="1886" y1="195" x2="2079" y2="195" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1945.7" y="181" width="73.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1982.5" y="191" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: edit($id)</text>
+<line x1="2091" y1="220" x2="2279" y2="220" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="2148.2" y="206" width="73.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="2185" y="216" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: find($id)</text>
+<line x1="2279" y1="250" x2="2091" y2="250" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="2072.8" y="236" width="224.4" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="2185" y="246" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: return &quot;view ke modal/halaman edit&quot;</text>
+<line x1="2079" y1="280" x2="1886" y2="280" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1852.9" y="266" width="259.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1982.5" y="276" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;redirect ke halaman wasbang edit&quot;</text>
+<line x1="1886" y1="330" x2="2079" y2="330" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1939.9" y="316" width="85.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1982.5" y="326" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">5: update($id)</text>
+<line x1="2091" y1="365" x2="2279" y2="365" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="2110.5" y="351" width="149" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="2185" y="361" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">6: update($id, $dataBaru)</text>
+<line x1="2279" y1="400" x2="2091" y2="400" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="2069.9" y="386" width="230.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="2185" y="396" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">7: return &quot;redirect ke halaman wasbang&quot;</text>
+<line x1="2079" y1="440" x2="1886" y2="440" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1850" y="426" width="265" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1982.5" y="436" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">8: return &quot;redirect ke halaman wasbang index&quot;</text>
+</g>
+<g id="seq_5_hapus">
+<rect x="40" y="555" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="40" y="555" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="40" y="575" width="560" height="14" fill="#2a6fba"/>
+<text x="320" y="571" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 5 Sequence Diagram Hapus Kegiatan</text>
+<text x="320" y="584" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Hapus Kegiatan Wasbang</text>
+<circle cx="95" cy="615" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="95" y1="622" x2="95" y2="637" stroke="#000000" stroke-width="1.5"/>
+<line x1="83" y1="627" x2="107" y2="627" stroke="#000000" stroke-width="1.5"/>
+<line x1="95" y1="637" x2="86" y2="651" stroke="#000000" stroke-width="1.5"/>
+<line x1="95" y1="637" x2="104" y2="651" stroke="#000000" stroke-width="1.5"/>
+<text x="95" y="662" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="95" y1="667" x2="95" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="240" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="300" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="300" y1="643" x2="300" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="440" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="500" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">wm: WasbangKegiatan</text>
+<line x1="500" y1="643" x2="500" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="294" y="695" width="12" height="200" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="494" y="735" width="12" height="100" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="101" y1="710" x2="294" y2="710" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="154.9" y="696" width="85.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="197.5" y="706" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: delete($id)</text>
+<line x1="306" y1="745" x2="494" y2="745" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="357.4" y="731" width="85.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="400" y="741" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: delete($id)</text>
+<line x1="494" y1="805" x2="306" y2="805" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="264.6" y="791" width="270.8" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="400" y="801" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: Menampilkan pesan &quot;Data berhasil dihapus !&quot;</text>
+<line x1="294" y1="865" x2="101" y2="865" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="82.4" y="851" width="230.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="197.5" y="861" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;redirect ke halaman wasbang&quot;</text>
+</g>
+<g id="seq_6_detail">
+<rect x="635" y="555" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="635" y="555" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="635" y="575" width="560" height="14" fill="#2a6fba"/>
+<text x="915" y="571" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 6 Sequence Diagram Detail Arsip</text>
+<text x="915" y="584" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Detail / Tampil Arsip Wasbang</text>
+<circle cx="690" cy="615" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="690" y1="622" x2="690" y2="637" stroke="#000000" stroke-width="1.5"/>
+<line x1="678" y1="627" x2="702" y2="627" stroke="#000000" stroke-width="1.5"/>
+<line x1="690" y1="637" x2="681" y2="651" stroke="#000000" stroke-width="1.5"/>
+<line x1="690" y1="637" x2="699" y2="651" stroke="#000000" stroke-width="1.5"/>
+<text x="690" y="662" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="690" y1="667" x2="690" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="835" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="895" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="895" y1="643" x2="895" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1035" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1095" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">wm: WasbangKegiatan</text>
+<line x1="1095" y1="643" x2="1095" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="889" y="695" width="12" height="200" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="1089" y="735" width="12" height="100" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="696" y1="710" x2="889" y2="710" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="761.5" y="696" width="62" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="792.5" y="706" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: index()</text>
+<line x1="901" y1="745" x2="1089" y2="745" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="958.2" y="731" width="73.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="995" y="741" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: findAll()</text>
+<line x1="1089" y1="805" x2="901" y2="805" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="874.1" y="791" width="241.8" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="995" y="801" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: return &quot;View ke halaman arsip wasbang&quot;</text>
+<line x1="889" y1="865" x2="696" y2="865" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="671.6" y="851" width="241.8" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="792.5" y="861" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;view ke halaman arsip wasbang&quot;</text>
+</g>
+<g id="seq_7_berita_acara">
+<rect x="1230" y="555" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="1230" y="555" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="1230" y="575" width="560" height="14" fill="#2a6fba"/>
+<text x="1510" y="571" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 7 Sequence Diagram Cetak Berita Acara</text>
+<text x="1510" y="584" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Cetak Berita Acara Kegiatan (A4)</text>
+<circle cx="1285" cy="615" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1285" y1="622" x2="1285" y2="637" stroke="#000000" stroke-width="1.5"/>
+<line x1="1273" y1="627" x2="1297" y2="627" stroke="#000000" stroke-width="1.5"/>
+<line x1="1285" y1="637" x2="1276" y2="651" stroke="#000000" stroke-width="1.5"/>
+<line x1="1285" y1="637" x2="1294" y2="651" stroke="#000000" stroke-width="1.5"/>
+<text x="1285" y="662" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="1285" y1="667" x2="1285" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1430" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1490" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="1490" y1="643" x2="1490" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1630" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="1690" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">wm: WasbangKegiatan</text>
+<line x1="1690" y1="643" x2="1690" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="1484" y="695" width="12" height="200" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="1684" y="735" width="12" height="100" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="1291" y1="710" x2="1484" y2="710" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1330.4" y="696" width="114.2" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1387.5" y="706" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: cetakDetail($id)</text>
+<line x1="1496" y1="745" x2="1684" y2="745" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1553.2" y="731" width="73.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1590" y="741" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: find($id)</text>
+<line x1="1684" y1="805" x2="1496" y2="805" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1466.2" y="791" width="247.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1590" y="801" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: return &quot;view cetak lembar berita acara&quot;</text>
+<line x1="1484" y1="865" x2="1291" y2="865" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1246.3" y="851" width="282.4" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1387.5" y="861" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;tampil dokumen cetak berita acara A4&quot;</text>
+</g>
+<g id="seq_8_rekap">
+<rect x="1825" y="555" width="560" height="450" rx="6" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))"/>
+<rect x="1825" y="555" width="560" height="34" rx="6" fill="#2a6fba"/>
+<rect x="1825" y="575" width="560" height="14" fill="#2a6fba"/>
+<text x="2105" y="571" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Gambar 4. 8 Sequence Diagram Cetak Rekapitulasi</text>
+<text x="2105" y="584" text-anchor="middle" font-size="9" fill="#e0f2fe">Sequence Diagram Cetak Rekapitulasi &amp; Pengesahan</text>
+<circle cx="1880" cy="615" r="7" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<line x1="1880" y1="622" x2="1880" y2="637" stroke="#000000" stroke-width="1.5"/>
+<line x1="1868" y1="627" x2="1892" y2="627" stroke="#000000" stroke-width="1.5"/>
+<line x1="1880" y1="637" x2="1871" y2="651" stroke="#000000" stroke-width="1.5"/>
+<line x1="1880" y1="637" x2="1889" y2="651" stroke="#000000" stroke-width="1.5"/>
+<text x="1880" y="662" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">User</text>
+<line x1="1880" y1="667" x2="1880" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="2025" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="2085" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="2085" y1="643" x2="2085" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="2225" y="615" width="120" height="28" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="2285" y="633" text-anchor="middle" font-size="10" font-weight="bold" fill="#000000">wm: WasbangKegiatan</text>
+<line x1="2285" y1="643" x2="2285" y2="985" stroke="#000000" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="2079" y="695" width="12" height="200" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="2279" y="735" width="12" height="100" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="1886" y1="710" x2="2079" y2="710" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="1951.5" y="696" width="62" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1982.5" y="706" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">1: cetak()</text>
+<line x1="2091" y1="745" x2="2279" y2="745" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="2075.7" y="731" width="218.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="2185" y="741" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">2: findAll($kategori, $bulan, $tahun)</text>
+<line x1="2279" y1="805" x2="2091" y2="805" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="2049.6" y="791" width="270.8" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="2185" y="801" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">3: return &quot;view rekapitulasi kegiatan wasbang&quot;</text>
+<line x1="2079" y1="865" x2="1886" y2="865" stroke="#000000" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+<rect x="1829.7" y="851" width="305.6" height="12" fill="#ffffff" opacity="0.95"/>
+<text x="1982.5" y="861" text-anchor="middle" font-size="8.8" font-family="Segoe UI, sans-serif" fill="#000000">4: return &quot;tampil dokumen rekapitulasi &amp; lembar sah&quot;</text>
+</g>
+</svg>
