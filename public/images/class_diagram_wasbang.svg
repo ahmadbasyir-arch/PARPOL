@@ -1,119 +1,231 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1450" width="2000" height="1450" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
-  <rect x="30" y="30" width="1940" height="1390" fill="none" stroke="#000000" stroke-width="2" />
-  <text x="1000" y="65" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle">CLASS DIAGRAM - SISTEM INFORMASI PENGARSIPAN WASBANG</text>
-  <text x="1000" y="92" font-size="14" fill="#64748b" text-anchor="middle">Badan Kesatuan Bangsa dan Politik Kabupaten Tanah Laut</text>
-  <g id="relations" stroke="#000000" stroke-width="1.8" fill="none">
-    <path d="M 1000 370 L 1000 540" />
-    <path d="M 1000 900 L 1000 1080" />
-    <polygon points="1000,900 993,910 1000,920 1007,910" fill="#000000" stroke="#000000" />
-    <path d="M 1160 700 L 1500 700" />
-    <polygon points="1160,700 1170,693 1180,700 1170,707" fill="#000000" stroke="#000000" />
-    <path d="M 840 700 L 510 700" />
-    <path d="M 865 230 L 360 230 L 360 580" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 980" width="1780" height="980" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5" fill="none" stroke="#2a6fba" stroke-width="1.5" />
+    </marker>
+  </defs>
+  <g id="top-to-mid-lines" stroke="#2a6fba" stroke-width="1.5" marker-end="url(#arrow)">
+    <line x1="150" y1="153" x2="150" y2="225" />
+    <line x1="394" y1="153" x2="394" y2="225" />
+    <line x1="638" y1="153" x2="638" y2="225" />
+    <line x1="882" y1="153" x2="882" y2="225" />
+    <line x1="1126" y1="153" x2="1126" y2="225" />
+    <line x1="1370" y1="153" x2="1370" y2="225" />
+    <line x1="1614" y1="153" x2="1614" y2="225" />
   </g>
-  <g id="relation-labels" font-size="12" fill="#000000">
-    <text x="1010" y="455" text-anchor="middle" font-style="italic">menginput / mengelola</text>
-    <text x="1015" y="395" font-weight="bold" font-size="13">1</text>
-    <text x="1015" y="525" font-weight="bold" font-size="13">0..*</text>
-    <text x="1010" y="990" text-anchor="middle" font-style="italic">memiliki</text>
-    <text x="1015" y="925" font-weight="bold" font-size="13">1</text>
-    <text x="1015" y="1060" font-weight="bold" font-size="13">1..*</text>
-    <text x="1330" y="685" text-anchor="middle" font-style="italic">menyertakan</text>
-    <text x="1180" y="685" font-weight="bold" font-size="13">1</text>
-    <text x="1475" y="685" font-weight="bold" font-size="13">1</text>
-    <text x="675" y="685" text-anchor="middle" font-style="italic">direkapitulasi</text>
-    <text x="815" y="685" font-weight="bold" font-size="13">1..*</text>
-    <text x="535" y="685" font-weight="bold" font-size="13">1</text>
-    <text x="550" y="215" text-anchor="middle" font-style="italic">mengesahkan</text>
-    <text x="835" y="215" font-weight="bold" font-size="13">1</text>
-    <text x="375" y="560" font-weight="bold" font-size="13">0..*</text>
+  <g id="entity-to-db-lines" stroke="#2a6fba" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M 150 558 L 150 790 L 540 790" />
+    <line x1="642.5" y1="443" x2="642.5" y2="740" />
+    <path d="M 1614 543 L 1614 790 L 745 790" />
   </g>
-  <g id="classes">
-    <rect x="865" y="90" width="270" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="1000" y="111" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">User</text>
-    <rect x="865" y="122" width="270" height="128" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="875" y="140" font-size="12" fill="#000000">- id_user : int</text>
-    <text x="875" y="157" font-size="12" fill="#000000">- name : string</text>
-    <text x="875" y="174" font-size="12" fill="#000000">- email : string</text>
-    <text x="875" y="191" font-size="12" fill="#000000">- password : string</text>
-    <text x="875" y="208" font-size="12" fill="#000000">- nip : string</text>
-    <text x="875" y="225" font-size="12" fill="#000000">- jabatan : string</text>
-    <text x="875" y="242" font-size="12" fill="#000000">- role : string</text>
-    <rect x="865" y="250" width="270" height="120" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="875" y="268" font-size="12" fill="#000000">+ login(email, pass) : bool</text>
-    <text x="875" y="286" font-size="12" fill="#000000">+ logout() : void</text>
-    <text x="875" y="304" font-size="12" fill="#000000">+ isAdmin() : bool</text>
-    <text x="875" y="322" font-size="12" fill="#000000">+ isKabidWasbang() : bool</text>
-    <text x="875" y="340" font-size="12" fill="#000000">+ isStafWasbang() : bool</text>
-    <text x="875" y="358" font-size="12" fill="#000000">+ isKaban() : bool</text>
-    <rect x="840" y="540" width="320" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="1000" y="561" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">KegiatanWasbang</text>
-    <rect x="840" y="572" width="320" height="208" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="850" y="590" font-size="12" fill="#000000">- id_kegiatan : int</text>
-    <text x="850" y="607" font-size="12" fill="#000000">- id_user : int</text>
-    <text x="850" y="624" font-size="12" fill="#000000">- nama_kegiatan : string</text>
-    <text x="850" y="641" font-size="12" fill="#000000">- kategori : string</text>
-    <text x="850" y="658" font-size="12" fill="#000000">- tanggal : date</text>
-    <text x="850" y="675" font-size="12" fill="#000000">- hari : string</text>
-    <text x="850" y="692" font-size="12" fill="#000000">- waktu : string</text>
-    <text x="850" y="709" font-size="12" fill="#000000">- lokasi : string</text>
-    <text x="850" y="726" font-size="12" fill="#000000">- sasaran_peserta : string</text>
-    <text x="850" y="743" font-size="12" fill="#000000">- pelaksana : string</text>
-    <text x="850" y="760" font-size="12" fill="#000000">- rincian : text</text>
-    <text x="850" y="777" font-size="12" fill="#000000">- status : string</text>
-    <rect x="840" y="780" width="320" height="120" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="850" y="798" font-size="12" fill="#000000">+ tambahKegiatan(data: array) : bool</text>
-    <text x="850" y="816" font-size="12" fill="#000000">+ editKegiatan(id: int, data: array) : bool</text>
-    <text x="850" y="834" font-size="12" fill="#000000">+ hapusKegiatan(id: int) : bool</text>
-    <text x="850" y="852" font-size="12" fill="#000000">+ getDetail(id: int) : KegiatanWasbang</text>
-    <text x="850" y="870" font-size="12" fill="#000000">+ filterByKategori(kat: string) : Collection</text>
-    <text x="850" y="888" font-size="12" fill="#000000">+ getHariIndonesia(tgl: date) : string</text>
-    <rect x="855" y="1080" width="290" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="1000" y="1101" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">DokumentasiMedia</text>
-    <rect x="855" y="1112" width="290" height="133" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="865" y="1130" font-size="12" fill="#000000">- id_dokumentasi : int</text>
-    <text x="865" y="1147" font-size="12" fill="#000000">- id_kegiatan : int</text>
-    <text x="865" y="1164" font-size="12" fill="#000000">- foto_sampul : string</text>
-    <text x="865" y="1181" font-size="12" fill="#000000">- foto_tambahan : text</text>
-    <text x="865" y="1198" font-size="12" fill="#000000">- video : string</text>
-    <text x="865" y="1215" font-size="12" fill="#000000">- video_url : string</text>
-    <text x="865" y="1232" font-size="12" fill="#000000">- tgl_unggah : datetime</text>
-    <rect x="855" y="1245" width="290" height="105" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="865" y="1263" font-size="12" fill="#000000">+ uploadFotoSampul(file: File) : string</text>
-    <text x="865" y="1281" font-size="12" fill="#000000">+ uploadFotoTambahan(files: array) : array</text>
-    <text x="865" y="1299" font-size="12" fill="#000000">+ uploadVideo(file: File) : string</text>
-    <text x="865" y="1317" font-size="12" fill="#000000">+ downloadMedia(id: int, type: string) : File</text>
-    <text x="865" y="1335" font-size="12" fill="#000000">+ hapusMedia(id: int) : bool</text>
-    <rect x="1500" y="580" width="290" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="1645" y="601" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">LaporanBeritaAcara</text>
-    <rect x="1500" y="612" width="290" height="120" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="1510" y="630" font-size="12" fill="#000000">- id_laporan : int</text>
-    <text x="1510" y="647" font-size="12" fill="#000000">- id_kegiatan : int</text>
-    <text x="1510" y="664" font-size="12" fill="#000000">- dokumen_laporan : string</text>
-    <text x="1510" y="681" font-size="12" fill="#000000">- rincian_kronologi : text</text>
-    <text x="1510" y="698" font-size="12" fill="#000000">- nama_dokumen : string</text>
-    <text x="1510" y="715" font-size="12" fill="#000000">- tgl_lapor : date</text>
-    <rect x="1500" y="732" width="290" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="1510" y="750" font-size="12" fill="#000000">+ uploadDokumenLPJ(file: File) : string</text>
-    <text x="1510" y="768" font-size="12" fill="#000000">+ cetakBeritaAcara(id: int) : View</text>
-    <text x="1510" y="786" font-size="12" fill="#000000">+ unduhDokumenLPJ(id: int) : File</text>
-    <text x="1510" y="804" font-size="12" fill="#000000">+ hapusDokumenLPJ(id: int) : bool</text>
-    <rect x="210" y="580" width="300" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="360" y="601" font-size="14" font-weight="bold" fill="#000000" text-anchor="middle">PengesahanRekap</text>
-    <rect x="210" y="612" width="300" height="135" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="220" y="630" font-size="12" fill="#000000">- id_pengesahan : int</text>
-    <text x="220" y="647" font-size="12" fill="#000000">- nomor_surat : string</text>
-    <text x="220" y="664" font-size="12" fill="#000000">- periode_rekap : string</text>
-    <text x="220" y="681" font-size="12" fill="#000000">- status_verifikasi : string</text>
-    <text x="220" y="698" font-size="12" fill="#000000">- catatan_kabid : string</text>
-    <text x="220" y="715" font-size="12" fill="#000000">- tgl_pengesahan : date</text>
-    <text x="220" y="732" font-size="12" fill="#000000">- mengetahui_kaban : string</text>
-    <rect x="210" y="747" width="300" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
-    <text x="220" y="765" font-size="12" fill="#000000">+ filterRekap(kat: string, bln: int, thn: int) : Collection</text>
-    <text x="220" y="783" font-size="12" fill="#000000">+ verifikasiLaporan(id: int, status: string) : bool</text>
-    <text x="220" y="801" font-size="12" fill="#000000">+ cetakRekapDinas(periode: string) : View</text>
-    <text x="220" y="819" font-size="12" fill="#000000">+ parafKabid(id: int, catatan: string) : bool</text>
-    <text x="220" y="837" font-size="12" fill="#000000">+ ttdKaban(id: int, status: string) : bool</text>
-  </g>
+  <rect x="40" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="150" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">kelolaDataUser</text>
+  <rect x="40" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="48" y="85" font-size="11" fill="#000000">+ tambah data user()</text>
+  <text x="48" y="101" font-size="11" fill="#000000">+ ubah data user()</text>
+  <text x="48" y="117" font-size="11" fill="#000000">+ hapus data user()</text>
+  <text x="48" y="133" font-size="11" fill="#000000">+ lihat data user()</text>
+  <rect x="40" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="150" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">user</text>
+  <rect x="40" y="253" width="220" height="125" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="48" y="268" font-size="10" fill="#000000">- id_user</text>
+  <text x="48" y="283" font-size="10" fill="#000000">- nama</text>
+  <text x="48" y="298" font-size="10" fill="#000000">- email</text>
+  <text x="48" y="313" font-size="10" fill="#000000">- password</text>
+  <text x="48" y="328" font-size="10" fill="#000000">- nip</text>
+  <text x="48" y="343" font-size="10" fill="#000000">- jabatan</text>
+  <text x="48" y="358" font-size="10" fill="#000000">- role</text>
+  <line x1="40" y1="378" x2="260" y2="378" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="40" y="378" width="220" height="180" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="48" y="393" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="48" y="408" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="48" y="423" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="48" y="438" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="48" y="453" font-size="10" fill="#000000">+ set_id_user()</text>
+  <text x="48" y="468" font-size="10" fill="#000000">+ set_nama()</text>
+  <text x="48" y="483" font-size="10" fill="#000000">+ set_email()</text>
+  <text x="48" y="498" font-size="10" fill="#000000">+ set_password()</text>
+  <text x="48" y="513" font-size="10" fill="#000000">+ set_nip()</text>
+  <text x="48" y="528" font-size="10" fill="#000000">+ set_jabatan()</text>
+  <text x="48" y="543" font-size="10" fill="#000000">+ set_role()</text>
+  <rect x="284" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="394" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KelolaDataKegiatan</text>
+  <rect x="284" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="292" y="85" font-size="11" fill="#000000">+ tambah data kegiatan()</text>
+  <text x="292" y="101" font-size="11" fill="#000000">+ ubah data kegiatan()</text>
+  <text x="292" y="117" font-size="11" fill="#000000">+ hapus data kegiatan()</text>
+  <text x="292" y="133" font-size="11" fill="#000000">+ lihat data kegiatan()</text>
+  <rect x="284" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="394" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">kegiatan_wasbang</text>
+  <rect x="284" y="253" width="220" height="195" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="292" y="268" font-size="10" fill="#000000">- id_kegiatan</text>
+  <text x="292" y="283" font-size="10" fill="#000000">- id_user</text>
+  <text x="292" y="298" font-size="10" fill="#000000">- nama_kegiatan</text>
+  <text x="292" y="313" font-size="10" fill="#000000">- kategori</text>
+  <text x="292" y="328" font-size="10" fill="#000000">- tanggal</text>
+  <text x="292" y="343" font-size="10" fill="#000000">- hari</text>
+  <text x="292" y="358" font-size="10" fill="#000000">- waktu</text>
+  <text x="292" y="373" font-size="10" fill="#000000">- lokasi</text>
+  <text x="292" y="388" font-size="10" fill="#000000">- sasaran_peserta</text>
+  <text x="292" y="403" font-size="10" fill="#000000">- pelaksana</text>
+  <text x="292" y="418" font-size="10" fill="#000000">- rincian</text>
+  <text x="292" y="433" font-size="10" fill="#000000">- status</text>
+  <line x1="284" y1="448" x2="504" y2="448" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="284" y="448" width="220" height="205" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="292" y="463" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="292" y="478" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="292" y="493" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="292" y="508" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="292" y="523" font-size="10" fill="#000000">+ set_id_kegiatan()</text>
+  <text x="292" y="538" font-size="10" fill="#000000">+ set_nama_kegiatan()</text>
+  <text x="292" y="553" font-size="10" fill="#000000">+ set_kategori()</text>
+  <text x="292" y="568" font-size="10" fill="#000000">+ set_tanggal()</text>
+  <text x="292" y="583" font-size="10" fill="#000000">+ set_hari()</text>
+  <text x="292" y="598" font-size="10" fill="#000000">+ set_waktu()</text>
+  <text x="292" y="613" font-size="10" fill="#000000">+ set_lokasi()</text>
+  <text x="292" y="628" font-size="10" fill="#000000">+ set_sasaran()</text>
+  <text x="292" y="643" font-size="10" fill="#000000">+ set_status()</text>
+  <rect x="528" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="638" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KelolaDataKategori</text>
+  <rect x="528" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="536" y="85" font-size="11" fill="#000000">+ tambah data kategori()</text>
+  <text x="536" y="101" font-size="11" fill="#000000">+ ubah data kategori()</text>
+  <text x="536" y="117" font-size="11" fill="#000000">+ hapus data kategori()</text>
+  <text x="536" y="133" font-size="11" fill="#000000">+ lihat data kategori()</text>
+  <rect x="528" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="638" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">kategori_wasbang</text>
+  <rect x="528" y="253" width="220" height="65" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="536" y="268" font-size="10" fill="#000000">- id_kategori</text>
+  <text x="536" y="283" font-size="10" fill="#000000">- nama_kategori</text>
+  <text x="536" y="298" font-size="10" fill="#000000">- deskripsi</text>
+  <line x1="528" y1="318" x2="748" y2="318" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="528" y="318" width="220" height="125" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="536" y="333" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="536" y="348" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="536" y="363" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="536" y="378" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="536" y="393" font-size="10" fill="#000000">+ set_id_kategori()</text>
+  <text x="536" y="408" font-size="10" fill="#000000">+ set_nama_kategori()</text>
+  <text x="536" y="423" font-size="10" fill="#000000">+ set_deskripsi()</text>
+  <rect x="772" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="882" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KelolaDokumentasiFoto</text>
+  <rect x="772" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="780" y="85" font-size="11" fill="#000000">+ upload foto sampul()</text>
+  <text x="780" y="101" font-size="11" fill="#000000">+ upload foto galeri()</text>
+  <text x="780" y="117" font-size="11" fill="#000000">+ hapus foto kegiatan()</text>
+  <text x="780" y="133" font-size="11" fill="#000000">+ lihat galeri foto()</text>
+  <rect x="772" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="882" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">dokumentasi_foto</text>
+  <rect x="772" y="253" width="220" height="95" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="780" y="268" font-size="10" fill="#000000">- id_foto</text>
+  <text x="780" y="283" font-size="10" fill="#000000">- id_kegiatan</text>
+  <text x="780" y="298" font-size="10" fill="#000000">- foto_sampul</text>
+  <text x="780" y="313" font-size="10" fill="#000000">- foto_tambahan</text>
+  <text x="780" y="328" font-size="10" fill="#000000">- tgl_unggah</text>
+  <line x1="772" y1="348" x2="992" y2="348" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="772" y="348" width="220" height="155" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="780" y="363" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="780" y="378" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="780" y="393" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="780" y="408" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="780" y="423" font-size="10" fill="#000000">+ set_id_foto()</text>
+  <text x="780" y="438" font-size="10" fill="#000000">+ set_id_kegiatan()</text>
+  <text x="780" y="453" font-size="10" fill="#000000">+ set_foto_sampul()</text>
+  <text x="780" y="468" font-size="10" fill="#000000">+ set_foto_tambahan()</text>
+  <text x="780" y="483" font-size="10" fill="#000000">+ set_tgl_unggah()</text>
+  <rect x="1016" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1126" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KelolaDokumentasiVideo</text>
+  <rect x="1016" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1024" y="85" font-size="11" fill="#000000">+ upload video mp4()</text>
+  <text x="1024" y="101" font-size="11" fill="#000000">+ input link youtube()</text>
+  <text x="1024" y="117" font-size="11" fill="#000000">+ hapus video kegiatan()</text>
+  <text x="1024" y="133" font-size="11" fill="#000000">+ lihat video kegiatan()</text>
+  <rect x="1016" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1126" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">dokumentasi_video</text>
+  <rect x="1016" y="253" width="220" height="95" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1024" y="268" font-size="10" fill="#000000">- id_video</text>
+  <text x="1024" y="283" font-size="10" fill="#000000">- id_kegiatan</text>
+  <text x="1024" y="298" font-size="10" fill="#000000">- file_video</text>
+  <text x="1024" y="313" font-size="10" fill="#000000">- video_url</text>
+  <text x="1024" y="328" font-size="10" fill="#000000">- tgl_unggah</text>
+  <line x1="1016" y1="348" x2="1236" y2="348" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="1016" y="348" width="220" height="155" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1024" y="363" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="1024" y="378" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="1024" y="393" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="1024" y="408" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="1024" y="423" font-size="10" fill="#000000">+ set_id_video()</text>
+  <text x="1024" y="438" font-size="10" fill="#000000">+ set_id_kegiatan()</text>
+  <text x="1024" y="453" font-size="10" fill="#000000">+ set_file_video()</text>
+  <text x="1024" y="468" font-size="10" fill="#000000">+ set_video_url()</text>
+  <text x="1024" y="483" font-size="10" fill="#000000">+ set_tgl_unggah()</text>
+  <rect x="1260" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1370" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KelolaLaporanBeritaAcara</text>
+  <rect x="1260" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1268" y="85" font-size="11" fill="#000000">+ input kronologi acara()</text>
+  <text x="1268" y="101" font-size="11" fill="#000000">+ upload berkas lpj()</text>
+  <text x="1268" y="117" font-size="11" fill="#000000">+ cetak berita acara a4()</text>
+  <text x="1268" y="133" font-size="11" fill="#000000">+ unduh berkas lpj()</text>
+  <rect x="1260" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1370" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">laporan_berita_acara</text>
+  <rect x="1260" y="253" width="220" height="110" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1268" y="268" font-size="10" fill="#000000">- id_laporan</text>
+  <text x="1268" y="283" font-size="10" fill="#000000">- id_kegiatan</text>
+  <text x="1268" y="298" font-size="10" fill="#000000">- rincian_kronologi</text>
+  <text x="1268" y="313" font-size="10" fill="#000000">- file_lpj</text>
+  <text x="1268" y="328" font-size="10" fill="#000000">- nama_dokumen</text>
+  <text x="1268" y="343" font-size="10" fill="#000000">- tgl_lapor</text>
+  <line x1="1260" y1="363" x2="1480" y2="363" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="1260" y="363" width="220" height="155" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1268" y="378" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="1268" y="393" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="1268" y="408" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="1268" y="423" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="1268" y="438" font-size="10" fill="#000000">+ set_id_laporan()</text>
+  <text x="1268" y="453" font-size="10" fill="#000000">+ set_id_kegiatan()</text>
+  <text x="1268" y="468" font-size="10" fill="#000000">+ set_kronologi()</text>
+  <text x="1268" y="483" font-size="10" fill="#000000">+ set_file_lpj()</text>
+  <text x="1268" y="498" font-size="10" fill="#000000">+ set_tgl_lapor()</text>
+  <rect x="1504" y="40" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1614" y="59" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">KelolaPengesahanRekap</text>
+  <rect x="1504" y="68" width="220" height="85" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1512" y="85" font-size="11" fill="#000000">+ filter data rekap()</text>
+  <text x="1512" y="101" font-size="11" fill="#000000">+ verifikasi berkas()</text>
+  <text x="1512" y="117" font-size="11" fill="#000000">+ paraf kabid wasbang()</text>
+  <text x="1512" y="133" font-size="11" fill="#000000">+ ttd kaban kesbangpol()</text>
+  <rect x="1504" y="225" width="220" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1614" y="244" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">pengesahan_rekap</text>
+  <rect x="1504" y="253" width="220" height="125" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1512" y="268" font-size="10" fill="#000000">- id_pengesahan</text>
+  <text x="1512" y="283" font-size="10" fill="#000000">- nomor_surat</text>
+  <text x="1512" y="298" font-size="10" fill="#000000">- periode_rekap</text>
+  <text x="1512" y="313" font-size="10" fill="#000000">- status_verifikasi</text>
+  <text x="1512" y="328" font-size="10" fill="#000000">- catatan_kabid</text>
+  <text x="1512" y="343" font-size="10" fill="#000000">- mengetahui_kaban</text>
+  <text x="1512" y="358" font-size="10" fill="#000000">- tgl_pengesahan</text>
+  <line x1="1504" y1="378" x2="1724" y2="378" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="1504" y="378" width="220" height="165" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="1512" y="393" font-size="10" fill="#000000">+ simpan()</text>
+  <text x="1512" y="408" font-size="10" fill="#000000">+ ubah()</text>
+  <text x="1512" y="423" font-size="10" fill="#000000">+ hapus()</text>
+  <text x="1512" y="438" font-size="10" fill="#000000">+ tampil()</text>
+  <text x="1512" y="453" font-size="10" fill="#000000">+ set_id_pengesahan()</text>
+  <text x="1512" y="468" font-size="10" fill="#000000">+ set_nomor_surat()</text>
+  <text x="1512" y="483" font-size="10" fill="#000000">+ set_status_verifikasi()</text>
+  <text x="1512" y="498" font-size="10" fill="#000000">+ set_catatan_kabid()</text>
+  <text x="1512" y="513" font-size="10" fill="#000000">+ set_mengetahui_kaban()</text>
+  <text x="1512" y="528" font-size="10" fill="#000000">+ set_tgl_pengesahan()</text>
+  <rect x="540" y="740" width="205" height="28" fill="#2a6fba" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="642.5" y="759" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">koneksiDB</text>
+  <rect x="540" y="768" width="205" height="75" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="548" y="784" font-size="10" fill="#000000">- username</text>
+  <text x="548" y="800" font-size="10" fill="#000000">- password</text>
+  <text x="548" y="816" font-size="10" fill="#000000">- server</text>
+  <text x="548" y="832" font-size="10" fill="#000000">- database</text>
+  <line x1="540" y1="843" x2="745" y2="843" stroke="#a0aec0" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="540" y="843" width="205" height="60" fill="#ffffff" stroke="#2a6fba" stroke-width="1.5" />
+  <text x="548" y="859" font-size="10" fill="#000000">+ get_result()</text>
+  <text x="548" y="875" font-size="10" fill="#000000">+ execute()</text>
+  <text x="548" y="891" font-size="10" fill="#000000">- memberName</text>
 </svg>

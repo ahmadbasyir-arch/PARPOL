@@ -1,123 +1,210 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-11-19T14:42:20Z" agent="Draw.io" version="24.0.0" type="device">
-  <diagram id="class_diagram_wasbang" name="Class Diagram Modul Wasbang">
-    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1450" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2026-11-23T02:53:56Z" agent="Draw.io" version="24.0.0" type="device">
+  <diagram id="class_diagram_wasbang_tiered" name="Class Diagram Modul Wasbang">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="border_canvas" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.8;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="30" y="30" width="1940" height="1390" as="geometry" />
+        <mxCell id="top_0_hdr" value="&lt;b&gt;kelolaDataUser&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="title_main" value="&lt;b&gt;CLASS DIAGRAM - SISTEM INFORMASI PENGARSIPAN WASBANG&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px; font-weight: normal; color: #475569;&quot;&gt;Badan Kesatuan Bangsa dan Politik Kabupaten Tanah Laut&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="550" y="45" width="900" height="40" as="geometry" />
+        <mxCell id="top_0_body" value="+ tambah data user()&lt;br&gt;+ ubah data user()&lt;br&gt;+ hapus data user()&lt;br&gt;+ lihat data user()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="68" width="220" height="85" as="geometry" />
         </mxCell>
-        <mxCell id="cls_user_header" value="&lt;b&gt;User&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="865" y="90" width="270" height="32" as="geometry" />
+        <mxCell id="edge_tm_0" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_0_body" target="mid_0_hdr">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="cls_user_attr" value="- id_user : int&lt;br&gt;- name : string&lt;br&gt;- email : string&lt;br&gt;- password : string&lt;br&gt;- nip : string&lt;br&gt;- jabatan : string&lt;br&gt;- role : string" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="865" y="122" width="270" height="128" as="geometry" />
+        <mxCell id="mid_0_hdr" value="&lt;b&gt;user&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="225" width="220" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="cls_user_method" value="+ login(email, pass) : bool&lt;br&gt;+ logout() : void&lt;br&gt;+ isAdmin() : bool&lt;br&gt;+ isKabidWasbang() : bool&lt;br&gt;+ isStafWasbang() : bool&lt;br&gt;+ isKaban() : bool" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="865" y="250" width="270" height="120" as="geometry" />
+        <mxCell id="mid_0_attr" value="- id_user&lt;br&gt;- nama&lt;br&gt;- email&lt;br&gt;- password&lt;br&gt;- nip&lt;br&gt;- jabatan&lt;br&gt;- role" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="253" width="220" height="125" as="geometry" />
         </mxCell>
-        <mxCell id="cls_kegiatan_header" value="&lt;b&gt;KegiatanWasbang&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="840" y="540" width="320" height="32" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_kegiatan_attr" value="- id_kegiatan : int&lt;br&gt;- id_user : int&lt;br&gt;- nama_kegiatan : string&lt;br&gt;- kategori : string&lt;br&gt;- tanggal : date&lt;br&gt;- hari : string&lt;br&gt;- waktu : string&lt;br&gt;- lokasi : string&lt;br&gt;- sasaran_peserta : string&lt;br&gt;- pelaksana : string&lt;br&gt;- rincian : text&lt;br&gt;- status : string" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="840" y="572" width="320" height="208" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_kegiatan_method" value="+ tambahKegiatan(data: array) : bool&lt;br&gt;+ editKegiatan(id: int, data: array) : bool&lt;br&gt;+ hapusKegiatan(id: int) : bool&lt;br&gt;+ getDetail(id: int) : KegiatanWasbang&lt;br&gt;+ filterByKategori(kat: string) : Collection&lt;br&gt;+ getHariIndonesia(tgl: date) : string" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="840" y="780" width="320" height="120" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_dokumentasi_header" value="&lt;b&gt;DokumentasiMedia&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="855" y="1080" width="290" height="32" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_dokumentasi_attr" value="- id_dokumentasi : int&lt;br&gt;- id_kegiatan : int&lt;br&gt;- foto_sampul : string&lt;br&gt;- foto_tambahan : text&lt;br&gt;- video : string&lt;br&gt;- video_url : string&lt;br&gt;- tgl_unggah : datetime" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="855" y="1112" width="290" height="133" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_dokumentasi_method" value="+ uploadFotoSampul(file: File) : string&lt;br&gt;+ uploadFotoTambahan(files: array) : array&lt;br&gt;+ uploadVideo(file: File) : string&lt;br&gt;+ downloadMedia(id: int, type: string) : File&lt;br&gt;+ hapusMedia(id: int) : bool" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="855" y="1245" width="290" height="105" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_laporan_header" value="&lt;b&gt;LaporanBeritaAcara&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="1500" y="580" width="290" height="32" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_laporan_attr" value="- id_laporan : int&lt;br&gt;- id_kegiatan : int&lt;br&gt;- dokumen_laporan : string&lt;br&gt;- rincian_kronologi : text&lt;br&gt;- nama_dokumen : string&lt;br&gt;- tgl_lapor : date" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="1500" y="612" width="290" height="120" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_laporan_method" value="+ uploadDokumenLPJ(file: File) : string&lt;br&gt;+ cetakBeritaAcara(id: int) : View&lt;br&gt;+ unduhDokumenLPJ(id: int) : File&lt;br&gt;+ hapusDokumenLPJ(id: int) : bool" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="1500" y="732" width="290" height="108" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_pengesahan_header" value="&lt;b&gt;PengesahanRekap&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=14;fontStyle=1;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="210" y="580" width="300" height="32" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_pengesahan_attr" value="- id_pengesahan : int&lt;br&gt;- nomor_surat : string&lt;br&gt;- periode_rekap : string&lt;br&gt;- status_verifikasi : string&lt;br&gt;- catatan_kabid : string&lt;br&gt;- tgl_pengesahan : date&lt;br&gt;- mengetahui_kaban : string" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="210" y="612" width="300" height="135" as="geometry" />
-        </mxCell>
-        <mxCell id="cls_pengesahan_method" value="+ filterRekap(kat: string, bln: int, thn: int) : Collection&lt;br&gt;+ verifikasiLaporan(id: int, status: string) : bool&lt;br&gt;+ cetakRekapDinas(periode: string) : View&lt;br&gt;+ parafKabid(id: int, catatan: string) : bool&lt;br&gt;+ ttdKaban(id: int, status: string) : bool" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;strokeColor=#000000;strokeWidth=1.6;fillColor=#ffffff;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
-          <mxGeometry x="210" y="747" width="300" height="108" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_0" value="menginput / mengelola" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#000000;strokeWidth=1.6;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=bottom;" edge="1" parent="1">
+        <mxCell id="mid_0_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1000" y="370" as="sourcePoint" />
-            <mxPoint x="1000" y="540" as="targetPoint" />
+            <mxPoint x="40" y="378" as="sourcePoint" />
+            <mxPoint x="260" y="378" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="lbl_rel_0_from" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_0">
-          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="mid_0_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_user()&lt;br&gt;+ set_nama()&lt;br&gt;+ set_email()&lt;br&gt;+ set_password()&lt;br&gt;+ set_nip()&lt;br&gt;+ set_jabatan()&lt;br&gt;+ set_role()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="378" width="220" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="lbl_rel_0_to" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_0">
-          <mxGeometry x="0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="top_1_hdr" value="&lt;b&gt;KelolaDataKegiatan&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="284" y="40" width="220" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="rel_1" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startSize=12;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.6;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=bottom;" edge="1" parent="1">
+        <mxCell id="top_1_body" value="+ tambah data kegiatan()&lt;br&gt;+ ubah data kegiatan()&lt;br&gt;+ hapus data kegiatan()&lt;br&gt;+ lihat data kegiatan()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="284" y="68" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tm_1" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_1_body" target="mid_1_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_1_hdr" value="&lt;b&gt;kegiatan_wasbang&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="284" y="225" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_1_attr" value="- id_kegiatan&lt;br&gt;- id_user&lt;br&gt;- nama_kegiatan&lt;br&gt;- kategori&lt;br&gt;- tanggal&lt;br&gt;- hari&lt;br&gt;- waktu&lt;br&gt;- lokasi&lt;br&gt;- sasaran_peserta&lt;br&gt;- pelaksana&lt;br&gt;- rincian&lt;br&gt;- status" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="284" y="253" width="220" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_1_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1000" y="900" as="sourcePoint" />
-            <mxPoint x="1000" y="1080" as="targetPoint" />
+            <mxPoint x="284" y="448" as="sourcePoint" />
+            <mxPoint x="504" y="448" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="lbl_rel_1_from" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_1">
-          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="mid_1_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_kegiatan()&lt;br&gt;+ set_nama_kegiatan()&lt;br&gt;+ set_kategori()&lt;br&gt;+ set_tanggal()&lt;br&gt;+ set_hari()&lt;br&gt;+ set_waktu()&lt;br&gt;+ set_lokasi()&lt;br&gt;+ set_sasaran()&lt;br&gt;+ set_status()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="284" y="448" width="220" height="205" as="geometry" />
         </mxCell>
-        <mxCell id="lbl_rel_1_to" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_1">
-          <mxGeometry x="0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="top_2_hdr" value="&lt;b&gt;KelolaDataKategori&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="528" y="40" width="220" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="rel_2" value="menyertakan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startSize=12;startFill=1;endArrow=none;strokeColor=#000000;strokeWidth=1.6;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=bottom;" edge="1" parent="1">
+        <mxCell id="top_2_body" value="+ tambah data kategori()&lt;br&gt;+ ubah data kategori()&lt;br&gt;+ hapus data kategori()&lt;br&gt;+ lihat data kategori()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="528" y="68" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tm_2" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_2_body" target="mid_2_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_2_hdr" value="&lt;b&gt;kategori_wasbang&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="528" y="225" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_2_attr" value="- id_kategori&lt;br&gt;- nama_kategori&lt;br&gt;- deskripsi" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="528" y="253" width="220" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_2_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1160" y="700" as="sourcePoint" />
-            <mxPoint x="1500" y="700" as="targetPoint" />
+            <mxPoint x="528" y="318" as="sourcePoint" />
+            <mxPoint x="748" y="318" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="lbl_rel_2_from" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_2">
-          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="mid_2_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_kategori()&lt;br&gt;+ set_nama_kategori()&lt;br&gt;+ set_deskripsi()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="528" y="318" width="220" height="125" as="geometry" />
         </mxCell>
-        <mxCell id="lbl_rel_2_to" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_2">
-          <mxGeometry x="0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="top_3_hdr" value="&lt;b&gt;KelolaDokumentasiFoto&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="772" y="40" width="220" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="rel_3" value="direkapitulasi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#000000;strokeWidth=1.6;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=bottom;" edge="1" parent="1">
+        <mxCell id="top_3_body" value="+ upload foto sampul()&lt;br&gt;+ upload foto galeri()&lt;br&gt;+ hapus foto kegiatan()&lt;br&gt;+ lihat galeri foto()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="772" y="68" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tm_3" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_3_body" target="mid_3_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_3_hdr" value="&lt;b&gt;dokumentasi_foto&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="772" y="225" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_3_attr" value="- id_foto&lt;br&gt;- id_kegiatan&lt;br&gt;- foto_sampul&lt;br&gt;- foto_tambahan&lt;br&gt;- tgl_unggah" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="772" y="253" width="220" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_3_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="840" y="700" as="sourcePoint" />
-            <mxPoint x="510" y="700" as="targetPoint" />
+            <mxPoint x="772" y="348" as="sourcePoint" />
+            <mxPoint x="992" y="348" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="lbl_rel_3_from" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_3">
-          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="mid_3_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_foto()&lt;br&gt;+ set_id_kegiatan()&lt;br&gt;+ set_foto_sampul()&lt;br&gt;+ set_foto_tambahan()&lt;br&gt;+ set_tgl_unggah()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="772" y="348" width="220" height="155" as="geometry" />
         </mxCell>
-        <mxCell id="lbl_rel_3_to" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_3">
-          <mxGeometry x="0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="top_4_hdr" value="&lt;b&gt;KelolaDokumentasiVideo&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="40" width="220" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="rel_4" value="mengesahkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;strokeColor=#000000;strokeWidth=1.6;fontSize=11;fontFamily=Segoe UI;align=center;verticalAlign=bottom;" edge="1" parent="1">
+        <mxCell id="top_4_body" value="+ upload video mp4()&lt;br&gt;+ input link youtube()&lt;br&gt;+ hapus video kegiatan()&lt;br&gt;+ lihat video kegiatan()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="68" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tm_4" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_4_body" target="mid_4_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_4_hdr" value="&lt;b&gt;dokumentasi_video&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="225" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_4_attr" value="- id_video&lt;br&gt;- id_kegiatan&lt;br&gt;- file_video&lt;br&gt;- video_url&lt;br&gt;- tgl_unggah" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="253" width="220" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_4_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="865" y="230" as="sourcePoint" />
-            <mxPoint x="360" y="580" as="targetPoint" />
+            <mxPoint x="1016" y="348" as="sourcePoint" />
+            <mxPoint x="1236" y="348" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mid_4_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_video()&lt;br&gt;+ set_id_kegiatan()&lt;br&gt;+ set_file_video()&lt;br&gt;+ set_video_url()&lt;br&gt;+ set_tgl_unggah()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1016" y="348" width="220" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="top_5_hdr" value="&lt;b&gt;KelolaLaporanBeritaAcara&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="40" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="top_5_body" value="+ input kronologi acara()&lt;br&gt;+ upload berkas lpj()&lt;br&gt;+ cetak berita acara a4()&lt;br&gt;+ unduh berkas lpj()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="68" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tm_5" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_5_body" target="mid_5_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_5_hdr" value="&lt;b&gt;laporan_berita_acara&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="225" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_5_attr" value="- id_laporan&lt;br&gt;- id_kegiatan&lt;br&gt;- rincian_kronologi&lt;br&gt;- file_lpj&lt;br&gt;- nama_dokumen&lt;br&gt;- tgl_lapor" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="253" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_5_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="363" as="sourcePoint" />
+            <mxPoint x="1480" y="363" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mid_5_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_laporan()&lt;br&gt;+ set_id_kegiatan()&lt;br&gt;+ set_kronologi()&lt;br&gt;+ set_file_lpj()&lt;br&gt;+ set_tgl_lapor()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="363" width="220" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="top_6_hdr" value="&lt;b&gt;KelolaPengesahanRekap&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1504" y="40" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="top_6_body" value="+ filter data rekap()&lt;br&gt;+ verifikasi berkas()&lt;br&gt;+ paraf kabid wasbang()&lt;br&gt;+ ttd kaban kesbangpol()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1504" y="68" width="220" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tm_6" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1" source="top_6_body" target="mid_6_hdr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_6_hdr" value="&lt;b&gt;pengesahan_rekap&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1504" y="225" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_6_attr" value="- id_pengesahan&lt;br&gt;- nomor_surat&lt;br&gt;- periode_rekap&lt;br&gt;- status_verifikasi&lt;br&gt;- catatan_kabid&lt;br&gt;- mengetahui_kaban&lt;br&gt;- tgl_pengesahan" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1504" y="253" width="220" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="mid_6_sep" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=none;strokeColor=#a0aec0;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1504" y="378" as="sourcePoint" />
+            <mxPoint x="1724" y="378" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mid_6_meth" value="+ simpan()&lt;br&gt;+ ubah()&lt;br&gt;+ hapus()&lt;br&gt;+ tampil()&lt;br&gt;+ set_id_pengesahan()&lt;br&gt;+ set_nomor_surat()&lt;br&gt;+ set_status_verifikasi()&lt;br&gt;+ set_catatan_kabid()&lt;br&gt;+ set_mengetahui_kaban()&lt;br&gt;+ set_tgl_pengesahan()" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1504" y="378" width="220" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="koneksi_hdr" value="&lt;b&gt;koneksiDB&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#2a6fba;fontColor=#ffffff;fontFamily=Segoe UI;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="540" y="740" width="205" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="koneksi_attr" value="- username&lt;br&gt;- password&lt;br&gt;- server&lt;br&gt;- database" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="768" width="205" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="koneksi_meth" value="+ get_result()&lt;br&gt;+ execute()&lt;br&gt;- memberName" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10;strokeColor=#2a6fba;strokeWidth=1.5;fillColor=#ffffff;fontColor=#000000;fontFamily=Segoe UI;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="843" width="205" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_db_0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="558" as="sourcePoint" />
+            <mxPoint x="540" y="790" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="360" y="230" />
+              <mxPoint x="150" y="790" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="lbl_rel_4_from" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_4">
-          <mxGeometry x="-0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="edge_db_2" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="642.5" y="443" as="sourcePoint" />
+            <mxPoint x="642.5" y="740" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="lbl_rel_4_to" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;fontStyle=1;fontFamily=Segoe UI;" vertex="1" connectable="0" parent="rel_4">
-          <mxGeometry x="0.8" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        <mxCell id="edge_db_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=8;strokeColor=#2a6fba;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1614" y="543" as="sourcePoint" />
+            <mxPoint x="745" y="790" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1614" y="790" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
