@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 530" width="700" height="530">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" /></marker></defs>
+<text x="350" y="20" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#000000" text-anchor="middle">Gambar 5. 16 Activity Diagram Login (Staf Pelaksana)</text>
+<rect x="10" y="30" width="680" height="490" fill="none" stroke="#000000" stroke-width="1.5" />
+<rect x="10" y="30" width="340" height="30" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="50" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#000000" text-anchor="middle">Staf Pelaksana Wasbang</text>
+<rect x="350" y="30" width="340" height="30" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="50" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#000000" text-anchor="middle">Sistem Wasbang</text>
+<line x1="350" y1="60" x2="350" y2="520" stroke="#000000" stroke-width="1" stroke-dasharray="5,4" />
+<circle cx="180" cy="89" r="9" fill="#000000" stroke="#000000" />
+<rect x="75" y="125" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="147" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Buka Form Login Wasbang</text>
+<rect x="75" y="185" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="207" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Input Email Staf &amp; Password</text>
+<rect x="75" y="245" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="267" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Klik Tombol &quot;Masuk&quot;</text>
+<rect x="415" y="245" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="267" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Validasi Kredensial Akun Staf</text>
+<polygon points="520,310 538,326 520,342 502,326" fill="none" stroke="#000000" stroke-width="1.2" />
+<rect x="415" y="370" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="392" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Tampilkan Pesan Error</text>
+<rect x="415" y="430" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="452" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Buka Sesi Staf &amp; Portal Arsip</text>
+<circle cx="520" cy="501" r="11" fill="none" stroke="#000000" stroke-width="1.5" />
+<circle cx="520" cy="501" r="7" fill="#000000" stroke="#000000" />
+<line x1="180" y1="98" x2="180" y2="125" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="161" x2="180" y2="185" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="221" x2="180" y2="245" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="285" y1="263" x2="415" y2="263" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="281" x2="520" y2="310" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="342" x2="520" y2="370" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<text x="528" y="359" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">[Tidak]</text>
+<polyline points="625,388 678,388 678,203 285,203" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="342" x2="520" y2="430" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<text x="528" y="389" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">[Ya]</text>
+<line x1="520" y1="466" x2="520" y2="490" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+</svg>

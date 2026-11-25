@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1080" width="700" height="1080">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" /></marker></defs>
+<text x="350" y="20" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#000000" text-anchor="middle">Gambar 5. 15 Activity Diagram Alur Kerja Role Bapak Kepala Badan (Admin)</text>
+<rect x="10" y="30" width="680" height="1040" fill="none" stroke="#000000" stroke-width="1.5" />
+<rect x="10" y="30" width="340" height="30" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="50" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#000000" text-anchor="middle">Bapak Kepala Badan (Pimpinan Instansi)</text>
+<rect x="350" y="30" width="340" height="30" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="50" font-family="Segoe UI, sans-serif" font-size="11" font-weight="bold" fill="#000000" text-anchor="middle">Sistem Wasbang (Backend &amp; Database)</text>
+<line x1="350" y1="60" x2="350" y2="1070" stroke="#000000" stroke-width="1" stroke-dasharray="5,4" />
+<circle cx="180" cy="89" r="9" fill="#000000" stroke="#000000" />
+<rect x="75" y="125" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="141" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Buka Portal Wasbang &amp;</text>
+<text x="180" y="153" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Pilih Form Login</text>
+<rect x="75" y="195" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="211" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Input Akun Pimpinan Kaban</text>
+<text x="180" y="223" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">(Email &amp; Password)</text>
+<rect x="75" y="265" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="287" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Klik Tombol &quot;Masuk&quot;</text>
+<rect x="415" y="265" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="281" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Validasi Kredensial &amp;</text>
+<text x="520" y="293" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Cek Role &apos;admin&apos; (Kaban)</text>
+<polygon points="520,340 538,356 520,372 502,356" fill="none" stroke="#000000" stroke-width="1.2" />
+<rect x="415" y="400" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="416" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Tampilkan Peringatan</text>
+<text x="520" y="428" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">&quot;Kredensial Tidak Ditemukan&quot;</text>
+<rect x="415" y="465" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="481" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Buka Sesi Pimpinan &amp;</text>
+<text x="520" y="493" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Tampilkan Dasbor Eksekutif</text>
+<rect x="75" y="535" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="551" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Pilih Menu Manajemen User /</text>
+<text x="180" y="563" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Monitoring Capaian Wasbang</text>
+<rect x="75" y="605" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="621" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Buka Dokumen Rekapitulasi Dinas</text>
+<text x="180" y="633" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">yang Telah Diparaf Kabid</text>
+<polygon points="180,675 198,691 180,707 162,691" fill="none" stroke="#000000" stroke-width="1.2" />
+<rect x="75" y="745" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="761" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Tolak / Minta Klarifikasi</text>
+<text x="180" y="773" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Pelaksanaan Kegiatan Lapangan</text>
+<rect x="75" y="815" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="831" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Sahkan &amp; Bubuhkan Tanda Tangan (TTD)</text>
+<text x="180" y="843" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Mengetahui Kepala Badan</text>
+<rect x="415" y="815" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="831" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Validasi Pengesahan Akhir &amp;</text>
+<text x="520" y="843" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Kunci Arsip Rekapitulasi Sah</text>
+<rect x="75" y="885" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="901" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Pilih Menu &quot;Cetak Rekap Dinas&quot;</text>
+<text x="180" y="913" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Lengkap Lembar Pengesahan</text>
+<rect x="415" y="885" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="901" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Generate Lembar Rekapitulasi Resmi</text>
+<text x="520" y="913" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Kop Surat &amp; TTD Kaban Siap Cetak</text>
+<rect x="75" y="955" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="180" y="977" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">Klik Tombol &quot;Logout&quot;</text>
+<rect x="415" y="955" width="210" height="36" rx="10" ry="10" fill="none" stroke="#000000" stroke-width="1.2" />
+<text x="520" y="971" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Hapus Sesi Eksekutif Pimpinan &amp;</text>
+<text x="520" y="983" font-family="Segoe UI, sans-serif" font-size="9" fill="#000000" text-anchor="middle">Redirect ke Halaman Login</text>
+<circle cx="520" cy="1026" r="11" fill="none" stroke="#000000" stroke-width="1.5" />
+<circle cx="520" cy="1026" r="7" fill="#000000" stroke="#000000" />
+<line x1="180" y1="98" x2="180" y2="125" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="161" x2="180" y2="195" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="231" x2="180" y2="265" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="285" y1="283" x2="415" y2="283" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="301" x2="520" y2="340" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="372" x2="520" y2="400" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<text x="528" y="389" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">[Tidak]</text>
+<polyline points="625,418 678,418 678,213 285,213" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="372" x2="520" y2="465" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<text x="528" y="421.5" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">[Ya]</text>
+<polyline points="520,501 520,518 180,518 180,535" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="571" x2="180" y2="605" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="641" x2="180" y2="675" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="707" x2="180" y2="745" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<text x="188" y="729" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">[Revisi]</text>
+<polyline points="285,763 678,763 678,553 285,553" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="180" y1="707" x2="180" y2="815" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<text x="188" y="764" font-family="Segoe UI, sans-serif" font-size="8.5" font-weight="bold" fill="#000000">[Setuju]</text>
+<line x1="285" y1="833" x2="415" y2="833" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<polyline points="520,851 520,868 180,868 180,885" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="285" y1="903" x2="415" y2="903" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<polyline points="520,921 520,938 180,938 180,955" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="285" y1="973" x2="415" y2="973" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+<line x1="520" y1="991" x2="520" y2="1015" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+</svg>
