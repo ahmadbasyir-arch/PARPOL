@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\WasbangIzinUnduh;
 use App\Models\WasbangKegiatan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -154,6 +155,10 @@ class WasbangController extends Controller
             'Lainnya / Kegiatan Lapangan Terpadu',
         ];
 
+        // Data Permohonan Izin Unduh (Khusus Modul Wasbang)
+        $daftarIzin = WasbangIzinUnduh::with(['kegiatan', 'approver'])->latest()->get();
+        $pendingIzinCount = WasbangIzinUnduh::where('status', 'pending')->count();
+
         $viewData = compact(
             'kegiatans',
             'totalKegiatan',
@@ -161,7 +166,9 @@ class WasbangController extends Controller
             'totalVideo',
             'totalSelesai',
             'totalBerlangsung',
-            'kategoriList'
+            'kategoriList',
+            'daftarIzin',
+            'pendingIzinCount'
         );
 
         // Jika diminta tampilan publik atau pengguna belum login (Free User / Tamu / Peserta)
@@ -420,13 +427,76 @@ class WasbangController extends Controller
     }
 
     /**
-     * Unduh file media (foto / video / laporan) secara langsung
+     * Unduh file media (foto / video / laporan)
+     * CATATAN KEBIJAKAN IBU KABID WASBANG:
+     * - Free User / Pengunjung Publik wajib memiliki izin yang telah disetujui oleh Staf Pelaksana Wasbang
+     * - Pengguna internal kedinasan (Staf Wasbang, Ibu Kabid, Bapak Kepala Badan) dapat mengunduh langsung
      */
-    public function downloadMedia($id, $type)
+    public function downloadMedia(Request $request, $id, $type)
     {
         $kegiatan = WasbangKegiatan::findOrFail($id);
         $slug = Str::slug($kegiatan->nama_kegiatan);
 
+        // Cek apakah pengguna adalah pejabat/pegawai kedinasan internal yang sedang login
+        $isOfficial = Auth::check() && (
+            Auth::user()->isStafWasbang() || 
+            Auth::user()->isKabidWasbang() || 
+            Auth::user()->isKaban() || 
+            Auth::user()->isAdmin()
+        );
+
+        if (!$isOfficial) {
+            // Free User / Tamu Publik: Wajib memiliki izin unduh yang telah divalidasi oleh Staf Pelaksana
+            $token = $request->query('token');
+            $kode = $request->query('kode');
+
+            $izin = null;
+            if ($token) {
+                $izin = WasbangIzinUnduh::where('token_akses', $token)
+                    ->where('wasbang_kegiatan_id', $kegiatan->id)
+                    ->first();
+            } elseif ($kode) {
+                $izin = WasbangIzinUnduh::where('kode_izin', $kode)
+                    ->where('wasbang_kegiatan_id', $kegiatan->id)
+                    ->first();
+            }
+
+            if (!$izin || !$izin->canDownload()) {
+                $pesanError = 'Sesuai kebijakan Kepala Bidang Wasbang Bakesbangpol Kab. Tanah Laut, pengunduhan berkas dan dokumentasi kegiatan memerlukan izin validasi dari Staf Pelaksana Wasbang untuk mencegah penyalahgunaan. Silakan ajukan permohonan izin unduh.';
+                if ($izin) {
+                    if ($izin->isPending()) {
+                        $pesanError = 'Permohonan izin unduh Anda (' . $izin->kode_izin . ') masih MENUNGGU VALIDASI oleh Staf Pelaksana Wasbang. Mohon bersabar menunggu persetujuan petugas.';
+                    } elseif ($izin->isRejected()) {
+                        $pesanError = 'Permohonan izin unduh Anda (' . $izin->kode_izin . ') DITOLAK oleh Staf Pelaksana Wasbang. Catatan: ' . ($izin->catatan_staf ?? 'Berkas bersifat internal dinas.');
+                    } elseif ($izin->isExpired()) {
+                        $pesanError = 'Masa berlaku izin unduh Anda (' . $izin->kode_izin . ') telah KEDALUWARSA. Silakan ajukan permohonan baru.';
+                    }
+                }
+
+                return redirect()->route('wasbang.index', ['#kegiatan-' . $kegiatan->id])
+                    ->with('wasbang_error', $pesanError)
+                    ->with('minta_izin_kegiatan_id', $kegiatan->id)
+                    ->with('minta_izin_kegiatan_nama', $kegiatan->nama_kegiatan);
+            }
+
+            // Validasi jenis berkas yang diizinkan
+            if ($izin->jenis_berkas !== 'semua') {
+                if ($type === 'dokumen' && !in_array($izin->jenis_berkas, ['dokumen', 'lpj'])) {
+                    return redirect()->back()->with('wasbang_error', 'Izin unduh Anda (' . $izin->kode_izin . ') hanya berlaku untuk jenis berkas: ' . strtoupper($izin->jenis_berkas));
+                }
+                if ($type === 'foto' && $izin->jenis_berkas !== 'foto') {
+                    return redirect()->back()->with('wasbang_error', 'Izin unduh Anda (' . $izin->kode_izin . ') hanya berlaku untuk jenis berkas: ' . strtoupper($izin->jenis_berkas));
+                }
+                if ($type === 'video' && $izin->jenis_berkas !== 'video') {
+                    return redirect()->back()->with('wasbang_error', 'Izin unduh Anda (' . $izin->kode_izin . ') hanya berlaku untuk jenis berkas: ' . strtoupper($izin->jenis_berkas));
+                }
+            }
+
+            // Catat counter unduhan berhasil
+            $izin->increment('jumlah_diunduh');
+        }
+
+        // Eksekusi pengunduhan berkas fisik dari server
         if ($type === 'foto' && $kegiatan->foto) {
             $filePath = public_path($kegiatan->foto);
             if (File::exists($filePath)) {
@@ -448,6 +518,134 @@ class WasbangController extends Controller
         }
 
         return redirect()->back()->with('wasbang_error', 'Berkas media yang diminta tidak tersedia di penyimpanan server.');
+    }
+
+    /**
+     * Pengajuan Permohonan Izin Unduh Arsip oleh Free User / Pengunjung Publik
+     */
+    public function ajukanIzinUnduh(Request $request)
+    {
+        $validated = $request->validate([
+            'wasbang_kegiatan_id' => 'required|exists:wasbang_kegiatans,id',
+            'nama_pemohon' => 'required|string|max:255',
+            'instansi' => 'required|string|max:255',
+            'kontak' => 'required|string|max:100',
+            'jenis_berkas' => 'required|string|in:semua,foto,video,dokumen',
+            'keperluan' => 'required|string|max:1000',
+        ], [
+            'wasbang_kegiatan_id.required' => 'Kegiatan yang diajukan tidak valid.',
+            'nama_pemohon.required' => 'Nama lengkap pemohon wajib diisi.',
+            'instansi.required' => 'Asal instansi / sekolah / organisasi wajib diisi.',
+            'kontak.required' => 'Nomor WhatsApp atau Email aktif wajib diisi.',
+            'jenis_berkas.required' => 'Pilih jenis arsip yang ingin diunduh.',
+            'keperluan.required' => 'Tuliskan alasan / tujuan keperluan pengunduhan arsip.',
+        ]);
+
+        $kegiatan = WasbangKegiatan::findOrFail($validated['wasbang_kegiatan_id']);
+        $kodeIzin = WasbangIzinUnduh::generateKodeIzin();
+
+        $izin = WasbangIzinUnduh::create([
+            'kode_izin' => $kodeIzin,
+            'wasbang_kegiatan_id' => $kegiatan->id,
+            'jenis_berkas' => $validated['jenis_berkas'],
+            'nama_pemohon' => trim($validated['nama_pemohon']),
+            'instansi' => trim($validated['instansi']),
+            'kontak' => trim($validated['kontak']),
+            'keperluan' => trim($validated['keperluan']),
+            'status' => 'pending',
+        ]);
+
+        return redirect()->back()
+            ->with('wasbang_success', "Permohonan izin unduh berhasil dikirim kepada Staf Pelaksana Wasbang! Kode Tiket Anda: {$kodeIzin}. Mohon menunggu validasi petugas.")
+            ->with('kode_izin_terbaru', $kodeIzin)
+            ->with('izin_terbaru_id', $izin->id);
+    }
+
+    /**
+     * Cek Status Permohonan Izin Unduh oleh Free User
+     */
+    public function cekStatusIzinUnduh(Request $request)
+    {
+        $request->validate([
+            'kata_kunci' => 'required|string|max:100',
+        ], [
+            'kata_kunci.required' => 'Masukkan Kode Tiket Izin (contoh: WBS-IZIN-XXXX) atau Nomor WhatsApp pemohon.',
+        ]);
+
+        $query = trim($request->kata_kunci);
+        $izin = WasbangIzinUnduh::with('kegiatan')
+            ->where('kode_izin', $query)
+            ->orWhere('kontak', $query)
+            ->latest()
+            ->first();
+
+        if (!$izin) {
+            return redirect()->back()
+                ->with('wasbang_error', "Data permohonan izin dengan kode tiket atau kontak \"{$query}\" tidak ditemukan dalam sistem.")
+                ->withInput();
+        }
+
+        return redirect()->back()
+            ->with('hasil_cek_izin', $izin);
+    }
+
+    /**
+     * Staf Pelaksana Wasbang Menyetujui Izin Unduh Free User
+     */
+    public function setujuiIzinUnduh(Request $request, $id)
+    {
+        if (!Auth::check() || (!Auth::user()->isStafWasbang() && !Auth::user()->isAdmin())) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Akses ditolak. Validasi persetujuan izin unduh hanya dapat dilakukan oleh Staf Pelaksana Wasbang.');
+        }
+
+        $izin = WasbangIzinUnduh::findOrFail($id);
+        $token = WasbangIzinUnduh::generateTokenAkses();
+
+        $catatan = $request->input('catatan_staf');
+        if (empty($catatan)) {
+            $catatan = 'Disetujui oleh Staf Pelaksana Wasbang. Berkas diizinkan untuk keperluan resmi/edukasi yang sah.';
+        }
+
+        $izin->update([
+            'status' => 'approved',
+            'approved_by' => Auth::id(),
+            'approved_at' => Carbon::now(),
+            'token_akses' => $token,
+            'expires_at' => Carbon::now()->addDays(7), // masa berlaku 7 hari
+            'catatan_staf' => trim($catatan),
+        ]);
+
+        return redirect()->back()
+            ->with('wasbang_success', "Permohonan izin unduh dari {$izin->nama_pemohon} ({$izin->kode_izin}) berhasil DISETUJUI. Token akses telah aktif.");
+    }
+
+    /**
+     * Staf Pelaksana Wasbang Menolak Izin Unduh Free User
+     */
+    public function tolakIzinUnduh(Request $request, $id)
+    {
+        if (!Auth::check() || (!Auth::user()->isStafWasbang() && !Auth::user()->isAdmin())) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Akses ditolak. Validasi penolakan izin unduh hanya dapat dilakukan oleh Staf Pelaksana Wasbang.');
+        }
+
+        $izin = WasbangIzinUnduh::findOrFail($id);
+
+        $catatan = $request->input('catatan_staf');
+        if (empty($catatan)) {
+            $catatan = 'Permohonan belum dapat disetujui oleh Staf Pelaksana Wasbang karena berkas bersifat internal atau tujuan belum memenuhi kriteria dinas.';
+        }
+
+        $izin->update([
+            'status' => 'rejected',
+            'approved_by' => Auth::id(),
+            'approved_at' => Carbon::now(),
+            'catatan_staf' => trim($catatan),
+        ]);
+
+        return redirect()->back()
+            ->with('wasbang_success', "Permohonan izin unduh dari {$izin->nama_pemohon} ({$izin->kode_izin}) telah DITOLAK dengan catatan yang tersimpan.");
     }
 
     /**

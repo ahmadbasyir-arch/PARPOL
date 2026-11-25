@@ -434,4 +434,172 @@ class WasbangTest extends TestCase
         $response->assertSee('Formulir Pengarsipan Dokumentasi Kegiatan Lapangan');
         $response->assertSee('Daftar Dokumentasi yang Telah Tersimpan di Server');
     }
+
+    /**
+     * Test Free User tidak dapat mengunduh berkas langsung tanpa izin (Kebijakan Ibu Kabid Wasbang)
+     */
+    public function test_free_user_cannot_download_without_permission(): void
+    {
+        $this->seed(WasbangKegiatanSeeder::class);
+        $kegiatan = WasbangKegiatan::first();
+
+        // Coba unduh dokumen tanpa izin/token
+        $response = $this->get(route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'dokumen']));
+
+        $response->assertRedirect();
+        $response->assertSessionHas('wasbang_error');
+    }
+
+    /**
+     * Test Free User dapat mengajukan permohonan izin unduh
+     */
+    public function test_free_user_can_submit_download_permission_request(): void
+    {
+        $this->seed(WasbangKegiatanSeeder::class);
+        $kegiatan = WasbangKegiatan::first();
+
+        $response = $this->post(route('wasbang.izin.ajukan'), [
+            'wasbang_kegiatan_id' => $kegiatan->id,
+            'nama_pemohon' => 'Ahmad Fauzi',
+            'instansi' => 'SMAN 1 Pelaihari',
+            'kontak' => '081234567890',
+            'jenis_berkas' => 'dokumen',
+            'keperluan' => 'Untuk kelengkapan laporan kegiatan kesiswaan',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('wasbang_success');
+        $response->assertSessionHas('kode_izin_terbaru');
+
+        $this->assertDatabaseHas('wasbang_izin_unduhs', [
+            'wasbang_kegiatan_id' => $kegiatan->id,
+            'nama_pemohon' => 'Ahmad Fauzi',
+            'instansi' => 'SMAN 1 Pelaihari',
+            'kontak' => '081234567890',
+            'jenis_berkas' => 'dokumen',
+            'status' => 'pending',
+        ]);
+    }
+
+    /**
+     * Test Free User dapat mengecek status permohonan izin unduh berdasarkan kode tiket
+     */
+    public function test_free_user_can_check_permission_status(): void
+    {
+        $this->seed(WasbangKegiatanSeeder::class);
+        $kegiatan = WasbangKegiatan::first();
+
+        // Buat permohonan izin
+        $this->post(route('wasbang.izin.ajukan'), [
+            'wasbang_kegiatan_id' => $kegiatan->id,
+            'nama_pemohon' => 'Ahmad Fauzi',
+            'instansi' => 'SMAN 1 Pelaihari',
+            'kontak' => '081234567890',
+            'jenis_berkas' => 'dokumen',
+            'keperluan' => 'Untuk arsip sekolah',
+        ]);
+
+        $kodeIzin = session('kode_izin_terbaru');
+
+        $response = $this->post(route('wasbang.izin.cek'), [
+            'kata_kunci' => $kodeIzin,
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('hasil_cek_izin');
+    }
+
+    /**
+     * Test Staf Wasbang dapat menyetujui permohonan izin unduh
+     */
+    public function test_staf_wasbang_can_approve_permission_request(): void
+    {
+        $this->seed([UserSeeder::class, WasbangKegiatanSeeder::class]);
+        $staf = User::where('email', 'wasbang@tanahlautkab.go.id')->first();
+        $kegiatan = WasbangKegiatan::first();
+
+        $izin = \App\Models\WasbangIzinUnduh::create([
+            'wasbang_kegiatan_id' => $kegiatan->id,
+            'kode_izin' => \App\Models\WasbangIzinUnduh::generateKodeIzin(),
+            'nama_pemohon' => 'Rina Amalia',
+            'instansi' => 'Purna Paskibraka Indonesia Tala',
+            'kontak' => '081298765432',
+            'jenis_berkas' => 'semua',
+            'keperluan' => 'Penyusunan album alumni paskibraka',
+            'status' => 'pending',
+        ]);
+
+        $response = $this->actingAs($staf)->post(route('wasbang.izin.setujui', $izin->id), [
+            'catatan_staf' => 'Disetujui untuk kegiatan PPI Tanah Laut.',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('wasbang_success');
+
+        $izin->refresh();
+        $this->assertEquals('approved', $izin->status);
+        $this->assertNotNull($izin->token_akses);
+        $this->assertEquals($staf->id, $izin->approved_by);
+        $this->assertTrue($izin->canDownload());
+    }
+
+    /**
+     * Test Staf Wasbang dapat menolak permohonan izin unduh
+     */
+    public function test_staf_wasbang_can_reject_permission_request(): void
+    {
+        $this->seed([UserSeeder::class, WasbangKegiatanSeeder::class]);
+        $staf = User::where('email', 'wasbang@tanahlautkab.go.id')->first();
+        $kegiatan = WasbangKegiatan::first();
+
+        $izin = \App\Models\WasbangIzinUnduh::create([
+            'wasbang_kegiatan_id' => $kegiatan->id,
+            'kode_izin' => \App\Models\WasbangIzinUnduh::generateKodeIzin(),
+            'nama_pemohon' => 'Oknum Tanpa Instansi',
+            'instansi' => 'Umum',
+            'kontak' => '081111111111',
+            'jenis_berkas' => 'semua',
+            'keperluan' => 'Mau download saja',
+            'status' => 'pending',
+        ]);
+
+        $response = $this->actingAs($staf)->post(route('wasbang.izin.tolak', $izin->id), [
+            'catatan_staf' => 'Permohonan ditolak karena berkas bersifat internal dinas.',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('wasbang_success');
+
+        $izin->refresh();
+        $this->assertEquals('rejected', $izin->status);
+        $this->assertFalse($izin->canDownload());
+        $this->assertEquals('Permohonan ditolak karena berkas bersifat internal dinas.', $izin->catatan_staf);
+    }
+
+    /**
+     * Test pejabat dinas internal dapat mengunduh langsung tanpa izin token
+     */
+    public function test_internal_officials_can_download_directly(): void
+    {
+        $this->seed([UserSeeder::class, WasbangKegiatanSeeder::class]);
+        $kabid = User::where('email', 'kabid.wasbang@tanahlautkab.go.id')->first();
+        $kegiatan = WasbangKegiatan::first();
+
+        // Buat file dummy di public path jika belum ada agar download response dapat dihasilkan
+        $dummyPath = public_path('uploads/wasbang/dummy.pdf');
+        if (!file_exists(dirname($dummyPath))) {
+            mkdir(dirname($dummyPath), 0777, true);
+        }
+        file_put_contents($dummyPath, '%PDF-1.4 dummy content');
+        $kegiatan->update(['dokumen_laporan' => 'uploads/wasbang/dummy.pdf']);
+
+        $response = $this->actingAs($kabid)->get(route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'dokumen']));
+
+        $response->assertStatus(200);
+
+        // Hapus file dummy setelah test
+        if (file_exists($dummyPath)) {
+            @unlink($dummyPath);
+        }
+    }
 }

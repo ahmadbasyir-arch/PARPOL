@@ -196,4 +196,12 @@ class WasbangKegiatan extends Model
     {
         return count($this->semua_foto_urls);
     }
+
+    /**
+     * Relasi ke permohonan izin unduh dari pengguna publik / free user
+     */
+    public function izinUnduhs()
+    {
+        return $this->hasMany(WasbangIzinUnduh::class, 'wasbang_kegiatan_id');
+    }
 }

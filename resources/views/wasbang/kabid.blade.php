@@ -132,9 +132,13 @@
                             <span>Kewenangan Cetak:</span>
                             <strong class="text-white">Berita Acara &amp; Rekap</strong>
                         </div>
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between mb-1">
                             <span>Input Teknis Foto:</span>
                             <strong class="text-warning">Oleh Staf Pelaksana</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Proteksi Unduh Free User:</span>
+                            <strong class="text-success"><i class="bi bi-shield-check me-1"></i>Tervalidasi Staf</strong>
                         </div>
                     </div>
                 </div>
@@ -160,6 +164,36 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
+
+        <!-- Banner Arahan & Kebijakan Ibu Kabid: Proteksi Arsip & Validasi Izin Unduh -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); color: #ffffff; border-left: 6px solid #f59e0b !important;">
+            <div class="card-body p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-3 rounded-circle bg-warning text-dark fs-3 shadow-sm">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill text-uppercase" style="font-size: 0.72rem;">
+                                <i class="bi bi-shield-check me-1"></i> Kebijakan Pengendalian Dokumen Aktif
+                            </span>
+                            <span class="badge bg-success text-white fw-bold px-2 py-1 rounded-pill">
+                                Sistem Terproteksi
+                            </span>
+                        </div>
+                        <h5 class="fw-bold m-0 text-white">SOP Validasi Pengunduhan Arsip Dokumentasi Berjalan</h5>
+                        <p class="small text-white-50 m-0 mt-1" style="max-width: 760px;">
+                            Sesuai arahan kebijakan Anda, pengunjung publik/free user tidak dapat mengunduh berkas LPJ, foto hasil kegiatan paskibraka, maupun video secara langsung tanpa izin. Seluruh permohonan unduh wajib melalui telaah dan validasi persetujuan oleh <strong>Staf Pelaksana Wasbang</strong> guna mencegah penyalahgunaan dokumentasi dinas.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('wasbang.index', ['view' => 'publik']) }}" class="btn btn-outline-warning btn-sm px-3 py-2 fw-semibold rounded-3 text-white">
+                        <i class="bi bi-eye-fill me-1"></i> Tinjau Portal Publik
+                    </a>
+                </div>
+            </div>
+        </div>
 
         <!-- Statistik Ringkasan Eksekutif Bidang Wasbang -->
         <div class="row g-3 mb-4">

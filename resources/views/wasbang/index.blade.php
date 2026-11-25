@@ -468,6 +468,109 @@
             </div>
         @endif
 
+        {{-- Banner Notifikasi Tiket Permohonan Izin Baru --}}
+        @if(session('kode_izin_terbaru'))
+            <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 6px solid #10b981 !important; background: #ecfdf5;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="p-3 rounded-circle bg-success text-white fs-3 shadow-sm">
+                            <i class="bi bi-ticket-perforated-fill"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="badge bg-success text-white fw-bold px-3 py-1 rounded-pill mb-1 text-uppercase" style="font-size: 0.72rem;">
+                                <i class="bi bi-clock-history me-1"></i> Permohonan Izin Unduh Berhasil Terkirim
+                            </span>
+                            <h5 class="fw-bold m-0 text-dark">Kode Tiket Anda: <span class="text-success">{{ session('kode_izin_terbaru') }}</span></h5>
+                            <p class="small text-muted m-0 mt-1">
+                                Permohonan Anda telah masuk ke sistem dan sedang menunggu validasi persetujuan oleh <strong>Staf Pelaksana Wasbang</strong>. Simpan kode tiket ini untuk memantau status atau gunakan tombol <strong>"Cek Status Izin Unduh"</strong> di bawah.
+                            </p>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-outline-success btn-sm px-3 py-2 fw-bold rounded-3" data-bs-toggle="modal" data-bs-target="#modalCekStatusIzin">
+                                <i class="bi bi-search me-1"></i> Cek Status Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        {{-- Banner Hasil Cek Status Izin Unduh --}}
+        @if(session('hasil_cek_izin'))
+            @php $hasilIzin = session('hasil_cek_izin'); @endphp
+            <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="border-left: 6px solid {{ $hasilIzin->isApproved() ? '#10b981' : ($hasilIzin->isPending() ? '#f59e0b' : '#ef4444') }} !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge {{ $hasilIzin->isApproved() ? 'bg-success' : ($hasilIzin->isPending() ? 'bg-warning text-dark' : 'bg-danger') }} px-3 py-1.5 rounded-pill fw-bold">
+                                {{ $hasilIzin->status_label }}
+                            </span>
+                            <span class="fw-bold text-dark fs-6">Tiket: <code>{{ $hasilIzin->kode_izin }}</code></span>
+                        </div>
+                        <small class="text-muted">Diajukan: {{ $hasilIzin->created_at->translatedFormat('d F Y H:i') }} WITA</small>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <small class="text-muted d-block">Nama Pemohon &amp; Instansi:</small>
+                            <strong class="text-dark">{{ $hasilIzin->nama_pemohon }}</strong>
+                            <div class="small text-secondary">{{ $hasilIzin->instansi }} &bull; {{ $hasilIzin->kontak }}</div>
+                        </div>
+                        <div class="col-md-5">
+                            <small class="text-muted d-block">Kegiatan yang Diminta:</small>
+                            <strong class="text-danger">{{ $hasilIzin->kegiatan->nama_kegiatan ?? 'Kegiatan Wasbang' }}</strong>
+                            <div class="small text-muted"><i class="bi bi-file-earmark-check me-1"></i>Berkas: {{ strtoupper($hasilIzin->jenis_berkas) }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Keperluan:</small>
+                            <span class="small text-dark">{{ $hasilIzin->keperluan }}</span>
+                        </div>
+                    </div>
+
+                    @if($hasilIzin->isApproved())
+                        <div class="p-3 bg-success-subtle rounded-3 border border-success-subtle d-flex flex-wrap align-items-center justify-content-between gap-3">
+                            <div>
+                                <strong class="text-success d-block"><i class="bi bi-check-circle-fill me-1"></i> Izin Telah Disetujui oleh Staf Pelaksana Wasbang!</strong>
+                                <small class="text-muted">
+                                    Catatan Petugas: <em>"{{ $hasilIzin->catatan_staf ?? 'Disetujui untuk keperluan resmi.' }}"</em> &bull; 
+                                    Berlaku hingga: <strong>{{ $hasilIzin->expires_at ? $hasilIzin->expires_at->translatedFormat('d F Y H:i') : '7 Hari' }} WITA</strong>
+                                </small>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                @if($hasilIzin->kegiatan && $hasilIzin->kegiatan->dokumen_laporan && in_array($hasilIzin->jenis_berkas, ['semua', 'dokumen', 'lpj']))
+                                    <a href="{{ route('wasbang.download', ['id' => $hasilIzin->wasbang_kegiatan_id, 'type' => 'dokumen', 'token' => $hasilIzin->token_akses]) }}" class="btn btn-primary btn-sm fw-bold">
+                                        <i class="bi bi-file-earmark-arrow-down-fill me-1"></i> Unduh Berkas LPJ
+                                    </a>
+                                @endif
+                                @if($hasilIzin->kegiatan && $hasilIzin->kegiatan->foto && in_array($hasilIzin->jenis_berkas, ['semua', 'foto']))
+                                    <a href="{{ route('wasbang.download', ['id' => $hasilIzin->wasbang_kegiatan_id, 'type' => 'foto', 'token' => $hasilIzin->token_akses]) }}" class="btn btn-danger btn-sm fw-bold">
+                                        <i class="bi bi-image-fill me-1"></i> Unduh Foto Utama
+                                    </a>
+                                @endif
+                                @if($hasilIzin->kegiatan && $hasilIzin->kegiatan->video && in_array($hasilIzin->jenis_berkas, ['semua', 'video']))
+                                    <a href="{{ route('wasbang.download', ['id' => $hasilIzin->wasbang_kegiatan_id, 'type' => 'video', 'token' => $hasilIzin->token_akses]) }}" class="btn btn-dark btn-sm fw-bold">
+                                        <i class="bi bi-film me-1"></i> Unduh Video
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                    @elseif($hasilIzin->isPending())
+                        <div class="p-3 bg-warning-subtle rounded-3 border border-warning-subtle">
+                            <i class="bi bi-hourglass-split text-warning me-1"></i>
+                            <strong>Status: Menunggu Validasi Petugas.</strong>
+                            <span class="small text-muted ms-1">Permohonan Anda sedang dalam antrean pemeriksaan oleh Staf Pelaksana Wasbang Bakesbangpol Kab. Tanah Laut. Silakan periksa kembali berkala.</span>
+                        </div>
+                    @elseif($hasilIzin->isRejected())
+                        <div class="p-3 bg-danger-subtle rounded-3 border border-danger-subtle">
+                            <i class="bi bi-x-circle-fill text-danger me-1"></i>
+                            <strong>Status: Permohonan Belum Dapat Disetujui.</strong>
+                            <div class="small text-muted mt-1">Catatan Staf: <em>"{{ $hasilIzin->catatan_staf ?? 'Berkas bersifat internal dinas atau tujuan belum memenuhi kriteria.' }}"</em></div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        @endif
+
         <!-- Banner Hak Akses 4 Pengguna (Ibu Auranti, Staf Wasbang, Pak Bambang, Tamu/Peserta Free User) -->
         @auth
             @if(auth()->user()->isKabidWasbang())
@@ -561,21 +664,25 @@
                 <div class="card-body p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
                     <div class="d-flex align-items-center gap-3">
                         <div class="p-3 rounded-circle bg-danger-subtle text-danger fs-3 shadow-sm">
-                            <i class="bi bi-people-fill"></i>
+                            <i class="bi bi-shield-lock-fill"></i>
                         </div>
                         <div>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold px-3 py-1 rounded-pill mb-1 text-uppercase" style="font-size: 0.72rem;">
-                                <i class="bi bi-unlock-fill me-1"></i> Mode Tamu &amp; Peserta Kegiatan (Free Access &bull; Tanpa Perlu Login)
+                            <span class="badge bg-danger text-white fw-bold px-3 py-1 rounded-pill mb-1 text-uppercase" style="font-size: 0.72rem;">
+                                <i class="bi bi-shield-check me-1"></i> Mode Tamu &amp; Peserta Kegiatan &bull; Kebijakan Pengendalian Arsip Kegiatan
                             </span>
                             <h5 class="fw-bold m-0 text-dark">Portal Galeri Dokumentasi Terbuka Wasbang</h5>
-                            <p class="small text-muted m-0 mt-1" style="max-width: 720px;">
-                                Selamat datang Bapak/Ibu tamu undangan, siswa-siswi sekolah, organisasi kepemudaan, dan peserta kegiatan. Anda dapat <strong>mencari dokumentasi acara</strong> yang telah diikuti, melihat album foto lapangan, membaca kronologi hasil kegiatan, dan <strong>mengunduh foto dokumentasi secara bebas</strong> tanpa harus memiliki akun.
+                            <p class="small text-muted m-0 mt-1" style="max-width: 760px;">
+                                Selamat datang Bapak/Ibu tamu undangan, siswa-siswi sekolah, organisasi kepemudaan, dan masyarakat. Anda dapat leluasa melihat daftar dokumentasi acara dan rincian berita acara lapangan.<br>
+                                <span class="text-danger fw-semibold"><i class="bi bi-info-circle me-1"></i>Catatan Kebijakan:</span> Sesuai arahan Ibu Kepala Bidang Wasbang, guna mencegah foto kegiatan dan hasil pengarsipan dinas disalahgunakan oleh pihak yang tidak bertanggung jawab, <strong>pengunduhan berkas, LPJ, foto, dan video kegiatan wajib divalidasi izinnya oleh Staf Pelaksana Wasbang</strong>.
                             </p>
                         </div>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-danger btn-sm px-3 py-2 fw-bold rounded-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalCekStatusIzin">
+                            <i class="bi bi-search me-1"></i> Cek Status Izin Unduh
+                        </button>
                         <a href="{{ route('wasbang.login') }}" class="btn btn-outline-danger btn-sm px-3 py-2 fw-bold rounded-3">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Login Khusus Petugas Wasbang
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login Petugas Wasbang
                         </a>
                     </div>
                 </div>
@@ -875,9 +982,15 @@
 
                                 <div class="d-flex align-items-center gap-2 pt-1">
                                     @if($kegiatan->dokumen_laporan)
-                                        <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'dokumen']) }}" class="btn btn-sm btn-light border text-primary fw-semibold rounded-2 flex-grow-1 text-truncate" title="Unduh Berkas Surat / LPJ (.{{ pathinfo($kegiatan->dokumen_laporan, PATHINFO_EXTENSION) }})">
-                                            <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Unduh Berkas
-                                        </a>
+                                        @auth
+                                            <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'dokumen']) }}" class="btn btn-sm btn-light border text-primary fw-semibold rounded-2 flex-grow-1 text-truncate" title="Unduh Berkas Surat / LPJ (.{{ pathinfo($kegiatan->dokumen_laporan, PATHINFO_EXTENSION) }})">
+                                                <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Unduh Berkas
+                                            </a>
+                                        @else
+                                            <button type="button" class="btn btn-sm btn-light border text-danger fw-semibold rounded-2 flex-grow-1 text-truncate" data-bs-toggle="modal" data-bs-target="#modalMintaIzin{{ $kegiatan->id }}" title="Minta Izin Unduh Berkas kepada Staf Wasbang">
+                                                <i class="bi bi-shield-lock-fill text-danger me-1"></i> Unduh Berkas
+                                            </button>
+                                        @endauth
                                     @endif
 
                                     <a href="{{ route('wasbang.cetak.detail', $kegiatan->id) }}" target="_blank" class="btn btn-sm btn-light border text-dark fw-semibold rounded-2 flex-grow-1 text-center text-truncate" title="Cetak Lembar Berita Acara Resmi (A4)">
@@ -927,9 +1040,15 @@
                                                     <i class="bi bi-images text-danger me-1"></i> Album Foto Dokumentasi ({{ $kegiatan->jumlah_foto }} Foto Tersimpan)
                                                 </h6>
                                                 @if($kegiatan->foto)
-                                                    <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'foto']) }}" class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill" style="font-size: 0.78rem;">
-                                                        <i class="bi bi-download me-1"></i> Unduh Foto Utama
-                                                    </a>
+                                                    @auth
+                                                        <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'foto']) }}" class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill" style="font-size: 0.78rem;">
+                                                            <i class="bi bi-download me-1"></i> Unduh Foto Utama
+                                                        </a>
+                                                    @else
+                                                        <button type="button" class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#modalMintaIzin{{ $kegiatan->id }}" style="font-size: 0.78rem;">
+                                                            <i class="bi bi-shield-lock-fill me-1"></i> Minta Izin Unduh Foto
+                                                        </button>
+                                                    @endauth
                                                 @endif
                                             </div>
 
@@ -972,9 +1091,15 @@
                                                         <small class="text-muted">Format .{{ pathinfo($kegiatan->dokumen_laporan, PATHINFO_EXTENSION) }} &bull; Bukti administrasi resmi kegiatan dinas luar lapangan</small>
                                                     </div>
                                                 </div>
-                                                <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'dokumen']) }}" class="btn btn-sm btn-primary rounded-3 px-3 py-2 fw-semibold">
-                                                    <i class="bi bi-download me-1"></i> Unduh Berkas Surat / LPJ
-                                                </a>
+                                                @auth
+                                                    <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'dokumen']) }}" class="btn btn-sm btn-primary rounded-3 px-3 py-2 fw-semibold">
+                                                        <i class="bi bi-download me-1"></i> Unduh Berkas Surat / LPJ
+                                                    </a>
+                                                @else
+                                                    <button type="button" class="btn btn-sm btn-danger rounded-3 px-3 py-2 fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalMintaIzin{{ $kegiatan->id }}">
+                                                        <i class="bi bi-shield-lock-fill me-1"></i> Minta Izin Unduh Berkas / LPJ
+                                                    </button>
+                                                @endauth
                                             </div>
                                         </div>
                                     @elseif($kegiatan->jumlah_foto === 0)
@@ -993,9 +1118,15 @@
                                                 Browser Anda tidak mendukung tag video.
                                             </video>
                                             <div class="text-end mt-2">
-                                                <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'video']) }}" class="btn btn-sm btn-light">
-                                                    <i class="bi bi-download me-1"></i> Unduh File Video
-                                                </a>
+                                                @auth
+                                                    <a href="{{ route('wasbang.download', ['id' => $kegiatan->id, 'type' => 'video']) }}" class="btn btn-sm btn-light">
+                                                        <i class="bi bi-download me-1"></i> Unduh File Video
+                                                    </a>
+                                                @else
+                                                    <button type="button" class="btn btn-sm btn-light text-danger fw-semibold" data-bs-toggle="modal" data-bs-target="#modalMintaIzin{{ $kegiatan->id }}">
+                                                        <i class="bi bi-shield-lock-fill me-1"></i> Minta Izin Unduh Video
+                                                    </button>
+                                                @endauth
                                             </div>
                                         </div>
                                     @elseif($kegiatan->video_url)
@@ -1061,6 +1192,82 @@
                                     </div>
                                     <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Tutup</button>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Pengajuan Izin Unduh Khusus Free User / Tamu -->
+                    <div class="modal fade" id="modalMintaIzin{{ $kegiatan->id }}" tabindex="-1" aria-labelledby="modalMintaIzinLabel{{ $kegiatan->id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+                                <div class="modal-header bg-danger text-white p-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-shield-lock-fill fs-4"></i>
+                                        <div>
+                                            <h5 class="modal-title fw-bold m-0" id="modalMintaIzinLabel{{ $kegiatan->id }}" style="font-size: 1.05rem;">
+                                                Permohonan Izin Unduh Arsip Kegiatan
+                                            </h5>
+                                            <small class="text-white-50">Validasi Resmi Staf Pelaksana Wasbang Bakesbangpol Tala</small>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <form action="{{ route('wasbang.izin.ajukan') }}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="wasbang_kegiatan_id" value="{{ $kegiatan->id }}">
+                                    <div class="modal-body p-4">
+                                        <div class="alert alert-warning border-0 rounded-3 small p-3 mb-3 d-flex align-items-start gap-2">
+                                            <i class="bi bi-shield-exclamation text-warning fs-5 flex-shrink-0"></i>
+                                            <div>
+                                                <strong>Kebijakan Kepala Bidang Wasbang:</strong><br>
+                                                Sesuai instruksi Ibu Kepala Bidang Wasbang Bakesbangpol Kab. Tanah Laut, pengunduhan berkas kegiatan (hasil seleksi paskibraka, dokumentasi foto, video, dan LPJ) wajib divalidasi oleh <strong>Staf Pelaksana Wasbang</strong> guna menghindari penyalahgunaan dokumentasi dinas oleh pihak yang tidak bertanggung jawab.
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3 p-2.5 bg-light rounded-3 border">
+                                            <small class="text-muted d-block" style="font-size: 0.76rem;">Kegiatan yang diminta:</small>
+                                            <strong class="text-dark d-block" style="font-size: 0.92rem;">{{ $kegiatan->nama_kegiatan }}</strong>
+                                            <small class="text-danger"><i class="bi bi-geo-alt-fill me-1"></i>{{ $kegiatan->lokasi }}</small>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold text-dark small">Nama Lengkap Pemohon <span class="text-danger">*</span></label>
+                                            <input type="text" name="nama_pemohon" class="form-control rounded-3" placeholder="Contoh: Muhammad Rizki" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold text-dark small">Asal Instansi / Sekolah / Organisasi <span class="text-danger">*</span></label>
+                                            <input type="text" name="instansi" class="form-control rounded-3" placeholder="Contoh: SMAN 1 Kintap / DPD KNPI Tala / Universitas..." required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold text-dark small">Nomor WhatsApp / Kontak <span class="text-danger">*</span></label>
+                                            <input type="text" name="kontak" class="form-control rounded-3" placeholder="Contoh: 081234567890" required>
+                                            <div class="form-text text-muted small">Staf Pelaksana dapat menghubungi nomor ini untuk verifikasi tambahan.</div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold text-dark small">Jenis Berkas yang Ingin Diunduh <span class="text-danger">*</span></label>
+                                            <select name="jenis_berkas" class="form-select rounded-3" required>
+                                                <option value="semua">Semua Dokumentasi (Foto, Video, dan Berkas/LPJ)</option>
+                                                <option value="dokumen">Berkas Surat Tugas / Hasil / LPJ (.pdf/.docx)</option>
+                                                <option value="foto">Foto-Foto Dokumentasi Kegiatan</option>
+                                                <option value="video">Rekaman Video Kegiatan</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-2">
+                                            <label class="form-label fw-bold text-dark small">Tujuan &amp; Alasan Pengunduhan <span class="text-danger">*</span></label>
+                                            <textarea name="keperluan" rows="3" class="form-control rounded-3" placeholder="Sebutkan keperluan penggunaan arsip, contoh: Bukti kelengkapan laporan sekolah, dokumentasi portofolio siswa, atau arsip kepemudaan..." required></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer bg-light p-3 d-flex justify-content-between">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm px-3 fw-semibold" data-bs-dismiss="modal">Tutup</button>
+                                        <button type="submit" class="btn btn-danger btn-sm px-4 fw-bold shadow-sm">
+                                            <i class="bi bi-send-fill me-1"></i> Kirim Permohonan Izin
+                                        </button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -1539,16 +1746,19 @@
                     <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white border border-light-subtle">
                         <div class="card-body p-5 text-center">
                             <div class="p-3 d-inline-block rounded-circle bg-danger-subtle text-danger fs-1 mb-3">
-                                <i class="bi bi-lock-fill"></i>
+                                <i class="bi bi-shield-lock-fill"></i>
                             </div>
                             <h4 class="fw-bold text-dark mb-2">Formulir Pengarsipan Khusus Staf Pelaksana</h4>
                             <p class="text-muted max-w-lg mx-auto mb-4" style="line-height: 1.8;">
-                                Halaman penginputan dan pengunggahan dokumentasi baru hanya diperuntukkan bagi <strong>Staf Pelaksana Bidang Wasbang</strong> yang bertugas ke lapangan. Bagi Bapak/Ibu tamu undangan, siswa-siswi, dan peserta kegiatan (Free User), Anda dipersilakan untuk melihat galeri foto serta mengunduh dokumentasi kegiatan yang telah terlaksana secara bebas pada daftar di atas tanpa perlu login.
+                                Halaman penginputan dan pengunggahan dokumentasi baru hanya diperuntukkan bagi <strong>Staf Pelaksana Bidang Wasbang</strong> yang bertugas ke lapangan. Bagi Bapak/Ibu tamu undangan, siswa-siswi, dan peserta kegiatan (Free User), Anda dipersilakan untuk melihat galeri foto serta rincian berita acara kegiatan pada daftar di atas. Untuk mengunduh berkas LPJ, foto asli, atau rekaman video, silakan klik tombol <strong>"Minta Izin Unduh"</strong> pada kartu kegiatan.
                             </p>
                             <div class="d-flex justify-content-center gap-2 flex-wrap">
                                 <a href="#arsip-kegiatan" class="btn btn-danger px-4 py-2 fw-semibold rounded-3">
-                                    <i class="bi bi-images me-1"></i> Lihat Galeri Foto Kegiatan Anda
+                                    <i class="bi bi-images me-1"></i> Tinjau Galeri Kegiatan
                                 </a>
+                                <button type="button" class="btn btn-outline-danger px-4 py-2 fw-semibold rounded-3" data-bs-toggle="modal" data-bs-target="#modalCekStatusIzin">
+                                    <i class="bi bi-search me-1"></i> Cek Status Izin Unduh
+                                </button>
                                 <a href="{{ route('wasbang.login') }}" class="btn btn-outline-secondary px-4 py-2 fw-semibold rounded-3">
                                     <i class="bi bi-box-arrow-in-right me-1"></i> Login Petugas Wasbang
                                 </a>
@@ -1565,6 +1775,47 @@
         </div>
     </div>
 </section>
+
+<!-- Modal Cek Status Izin Unduh Global -->
+<div class="modal fade" id="modalCekStatusIzin" tabindex="-1" aria-labelledby="modalCekStatusIzinLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div class="modal-header bg-dark text-white p-3 border-bottom border-danger border-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-search text-danger fs-4"></i>
+                    <div>
+                        <h5 class="modal-title fw-bold m-0" id="modalCekStatusIzinLabel" style="font-size: 1.05rem;">
+                            Cek Status Permohonan Izin Unduh
+                        </h5>
+                        <small class="text-white-50">Lacak Validasi dari Staf Pelaksana Wasbang</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ route('wasbang.izin.cek') }}" method="POST">
+                @csrf
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-3" style="line-height: 1.6;">
+                        Masukkan <strong>Kode Tiket Permohonan</strong> yang Anda peroleh saat mengajukan izin (contoh: <code>WBS-IZIN-2026-XXXX</code>) atau <strong>Nomor Kontak WhatsApp</strong> yang Anda daftarkan.
+                    </p>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark small">Kode Tiket / Nomor WhatsApp Pemohon <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-danger"><i class="bi bi-ticket-perforated-fill"></i></span>
+                            <input type="text" name="kata_kunci" class="form-control rounded-end-3" placeholder="Contoh: WBS-IZIN-2026-XXXX atau 081234567890" value="{{ old('kata_kunci') }}" required autofocus>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light p-3 d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary btn-sm px-3 fw-semibold" data-bs-dismiss="modal">Tutup</button>
+                    <button type="submit" class="btn btn-danger btn-sm px-4 fw-bold shadow-sm">
+                        <i class="bi bi-search me-1"></i> Periksa Status
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 @endsection
 

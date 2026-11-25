@@ -92,6 +92,12 @@
                     Anda memiliki hak akses penuh untuk <strong>mengunggah dokumentasi album foto sepulang dari dinas luar</strong>, menulis kronologi rincian acara, mengunggah video kegiatan &amp; berkas LPJ, serta merawat atau menghapus arsip jika terjadi duplikasi data.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
+                    <a href="#tabel-izin-unduh" class="btn btn-warning px-3 py-2 fw-bold text-dark rounded-3 shadow-sm position-relative">
+                        <i class="bi bi-shield-check me-1"></i> Validasi Izin Unduh
+                        @if(isset($pendingIzinCount) && $pendingIzinCount > 0)
+                            <span class="badge rounded-pill bg-danger ms-1">{{ $pendingIzinCount }} Menunggu</span>
+                        @endif
+                    </a>
                     <a href="#form-pengarsipan" class="btn btn-success px-4 py-2 fw-bold rounded-3 shadow-sm">
                         <i class="bi bi-cloud-arrow-up-fill me-1"></i> Unggah Dokumentasi Baru
                     </a>
@@ -114,6 +120,12 @@
                         <div class="d-flex justify-content-between mb-1">
                             <span>Wewenang Input:</span>
                             <strong class="text-success">Multi-Upload Foto</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>Validasi Izin Unduh:</span>
+                            <strong class="{{ ($pendingIzinCount ?? 0) > 0 ? 'text-warning' : 'text-success' }}">
+                                {{ $pendingIzinCount ?? 0 }} Menunggu
+                            </strong>
                         </div>
                         <div class="d-flex justify-content-between mb-1">
                             <span>Wewenang Hapus:</span>
@@ -327,6 +339,129 @@
                         </div>
                     </div>
                 </form>
+            </div>
+        </div>
+
+        <!-- Seksi Validasi Izin Unduh Arsip oleh Free User / Masyarakat (Kebijakan Ibu Kabid Wasbang) -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5" id="tabel-izin-unduh" style="border-top: 4px solid #b91c1c !important;">
+            <div class="p-4 bg-white border-bottom d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-3 rounded-circle bg-danger-subtle text-danger fs-3 shadow-sm">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                            <span class="badge bg-danger-subtle text-danger fw-bold px-3 py-1 rounded-pill text-uppercase" style="font-size: 0.72rem;">
+                                <i class="bi bi-shield-check me-1"></i> Pengendalian Arsip Kegiatan
+                            </span>
+                            @if(isset($pendingIzinCount) && $pendingIzinCount > 0)
+                                <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill animate__animated animate__pulse animate__infinite">
+                                    <i class="bi bi-bell-fill me-1"></i> {{ $pendingIzinCount }} Menunggu Validasi Anda
+                                </span>
+                            @else
+                                <span class="badge bg-success-subtle text-success fw-bold px-2 py-1 rounded-pill">
+                                    <i class="bi bi-check-all me-1"></i> Semua Permohonan Terproses
+                                </span>
+                            @endif
+                        </div>
+                        <h4 class="fw-bold text-dark m-0">Validasi Permohonan Izin Unduh Arsip (Free User / Masyarakat)</h4>
+                        <p class="text-muted small m-0 mt-1" style="max-width: 780px;">
+                            Sesuai instruksi Ibu Kabid Wasbang, Staf Pelaksana berwenang memeriksa dan menyetujui/menolak permohonan unduh foto, video, dan berkas LPJ kegiatan untuk mencegah penyalahgunaan arsip dinas.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-light text-dark border p-2">
+                        Total Permohonan: <strong>{{ isset($daftarIzin) ? count($daftarIzin) : 0 }}</strong>
+                    </span>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 table-staf">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;" class="text-center">No</th>
+                            <th style="width: 15%;">Kode Tiket &amp; Waktu</th>
+                            <th style="width: 20%;">Pemohon &amp; Kontak</th>
+                            <th style="width: 25%;">Kegiatan &amp; Berkas Diminta</th>
+                            <th style="width: 20%;">Keperluan / Alasan</th>
+                            <th style="width: 15%;" class="text-center">Status &amp; Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($daftarIzin ?? [] as $idx => $izin)
+                            <tr class="{{ $izin->isPending() ? 'table-warning bg-opacity-25' : '' }}">
+                                <td class="text-center fw-bold text-muted">{{ $idx + 1 }}</td>
+                                <td>
+                                    <code class="fw-bold text-danger">{{ $izin->kode_izin }}</code>
+                                    <small class="text-muted d-block" style="font-size: 0.75rem;">
+                                        <i class="bi bi-clock me-1"></i>{{ $izin->created_at->format('d/m/Y H:i') }} WITA
+                                    </small>
+                                </td>
+                                <td>
+                                    <strong class="text-dark d-block">{{ $izin->nama_pemohon }}</strong>
+                                    <small class="text-muted d-block">{{ $izin->instansi }}</small>
+                                    <div class="mt-1">
+                                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $izin->kontak) }}" target="_blank" class="badge bg-success-subtle text-success text-decoration-none border border-success-subtle" title="Hubungi via WhatsApp">
+                                            <i class="bi bi-whatsapp me-1"></i>{{ $izin->kontak }}
+                                        </a>
+                                    </div>
+                                </td>
+                                <td>
+                                    <strong class="text-dark d-block" style="font-size: 0.88rem;">{{ $izin->kegiatan->nama_kegiatan ?? 'Kegiatan Telah Dihapus' }}</strong>
+                                    <span class="badge bg-light text-dark border mt-1">
+                                        <i class="bi bi-file-earmark-arrow-down me-1 text-primary"></i> Berkas: {{ strtoupper($izin->jenis_berkas) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <p class="small text-secondary m-0" style="line-height: 1.4; max-width: 250px;">
+                                        {{ $izin->keperluan }}
+                                    </p>
+                                </td>
+                                <td class="text-center">
+                                    @if($izin->isPending())
+                                        <div class="mb-2">
+                                            <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill">
+                                                <i class="bi bi-hourglass-split me-1"></i> Menunggu
+                                            </span>
+                                        </div>
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <button type="button" class="btn btn-success btn-sm px-2 py-1 fw-semibold shadow-xs" data-bs-toggle="modal" data-bs-target="#modalApproveIzin{{ $izin->id }}" title="Setujui Permohonan">
+                                                <i class="bi bi-check-lg me-1"></i> Setujui
+                                            </button>
+                                            <button type="button" class="btn btn-outline-danger btn-sm px-2 py-1 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalRejectIzin{{ $izin->id }}" title="Tolak Permohonan">
+                                                <i class="bi bi-x-lg me-1"></i> Tolak
+                                            </button>
+                                        </div>
+                                    @elseif($izin->isApproved())
+                                        <span class="badge bg-success fw-bold px-2 py-1 rounded-pill mb-1">
+                                            <i class="bi bi-check-circle-fill me-1"></i> Disetujui
+                                        </span>
+                                        <small class="text-muted d-block" style="font-size: 0.72rem;">
+                                            Valid: {{ $izin->expires_at ? $izin->expires_at->format('d/m/Y') : '7 Hari' }}
+                                        </small>
+                                        <code class="d-block text-success mt-1" style="font-size: 0.7rem;" title="Token Akses">{{ substr($izin->token_akses, 0, 12) }}...</code>
+                                    @elseif($izin->isRejected())
+                                        <span class="badge bg-danger fw-bold px-2 py-1 rounded-pill mb-1">
+                                            <i class="bi bi-x-circle-fill me-1"></i> Ditolak
+                                        </span>
+                                        <small class="text-muted d-block text-truncate" style="font-size: 0.72rem; max-width: 140px;" title="{{ $izin->catatan_staf }}">
+                                            {{ $izin->catatan_staf }}
+                                        </small>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    <i class="bi bi-inbox fs-3 d-block mb-1 text-secondary"></i>
+                                    Belum ada permohonan izin unduh dari masyarakat / free user.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
 
@@ -787,6 +922,114 @@
             </form>
         </div>
     </div>
+@endforeach
+
+{{-- Modals Validasi Izin Unduh untuk Staf Pelaksana --}}
+@foreach($daftarIzin ?? [] as $izin)
+    @if($izin->isPending())
+        <!-- Modal Setujui Izin Unduh -->
+        <div class="modal fade" id="modalApproveIzin{{ $izin->id }}" tabindex="-1" aria-labelledby="modalApproveIzinLabel{{ $izin->id }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+                    <div class="modal-header bg-success text-white p-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-check fs-4"></i>
+                            <div>
+                                <h5 class="modal-title fw-bold m-0" id="modalApproveIzinLabel{{ $izin->id }}" style="font-size: 1.05rem;">
+                                    Setujui Permohonan Izin Unduh
+                                </h5>
+                                <small class="text-white-50">Tiket: {{ $izin->kode_izin }}</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form action="{{ route('wasbang.izin.setujui', $izin->id) }}" method="POST">
+                        @csrf
+                        <div class="modal-body p-4">
+                            <div class="p-3 bg-light rounded-3 border mb-3">
+                                <div class="row g-2 small">
+                                    <div class="col-4 text-muted">Pemohon:</div>
+                                    <div class="col-8 fw-bold text-dark">{{ $izin->nama_pemohon }}</div>
+                                    <div class="col-4 text-muted">Instansi/Sekolah:</div>
+                                    <div class="col-8 text-dark">{{ $izin->instansi }}</div>
+                                    <div class="col-4 text-muted">Kontak WA:</div>
+                                    <div class="col-8 text-success fw-bold">{{ $izin->kontak }}</div>
+                                    <div class="col-4 text-muted">Kegiatan:</div>
+                                    <div class="col-8 text-danger fw-semibold">{{ $izin->kegiatan->nama_kegiatan ?? '-' }}</div>
+                                    <div class="col-4 text-muted">Berkas:</div>
+                                    <div class="col-8"><span class="badge bg-secondary">{{ strtoupper($izin->jenis_berkas) }}</span></div>
+                                    <div class="col-4 text-muted">Keperluan:</div>
+                                    <div class="col-8 text-secondary fst-italic">"{{ $izin->keperluan }}"</div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-success-subtle border border-success-subtle rounded-3 small p-3 mb-3">
+                                <i class="bi bi-info-circle-fill text-success me-1"></i>
+                                Dengan menyetujui, sistem akan membuat <strong>Token Akses Aman</strong> yang berlaku selama <strong>7 hari</strong> ke depan bagi pemohon untuk mengunduh berkas kegiatan ini.
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label fw-bold text-dark small">Catatan Persetujuan Petugas (Opsional):</label>
+                                <textarea name="catatan_staf" rows="2" class="form-control rounded-3" placeholder="Disetujui oleh Staf Pelaksana Wasbang. Berkas diizinkan untuk keperluan resmi/edukasi yang sah."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-light p-3 d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary btn-sm px-3 fw-semibold" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-success btn-sm px-4 fw-bold shadow-sm">
+                                <i class="bi bi-check-circle-fill me-1"></i> Ya, Setujui Permohonan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Tolak Izin Unduh -->
+        <div class="modal fade" id="modalRejectIzin{{ $izin->id }}" tabindex="-1" aria-labelledby="modalRejectIzinLabel{{ $izin->id }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+                    <div class="modal-header bg-danger text-white p-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-x fs-4"></i>
+                            <div>
+                                <h5 class="modal-title fw-bold m-0" id="modalRejectIzinLabel{{ $izin->id }}" style="font-size: 1.05rem;">
+                                    Tolak Permohonan Izin Unduh
+                                </h5>
+                                <small class="text-white-50">Tiket: {{ $izin->kode_izin }}</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form action="{{ route('wasbang.izin.tolak', $izin->id) }}" method="POST">
+                        @csrf
+                        <div class="modal-body p-4">
+                            <div class="p-3 bg-light rounded-3 border mb-3">
+                                <div class="row g-2 small">
+                                    <div class="col-4 text-muted">Pemohon:</div>
+                                    <div class="col-8 fw-bold text-dark">{{ $izin->nama_pemohon }} ({{ $izin->instansi }})</div>
+                                    <div class="col-4 text-muted">Kegiatan:</div>
+                                    <div class="col-8 text-danger">{{ $izin->kegiatan->nama_kegiatan ?? '-' }}</div>
+                                    <div class="col-4 text-muted">Keperluan:</div>
+                                    <div class="col-8 text-secondary">"{{ $izin->keperluan }}"</div>
+                                </div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label fw-bold text-dark small">Alasan / Catatan Penolakan <span class="text-danger">*</span></label>
+                                <textarea name="catatan_staf" rows="3" class="form-control rounded-3" placeholder="Contoh: Berkas bersifat internal kedinasan / tujuan penggunaan belum sesuai kriteria dinas..." required></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer bg-light p-3 d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary btn-sm px-3 fw-semibold" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-danger btn-sm px-4 fw-bold shadow-sm">
+                                <i class="bi bi-x-circle-fill me-1"></i> Tolak Permohonan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @endif
 @endforeach
 
 @endsection

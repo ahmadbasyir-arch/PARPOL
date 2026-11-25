@@ -41,6 +41,12 @@ Route::prefix('wasbang')->name('wasbang.')->group(function () {
     Route::get('/cetak/{id}', [WasbangController::class, 'cetakDetail'])->name('cetak.detail');
     Route::get('/download/{id}/{type}', [WasbangController::class, 'downloadMedia'])->name('download');
     Route::delete('/hapus/{id}', [WasbangController::class, 'destroy'])->name('destroy');
+
+    // Alur Permohonan & Validasi Izin Unduh Arsip (Free User & Staf Pelaksana)
+    Route::post('/izin-unduh', [WasbangController::class, 'ajukanIzinUnduh'])->name('izin.ajukan');
+    Route::post('/izin-unduh/cek', [WasbangController::class, 'cekStatusIzinUnduh'])->name('izin.cek');
+    Route::post('/izin-unduh/{id}/setujui', [WasbangController::class, 'setujuiIzinUnduh'])->name('izin.setujui');
+    Route::post('/izin-unduh/{id}/tolak', [WasbangController::class, 'tolakIzinUnduh'])->name('izin.tolak');
 });
 
 /*
