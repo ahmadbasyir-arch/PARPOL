@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1400" width="2000" height="1400" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <!-- Border Canvas -->
   <rect x="30" y="30" width="1940" height="1340" fill="none" stroke="#000000" stroke-width="2" />
+
+  <!-- Attribute Lines -->
   <g id="attribute-lines" stroke="#000000" stroke-width="1">
+    <!-- user attributes (id_kegiatan removed) -->
     <line x1="900" y1="90" x2="1000" y2="220" />
     <line x1="1000" y1="80" x2="1000" y2="220" />
     <line x1="1100" y1="90" x2="1000" y2="220" />
@@ -9,7 +13,8 @@
     <line x1="760" y1="230" x2="1000" y2="220" />
     <line x1="1220" y1="160" x2="1000" y2="220" />
     <line x1="1240" y1="230" x2="1000" y2="220" />
-    <line x1="1190" y1="300" x2="1000" y2="220" />
+
+    <!-- kegiatan_wasbang attributes -->
     <line x1="860" y1="560" x2="1000" y2="700" />
     <line x1="770" y1="600" x2="1000" y2="700" />
     <line x1="1140" y1="560" x2="1000" y2="700" />
@@ -21,6 +26,8 @@
     <line x1="1220" y1="790" x2="1000" y2="700" />
     <line x1="1180" y1="880" x2="1000" y2="700" />
     <line x1="1090" y1="890" x2="1000" y2="700" />
+
+    <!-- pengesahan_rekap attributes -->
     <line x1="250" y1="570" x2="320" y2="700" />
     <line x1="390" y1="570" x2="320" y2="700" />
     <line x1="115" y1="650" x2="320" y2="700" />
@@ -28,12 +35,16 @@
     <line x1="210" y1="820" x2="320" y2="700" />
     <line x1="350" y1="830" x2="320" y2="700" />
     <line x1="450" y1="820" x2="320" y2="700" />
+
+    <!-- laporan_berita_acara attributes -->
     <line x1="1610" y1="570" x2="1680" y2="700" />
     <line x1="1750" y1="570" x2="1680" y2="700" />
     <line x1="1885" y1="650" x2="1680" y2="700" />
     <line x1="1880" y1="730" x2="1680" y2="700" />
     <line x1="1650" y1="820" x2="1680" y2="700" />
     <line x1="1770" y1="820" x2="1680" y2="700" />
+
+    <!-- dokumentasi_kegiatan attributes -->
     <line x1="760" y1="1130" x2="1000" y2="1180" />
     <line x1="750" y1="1210" x2="1000" y2="1180" />
     <line x1="780" y1="1280" x2="1000" y2="1180" />
@@ -41,28 +52,80 @@
     <line x1="1070" y1="1290" x2="1000" y2="1180" />
     <line x1="1220" y1="1210" x2="1000" y2="1180" />
     <line x1="1220" y1="1130" x2="1000" y2="1180" />
+
+    <!-- izin_unduh attributes -->
+    <line x1="1480" y1="120" x2="1575" y2="250" />
+    <line x1="1600" y1="110" x2="1575" y2="250" />
+    <line x1="1730" y1="130" x2="1575" y2="250" />
+    <line x1="1830" y1="190" x2="1575" y2="250" />
+    <line x1="1840" y1="250" x2="1575" y2="250" />
+    <line x1="1830" y1="310" x2="1575" y2="250" />
+    <line x1="1810" y1="370" x2="1575" y2="250" />
+    <line x1="1740" y1="415" x2="1575" y2="250" />
+    <line x1="1630" y1="425" x2="1575" y2="250" />
+    <line x1="1510" y1="415" x2="1575" y2="250" />
+    <line x1="1420" y1="350" x2="1575" y2="250" />
+    <line x1="1420" y1="280" x2="1575" y2="250" />
+    <line x1="1410" y1="180" x2="1575" y2="250" />
   </g>
+
+  <!-- Relationship Lines -->
   <g id="relationship-lines" stroke="#000000" stroke-width="1.8">
+    <!-- user to kegiatan_wasbang via menginput -->
     <line x1="1000" y1="220" x2="1000" y2="460" />
     <line x1="1000" y1="460" x2="1000" y2="700" />
+
+    <!-- pengesahan_rekap to kegiatan_wasbang via merekapitulasi -->
     <line x1="320" y1="700" x2="655" y2="700" />
     <line x1="655" y1="700" x2="1000" y2="700" />
+
+    <!-- kegiatan_wasbang to laporan_berita_acara via menyertakan -->
     <line x1="1000" y1="700" x2="1345" y2="700" />
     <line x1="1345" y1="700" x2="1680" y2="700" />
+
+    <!-- kegiatan_wasbang to dokumentasi_kegiatan via memiliki -->
     <line x1="1000" y1="700" x2="1000" y2="940" />
     <line x1="1000" y1="940" x2="1000" y2="1180" />
+
+    <!-- user to izin_unduh via memvalidasi -->
+    <line x1="1090" y1="220" x2="1285" y2="235" />
+    <line x1="1285" y1="235" x2="1475" y2="250" />
+
+    <!-- kegiatan_wasbang to izin_unduh via perizinan_unduh -->
+    <line x1="1000" y1="665" x2="1285" y2="455" />
+    <line x1="1285" y1="455" x2="1575" y2="282" />
   </g>
-  <g id="cardinalities" font-size="16" font-family="Segoe UI, Arial" fill="#000000" text-anchor="middle">
+
+  <!-- Cardinalities -->
+  <g id="cardinalities" font-size="16" font-family="Segoe UI, Arial" fill="#000000" text-anchor="middle" font-weight="bold">
+    <!-- menginput -->
     <text x="1018" y="310">1</text>
     <text x="1018" y="610">N</text>
+
+    <!-- merekapitulasi -->
     <text x="470" y="685">1</text>
     <text x="840" y="685">N</text>
+
+    <!-- menyertakan -->
     <text x="1160" y="685">1</text>
     <text x="1530" y="685">N</text>
+
+    <!-- memiliki -->
     <text x="1018" y="790">1</text>
     <text x="1018" y="1090">N</text>
+
+    <!-- memvalidasi -->
+    <text x="1160" y="215">1</text>
+    <text x="1400" y="235">N</text>
+
+    <!-- perizinan_unduh -->
+    <text x="1145" y="555">1</text>
+    <text x="1465" y="375">N</text>
   </g>
+
+  <!-- Attributes -->
   <g id="attributes">
+    <!-- User Attributes -->
     <ellipse cx="900" cy="90" rx="60" ry="21" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="900" y="95" font-size="12" text-decoration="underline" fill="#000000" text-anchor="middle">id_user</text>
     <ellipse cx="1000" cy="80" rx="50" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -77,8 +140,8 @@
     <text x="1220" y="165" font-size="12" fill="#000000" text-anchor="middle">role</text>
     <ellipse cx="1240" cy="230" rx="55" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="1240" y="235" font-size="12" fill="#000000" text-anchor="middle">jabatan</text>
-    <ellipse cx="1190" cy="300" rx="55" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-    <text x="1190" y="305" font-size="12" fill="#000000" text-anchor="middle">id_kegiatan</text>
+
+    <!-- Kegiatan Wasbang Attributes -->
     <ellipse cx="860" cy="560" rx="67.5" ry="21" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="860" y="565" font-size="12" text-decoration="underline" fill="#000000" text-anchor="middle">id_kegiatan</text>
     <ellipse cx="770" cy="600" rx="62.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -101,6 +164,8 @@
     <text x="1180" y="885" font-size="12" fill="#000000" text-anchor="middle">pelaksana</text>
     <ellipse cx="1090" cy="890" rx="47.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="1090" y="895" font-size="12" fill="#000000" text-anchor="middle">status</text>
+
+    <!-- Pengesahan Rekap Attributes -->
     <ellipse cx="250" cy="570" rx="72.5" ry="21" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="250" y="575" font-size="12" text-decoration="underline" fill="#000000" text-anchor="middle">id_pengesahan</text>
     <ellipse cx="390" cy="570" rx="60" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -115,6 +180,8 @@
     <text x="350" y="835" font-size="12" fill="#000000" text-anchor="middle">mengetahui_kaban</text>
     <ellipse cx="450" cy="820" rx="52.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="450" y="825" font-size="12" fill="#000000" text-anchor="middle">id_kegiatan</text>
+
+    <!-- Laporan Berita Acara Attributes -->
     <ellipse cx="1610" cy="570" rx="65" ry="21" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="1610" y="575" font-size="12" text-decoration="underline" fill="#000000" text-anchor="middle">id_laporan</text>
     <ellipse cx="1750" cy="570" rx="62.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -127,6 +194,8 @@
     <text x="1650" y="825" font-size="12" fill="#000000" text-anchor="middle">tgl_lapor</text>
     <ellipse cx="1770" cy="820" rx="52.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="1770" y="825" font-size="12" fill="#000000" text-anchor="middle">id_kegiatan</text>
+
+    <!-- Dokumentasi Kegiatan Attributes -->
     <ellipse cx="760" cy="1130" rx="72.5" ry="21" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="760" y="1135" font-size="12" text-decoration="underline" fill="#000000" text-anchor="middle">id_dokumentasi</text>
     <ellipse cx="750" cy="1210" rx="57.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -141,27 +210,78 @@
     <text x="1220" y="1215" font-size="12" fill="#000000" text-anchor="middle">tgl_unggah</text>
     <ellipse cx="1220" cy="1130" rx="52.5" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
     <text x="1220" y="1135" font-size="12" fill="#000000" text-anchor="middle">id_kegiatan</text>
+
+    <!-- Izin Unduh Attributes (NEW) -->
+    <ellipse cx="1480" cy="120" rx="52.5" ry="21" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1480" y="125" font-size="12" text-decoration="underline" fill="#000000" text-anchor="middle">id_izin</text>
+    <ellipse cx="1600" cy="110" rx="55" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1600" y="115" font-size="12" fill="#000000" text-anchor="middle">kode_izin</text>
+    <ellipse cx="1730" cy="130" rx="65" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1730" y="135" font-size="12" fill="#000000" text-anchor="middle">nama_pemohon</text>
+    <ellipse cx="1830" cy="190" rx="50" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1830" y="195" font-size="12" fill="#000000" text-anchor="middle">instansi</text>
+    <ellipse cx="1840" cy="250" rx="45" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1840" y="255" font-size="12" fill="#000000" text-anchor="middle">kontak</text>
+    <ellipse cx="1830" cy="310" rx="55" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1830" y="315" font-size="12" fill="#000000" text-anchor="middle">jenis_berkas</text>
+    <ellipse cx="1810" cy="370" rx="50" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1810" y="375" font-size="12" fill="#000000" text-anchor="middle">keperluan</text>
+    <ellipse cx="1740" cy="415" rx="45" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1740" y="420" font-size="12" fill="#000000" text-anchor="middle">status</text>
+    <ellipse cx="1630" cy="425" rx="55" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1630" y="430" font-size="12" fill="#000000" text-anchor="middle">token_akses</text>
+    <ellipse cx="1510" cy="415" rx="60" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1510" y="420" font-size="12" fill="#000000" text-anchor="middle">tgl_kadaluarsa</text>
+    <ellipse cx="1420" cy="350" rx="55" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1420" y="355" font-size="12" fill="#000000" text-anchor="middle">catatan_staf</text>
+    <ellipse cx="1420" cy="280" rx="50" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1420" y="285" font-size="12" fill="#000000" text-anchor="middle">id_kegiatan</text>
+    <ellipse cx="1410" cy="180" rx="45" ry="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="1410" y="185" font-size="12" fill="#000000" text-anchor="middle">id_user</text>
   </g>
+
+  <!-- Relationships (Rhombus) -->
   <g id="relations">
     <polygon points="1000,430 1065,460 1000,490 935,460" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
     <text x="1000" y="465" font-size="12" fill="#000000" text-anchor="middle">menginput</text>
+
     <polygon points="655,670 725,700 655,730 585,700" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
     <text x="655" y="705" font-size="12" fill="#000000" text-anchor="middle">merekapitulasi</text>
+
     <polygon points="1345,670 1415,700 1345,730 1275,700" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
     <text x="1345" y="705" font-size="12" fill="#000000" text-anchor="middle">menyertakan</text>
+
     <polygon points="1000,910 1065,940 1000,970 935,940" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
     <text x="1000" y="945" font-size="12" fill="#000000" text-anchor="middle">memiliki</text>
+
+    <!-- NEW: memvalidasi (user -> izin_unduh) -->
+    <polygon points="1285,205 1350,235 1285,265 1220,235" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <text x="1285" y="240" font-size="12" fill="#000000" text-anchor="middle">memvalidasi</text>
+
+    <!-- NEW: perizinan (kegiatan_wasbang -> izin_unduh) -->
+    <polygon points="1285,425 1355,455 1285,485 1215,455" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+    <text x="1285" y="460" font-size="12" fill="#000000" text-anchor="middle">perizinan_unduh</text>
   </g>
+
+  <!-- Entities (Rectangles) -->
   <g id="entities">
     <rect x="910" y="187.5" width="180" height="65" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
     <text x="1000" y="226" font-size="14" fill="#000000" text-anchor="middle">user</text>
+
     <rect x="890" y="665" width="220" height="70" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
     <text x="1000" y="706" font-size="14" fill="#000000" text-anchor="middle">kegiatan_wasbang</text>
+
     <rect x="220" y="667.5" width="200" height="65" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
     <text x="320" y="706" font-size="14" fill="#000000" text-anchor="middle">pengesahan_rekap</text>
+
     <rect x="1575" y="667.5" width="210" height="65" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
     <text x="1680" y="706" font-size="14" fill="#000000" text-anchor="middle">laporan_berita_acara</text>
+
     <rect x="890" y="1147.5" width="220" height="65" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
     <text x="1000" y="1186" font-size="14" fill="#000000" text-anchor="middle">dokumentasi_kegiatan</text>
+
+    <!-- NEW Entity: izin_unduh -->
+    <rect x="1475" y="217.5" width="200" height="65" fill="#ffffff" stroke="#000000" stroke-width="1.6" />
+    <text x="1575" y="256" font-size="14" fill="#000000" text-anchor="middle">izin_unduh</text>
   </g>
 </svg>
