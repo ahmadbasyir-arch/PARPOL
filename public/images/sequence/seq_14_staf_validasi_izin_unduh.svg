@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" width="680" height="480" style="background:none; font-family:'Segoe UI', Roboto, Arial, sans-serif;">
+<defs>
+  <marker id="arrowBlack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/></marker>
+  <marker id="openArrowBlack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.5"/></marker>
+</defs>
+<g transform="translate(-680, -2880)">
+<text x="1020" y="2922" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#000000">Gambar 5. 14 Sequence Diagram Validasi Izin Unduh (Staf Pelaksana)</text>
+<rect x="730" y="2932" width="580" height="400" fill="none" stroke="#000000" stroke-width="1.5"/>
+<circle cx="805" cy="2968" r="8" fill="none" stroke="#000000" stroke-width="1.5"/>
+<line x1="805" y1="2976" x2="805" y2="2992" stroke="#000000" stroke-width="1.5"/>
+<line x1="791" y1="2982" x2="819" y2="2982" stroke="#000000" stroke-width="1.5"/>
+<line x1="805" y1="2992" x2="795" y2="3006" stroke="#000000" stroke-width="1.5"/>
+<line x1="805" y1="2992" x2="815" y2="3006" stroke="#000000" stroke-width="1.5"/>
+<rect x="750" y="3008" width="110" height="26" fill="none" stroke="#000000" stroke-width="1.5"/>
+<text x="805" y="3025" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#000000">Staf Pelaksana</text>
+<line x1="805" y1="3034" x2="805" y2="3312" stroke="#000000" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="799" y="3067" width="12" height="175" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="945" y="3008" width="130" height="26" fill="none" stroke="#000000" stroke-width="1.5"/>
+<text x="1010" y="3025" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#000000">WasbangController</text>
+<line x1="1010" y1="3034" x2="1010" y2="3312" stroke="#000000" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="1145" y="3008" width="130" height="26" fill="none" stroke="#000000" stroke-width="1.5"/>
+<text x="1210" y="3025" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#000000">WasbangIzinUnduh</text>
+<line x1="1210" y1="3034" x2="1210" y2="3312" stroke="#000000" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="1004" y="3067" width="12" height="175" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="1204" y="3117" width="12" height="75" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="811" y1="3077" x2="1004" y2="3077" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowBlack)"/>
+<text x="907.5" y="3072" text-anchor="middle" font-size="9.5" font-family="Segoe UI, sans-serif" font-weight="500" fill="#000000">1: setujuiIzinUnduh($id, $catatan)</text>
+<line x1="1016" y1="3127" x2="1204" y2="3127" stroke="#000000" stroke-width="1.2" marker-end="url(#arrowBlack)"/>
+<text x="1110" y="3122" text-anchor="middle" font-size="9.5" font-family="Segoe UI, sans-serif" font-weight="500" fill="#000000">2: update(status='approved', token)</text>
+<line x1="1204" y1="3177" x2="1016" y2="3177" stroke="#000000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#openArrowBlack)"/>
+<text x="1110" y="3172" text-anchor="middle" font-size="9.5" font-family="Segoe UI, sans-serif" font-weight="500" fill="#000000">3: return &quot;Status izin approved &amp; token 7 hari aktif&quot;</text>
+<line x1="1004" y1="3227" x2="811" y2="3227" stroke="#000000" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#openArrowBlack)"/>
+<text x="907.5" y="3222" text-anchor="middle" font-size="9.5" font-family="Segoe UI, sans-serif" font-weight="500" fill="#000000">4: return &quot;Layar menampilkan notifikasi Izin Berhasil Disetujui&quot;</text>
+</g>
+</svg>
