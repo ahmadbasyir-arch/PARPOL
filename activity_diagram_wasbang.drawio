@@ -1,5 +1,248 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-11-25T00:11:36+00:00" agent="Draw.io" version="24.0.0" type="device">
+<mxfile host="app.diagrams.net" modified="2026-11-25T16:18:01+00:00" agent="Draw.io" version="24.0.0" type="device">
+  <diagram id="activity_izin_unduh_tab" name="Activity Diagram">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1510" pageHeight="820" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <!-- ================================================================= -->
+    <!-- DIAGRAM 1 (KIRI): GAMBAR 5. 35 ALUR FREE USER (MINTA IZIN & UNDUH) -->
+    <!-- ================================================================= -->
+    <mxCell id="fu_title" value="&lt;b&gt;Gambar 5. 35 Activity Diagram Pengajuan &amp; Cek Status Izin Unduh (Free User / Masyarakat)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Segoe UI;fontSize=11;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="50" y="24" width="680" height="22" as="geometry"/>
+    </mxCell>
+    
+    <!-- Outer Bounding Box -->
+    <mxCell id="fu_frame" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.5;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="50" y="50" width="680" height="740" as="geometry"/>
+    </mxCell>
+    
+    <!-- Swimlane Headers -->
+    <mxCell id="fu_lane1" value="Free User / Tamu / Masyarakat (Pemohon)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="50" y="50" width="340" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="fu_lane2" value="Sistem Wasbang (Backend &amp; Storage)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="390" y="50" width="340" height="30" as="geometry"/>
+    </mxCell>
+    
+    <!-- Dashed Divider -->
+    <mxCell id="fu_divider" value="" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;dashPattern=5 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="390" y="80" as="sourcePoint"/>
+        <mxPoint x="390" y="790" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Initial State -->
+    <mxCell id="fu_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="211" y="95" width="18" height="18" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 1: Buka Detail Kegiatan -->
+    <mxCell id="fu_step1" value="Buka Detail Kegiatan &amp;&#10;Direktori Arsip Dokumentasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="138" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 2: Klik Tombol Minta Izin Unduh -->
+    <mxCell id="fu_step2" value="Klik Tombol &quot;Minta Izin Unduh&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="198" width="210" height="34" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 3: Tampilkan Form Permohonan (Sistem) -->
+    <mxCell id="fu_step3" value="Tampilkan Modal Form Permohonan&#10;Izin Unduh Berkas Dokumentasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="455" y="198" width="210" height="34" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 4: Isi Form Data Pemohon -->
+    <mxCell id="fu_step4" value="Isi Form Permohonan:&#10;(Nama, Instansi, Kontak, Berkas, Alasan)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="258" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 5: Kirim Permohonan -->
+    <mxCell id="fu_step5" value="Klik Tombol &quot;Kirim Permohonan&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="318" width="210" height="34" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 6: Simpan Data & Terbitkan Kode Tiket (Sistem) -->
+    <mxCell id="fu_step6" value="Simpan ke wasbang_izin_unduhs&#10;&amp; Terbitkan Kode Tiket Permohonan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="455" y="318" width="210" height="34" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 7: Terima Kode Tiket -->
+    <mxCell id="fu_step7" value="Terima &amp; Catat Kode Tiket&#10;(Contoh: WBS-IZIN-2026-0001)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="378" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 8: Cek Status Izin -->
+    <mxCell id="fu_step8" value="Input Kode Tiket &amp;&#10;Klik &quot;Cek Status Izin&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="440" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 9: Validasi Status di DB (Sistem) -->
+    <mxCell id="fu_step9" value="Query Status Izin Unduh&#10;Berdasarkan Kode Tiket" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="455" y="440" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Decision: Status Disetujui? -->
+    <mxCell id="fu_dec" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="542" y="500" width="36" height="32" as="geometry"/>
+    </mxCell>
+
+    <!-- Branch Tidak: Status Pending / Ditolak -->
+    <mxCell id="fu_step10_wait" value="Tampilkan Status: &quot;Pending&quot;&#10;atau &quot;Ditolak&quot; Beserta Catatan Staf" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="455" y="556" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Branch Ya: Status Disetujui -->
+    <mxCell id="fu_step11_ok" value="Tampilkan Status &quot;Disetujui&quot; &amp;&#10;Aktifkan Tombol &quot;Unduh Berkas&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="455" y="618" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 12: Klik Tombol Unduh Berkas -->
+    <mxCell id="fu_step12" value="Klik Tombol &quot;Unduh Berkas&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="115" y="618" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 13: Streaming Download File (Sistem) -->
+    <mxCell id="fu_step13" value="Verifikasi Token Akses Aktif &amp;&#10;Kirim Unduhan File Arsip (Download)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="455" y="680" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Final State -->
+    <mxCell id="fu_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="549" y="742" width="22" height="22" as="geometry"/>
+    </mxCell>
+
+    <!-- Edges FU -->
+    <mxCell id="e_fu_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_start" target="fu_step1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step1" target="fu_step2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step2" target="fu_step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step3" target="fu_step4"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="560" y="244"/><mxPoint x="220" y="244"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_fu_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step4" target="fu_step5"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step5" target="fu_step6"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step6" target="fu_step7"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="560" y="364"/><mxPoint x="220" y="364"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_fu_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step7" target="fu_step8"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step8" target="fu_step9"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step9" target="fu_dec"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_11" value="[Belum / Ditolak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="fu_dec" target="fu_step10_wait"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_12" value="[Disetujui]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="fu_dec" target="fu_step11_ok"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="420" y="516"/><mxPoint x="420" y="636"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_fu_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step11_ok" target="fu_step12"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step12" target="fu_step13"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="220" y="698"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_fu_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step13" target="fu_end"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_fu_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="fu_step10_wait" target="fu_end"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="695" y="574"/><mxPoint x="695" y="753"/></Array></mxGeometry></mxCell>
+
+    <!-- ================================================================= -->
+    <!-- DIAGRAM 2 (KANAN): GAMBAR 5. 36 ALUR STAF PELAKSANA (VALIDASI)     -->
+    <!-- ================================================================= -->
+    <mxCell id="st_title" value="&lt;b&gt;Gambar 5. 36 Activity Diagram Validasi Izin Unduh Arsip (Staf Pelaksana Wasbang)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Segoe UI;fontSize=11;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="780" y="24" width="680" height="22" as="geometry"/>
+    </mxCell>
+
+    <!-- Outer Bounding Box -->
+    <mxCell id="st_frame" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.5;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="780" y="50" width="680" height="740" as="geometry"/>
+    </mxCell>
+
+    <!-- Swimlane Headers -->
+    <mxCell id="st_lane1" value="Staf Pelaksana Wasbang (Verifikator)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="780" y="50" width="340" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="st_lane2" value="Sistem Wasbang (Backend &amp; Database)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="50" width="340" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Dashed Divider -->
+    <mxCell id="st_divider" value="" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;dashPattern=5 4;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1120" y="80" as="sourcePoint"/>
+        <mxPoint x="1120" y="790" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- Initial State -->
+    <mxCell id="st_start" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="941" y="95" width="18" height="18" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 1: Masuk Panel Staf Wasbang -->
+    <mxCell id="st_step1" value="Masuk Panel Staf Wasbang &amp;&#10;Pilih Menu &quot;Validasi Izin Unduh&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="845" y="138" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 2: Buka Tabel Validasi -->
+    <mxCell id="st_step2" value="Buka Tabel Validasi Izin Unduh" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="845" y="198" width="210" height="34" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 3: Tampilkan Antrean Permohonan (Sistem) -->
+    <mxCell id="st_step3" value="Ambil Data dari wasbang_izin_unduhs&#10;&amp; Render Daftar Antrean (Status 'pending')" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1185" y="198" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 4: Telaah Data & Alasan Pemohon -->
+    <mxCell id="st_step4" value="Telaah Data &amp; Alasan Pemohon:&#10;(Nama, Instansi, Kontak, Berkas, Alasan)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="845" y="260" width="210" height="38" as="geometry"/>
+    </mxCell>
+
+    <!-- Decision: Keputusan Validasi Staf -->
+    <mxCell id="st_dec" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="932" y="325" width="36" height="32" as="geometry"/>
+    </mxCell>
+
+    <!-- Branch Setujui: Tombol Setuju -->
+    <mxCell id="st_step5a" value="Klik Tombol &quot;Setujui Izin&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="800" y="390" width="140" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 6a: Terbitkan Token Akses 7 Hari (Sistem) -->
+    <mxCell id="st_step6a" value="Update Status 'approved' di DB,&#10;Terbitkan Token Akses (Berlaku 7 Hari)&#10;&amp; Catat approved_by (ID Staf)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1185" y="388" width="210" height="42" as="geometry"/>
+    </mxCell>
+
+    <!-- Branch Tolak: Tulis Alasan & Tolak -->
+    <mxCell id="st_step5b" value="Tulis Alasan Penolakan di Form&#10;&amp; Klik Tombol &quot;Tolak Izin&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="955" y="468" width="150" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 6b: Update Status Rejected (Sistem) -->
+    <mxCell id="st_step6b" value="Update Status 'rejected' &amp;&#10;Simpan catatan_staf Penolakan ke DB" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1185" y="468" width="210" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 7: Tampilkan Konfirmasi (Sistem) -->
+    <mxCell id="st_step7" value="Tampilkan Notifikasi Konfirmasi:&#10;&quot;Izin Berhasil Diproses (Disetujui/Ditolak)&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1185" y="550" width="210" height="38" as="geometry"/>
+    </mxCell>
+
+    <!-- Action 8: Muat Ulang Tabel (Sistem) -->
+    <mxCell id="st_step8" value="Segarkan Tabel Validasi Izin Unduh&#10;&amp; Perbarui Badge Notifikasi Antrean" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1">
+      <mxGeometry x="1185" y="618" width="210" height="36" as="geometry"/>
+    </mxCell>
+
+    <!-- Final State -->
+    <mxCell id="st_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1">
+      <mxGeometry x="1279" y="688" width="22" height="22" as="geometry"/>
+    </mxCell>
+
+    <!-- Edges ST -->
+    <mxCell id="e_st_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_start" target="st_step1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step1" target="st_step2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step2" target="st_step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step3" target="st_step4"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1290" y="246"/><mxPoint x="950" y="246"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_st_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step4" target="st_dec"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_6" value="[Setujui]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="st_dec" target="st_step5a"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="870" y="341"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_st_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step5a" target="st_step6a"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_8" value="[Tolak]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="st_dec" target="st_step5b"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1030" y="341"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_st_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step5b" target="st_step6b"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step6a" target="st_step7"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step6b" target="st_step7"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1415" y="488"/><mxPoint x="1415" y="569"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_st_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step7" target="st_step8"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_st_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="st_step8" target="st_end"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+  </root>
+</mxGraphModel>
+  </diagram>
   <diagram id="tab_alur_role" name="Activity Alur per Role">
     <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="730" pageHeight="1120" math="0" shadow="0">
       <root>
@@ -11,33 +254,22 @@
 <mxCell id="5" value="Sistem Wasbang (Backend &amp; Storage)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="390" y="50" width="340" height="30" as="geometry"/></mxCell>
 <mxCell id="6" value="" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;dashPattern=5 4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="390" y="80" as="sourcePoint"/><mxPoint x="390" y="1090" as="targetPoint"/></mxGeometry></mxCell>
 <mxCell id="7" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="211" y="100" width="18" height="18" as="geometry"/></mxCell>
-<mxCell id="8" value="Buka Portal Wasbang &amp;
-Pilih Form Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="145" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="9" value="Input Email Staf &amp;
-Password Operator" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="215" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="8" value="Buka Portal Wasbang &amp; Pilih Form Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="145" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="9" value="Input Email Staf &amp; Password Operator" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="215" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="10" value="Klik Tombol &quot;Masuk&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="285" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="11" value="Validasi Kredensial &amp;
-Cek Role &apos;staf_wasbang&apos;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="285" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="11" value="Validasi Kredensial &amp; Cek Role 'staf_wasbang'" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="285" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="12" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="542" y="360" width="36" height="32" as="geometry"/></mxCell>
-<mxCell id="13" value="Tampilkan Peringatan
-&quot;Email/Password Salah&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="420" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="14" value="Buka Sesi Operator &amp;
-Arahkan ke Dashboard Wasbang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="485" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="15" value="Pilih Menu Input Kegiatan
-atau Kelola Dokumentasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="555" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="16" value="Isi Form Agenda Lapangan &amp;
-Unggah Foto, Video, Berkas LPJ" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="625" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="13" value="Tampilkan Peringatan &quot;Email/Password Salah&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="420" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="14" value="Buka Sesi Operator &amp; Arahkan ke Dashboard Wasbang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="485" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="15" value="Pilih Menu Input Kegiatan atau Kelola Dokumentasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="555" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="16" value="Isi Form Agenda Lapangan &amp; Unggah Foto, Video, Berkas LPJ" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="625" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="17" value="Klik &quot;Simpan Dokumentasi&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="695" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="18" value="Validasi Form Input &amp;
-Format/Ukuran Berkas Media" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="695" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="18" value="Validasi Form Input &amp; Format/Ukuran Berkas Media" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="695" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="19" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="542" y="770" width="36" height="32" as="geometry"/></mxCell>
-<mxCell id="20" value="Tampilkan Error
-Format File Tidak Sesuai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="830" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="21" value="Simpan Media ke Storage &amp;
-Record ke wasbang_kegiatans" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="895" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="20" value="Tampilkan Error Format File Tidak Sesuai" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="830" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="21" value="Simpan Media ke Storage &amp; Record ke wasbang_kegiatans" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="895" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="22" value="Tinjau Data &amp; Klik Logout" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="115" y="965" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="23" value="Hapus Sesi Kerja Operator &amp;
-Redirect ke Beranda" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="965" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="23" value="Hapus Sesi Kerja Operator &amp; Redirect ke Beranda" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="455" y="965" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="24" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="549" y="1035" width="22" height="22" as="geometry"/></mxCell>
 <mxCell id="25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="7" target="8"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="8" target="9"><mxGeometry relative="1" as="geometry"/></mxCell>
@@ -64,36 +296,23 @@ Redirect ke Beranda" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeCo
 <mxCell id="47" value="Sistem Wasbang (Backend &amp; Storage)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1120" y="50" width="340" height="30" as="geometry"/></mxCell>
 <mxCell id="48" value="" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;dashPattern=5 4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1120" y="80" as="sourcePoint"/><mxPoint x="1120" y="1090" as="targetPoint"/></mxGeometry></mxCell>
 <mxCell id="49" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="941" y="100" width="18" height="18" as="geometry"/></mxCell>
-<mxCell id="50" value="Buka Portal Wasbang &amp;
-Pilih Form Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="145" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="51" value="Input Akun Pejabat Kabid
-(NIP &amp; Password)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="215" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="50" value="Buka Portal Wasbang &amp; Pilih Form Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="145" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="51" value="Input Akun Pejabat Kabid (NIP &amp; Password)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="215" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="52" value="Klik Tombol &quot;Masuk&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="285" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="53" value="Validasi Kredensial &amp;
-Cek Role &apos;kabid_wasbang&apos;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="285" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="53" value="Validasi Kredensial &amp; Cek Role 'kabid_wasbang'" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="285" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="54" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1272" y="360" width="36" height="32" as="geometry"/></mxCell>
-<mxCell id="55" value="Tampilkan Pesan Peringatan
-&quot;Akses Tidak Sah&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="420" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="56" value="Buka Sesi Kabid &amp;
-Tampilkan Monitoring Wasbang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="485" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="57" value="Tinjau Statistik Capaian &amp;
-Pilih Berkas Arsip Kegiatan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="555" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="58" value="Telaah Foto, Bukti Lapangan,
-&amp; Berkas LPJ Kegiatan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="625" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="55" value="Tampilkan Pesan Peringatan &quot;Akses Tidak Sah&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="420" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="56" value="Buka Sesi Kabid &amp; Tampilkan Monitoring Wasbang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="485" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="57" value="Tinjau Statistik Capaian &amp; Pilih Berkas Arsip Kegiatan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="555" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="58" value="Telaah Foto, Bukti Lapangan, &amp; Berkas LPJ Kegiatan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="625" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="59" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="932" y="695" width="36" height="32" as="geometry"/></mxCell>
-<mxCell id="60" value="Berikan Catatan Evaluasi /
-Koreksi Kelengkapan Dokumen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="765" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="61" value="Setujui &amp; Bubuhkan Paraf Digital
-Pengesahan Berita Acara" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="835" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="62" value="Update Status Kegiatan:
-&quot;Terverifikasi &amp; Diparaf Kabid&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="835" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="63" value="Pilih Menu &quot;Cetak Berita Acara&quot;
-Format Standar A4 / Unduh Media" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="905" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="64" value="Render Lembar Berita Acara A4
-Lengkap dengan Kolom Paraf" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="905" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="60" value="Berikan Catatan Evaluasi / Koreksi Kelengkapan Dokumen" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="765" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="61" value="Setujui &amp; Bubuhkan Paraf Digital Pengesahan Berita Acara" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="835" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="62" value="Update Status Kegiatan: &quot;Terverifikasi &amp; Diparaf Kabid&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="835" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="63" value="Pilih Menu &quot;Cetak Berita Acara&quot; Format Standar A4 / Unduh Media" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="905" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="64" value="Render Lembar Berita Acara A4 Lengkap dengan Kolom Paraf" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="905" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="65" value="Klik Tombol &quot;Logout&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="845" y="975" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="66" value="Hapus Sesi Pejabat Kabid &amp;
-Redirect ke Beranda" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="975" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="66" value="Hapus Sesi Pejabat Kabid &amp; Redirect ke Beranda" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1185" y="975" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="67" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="1279" y="1035" width="22" height="22" as="geometry"/></mxCell>
 <mxCell id="68" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="49" target="50"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="69" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="50" target="51"><mxGeometry relative="1" as="geometry"/></mxCell>
@@ -121,36 +340,23 @@ Redirect ke Beranda" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeCo
 <mxCell id="91" value="Sistem Wasbang (Backend &amp; Database)" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=10.5;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1850" y="50" width="340" height="30" as="geometry"/></mxCell>
 <mxCell id="92" value="" style="endArrow=none;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;dashPattern=5 4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1850" y="80" as="sourcePoint"/><mxPoint x="1850" y="1090" as="targetPoint"/></mxGeometry></mxCell>
 <mxCell id="93" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="1671" y="100" width="18" height="18" as="geometry"/></mxCell>
-<mxCell id="94" value="Buka Portal Wasbang &amp;
-Pilih Form Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="145" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="95" value="Input Akun Pimpinan Kaban
-(Email &amp; Password)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="215" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="94" value="Buka Portal Wasbang &amp; Pilih Form Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="145" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="95" value="Input Akun Pimpinan Kaban (Email &amp; Password)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="215" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="96" value="Klik Tombol &quot;Masuk&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="285" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="97" value="Validasi Kredensial &amp;
-Cek Role &apos;admin&apos; (Kaban)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="285" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="97" value="Validasi Kredensial &amp; Cek Role 'admin' (Kaban)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="285" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="98" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="2002" y="360" width="36" height="32" as="geometry"/></mxCell>
-<mxCell id="99" value="Tampilkan Peringatan
-&quot;Kredensial Tidak Ditemukan&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="420" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="100" value="Buka Sesi Pimpinan &amp;
-Tampilkan Dasbor Eksekutif" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="485" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="101" value="Pilih Menu Manajemen User /
-Monitoring Capaian Wasbang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="555" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="102" value="Buka Dokumen Rekapitulasi Dinas
-yang Telah Diparaf Kabid" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="625" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="99" value="Tampilkan Peringatan &quot;Kredensial Tidak Ditemukan&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="420" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="100" value="Buka Sesi Pimpinan &amp; Tampilkan Dasbor Eksekutif" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="485" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="101" value="Pilih Menu Manajemen User / Monitoring Capaian Wasbang" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="555" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="102" value="Buka Dokumen Rekapitulasi Dinas yang Telah Diparaf Kabid" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="625" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="103" value="" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1662" y="695" width="36" height="32" as="geometry"/></mxCell>
-<mxCell id="104" value="Tolak / Minta Klarifikasi
-Pelaksanaan Kegiatan Lapangan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="765" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="105" value="Sahkan &amp; Bubuhkan Tanda Tangan (TTD)
-Mengetahui Kepala Badan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="835" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="106" value="Validasi Pengesahan Akhir &amp;
-Kunci Arsip Rekapitulasi Sah" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="835" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="107" value="Pilih Menu &quot;Cetak Rekap Dinas&quot;
-Lengkap Lembar Pengesahan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="905" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="108" value="Generate Lembar Rekapitulasi Resmi
-Kop Surat &amp; TTD Kaban Siap Cetak" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="905" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="104" value="Tolak / Minta Klarifikasi Pelaksanaan Kegiatan Lapangan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="765" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="105" value="Sahkan &amp; Bubuhkan Tanda Tangan (TTD) Mengetahui Kepala Badan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="835" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="106" value="Validasi Pengesahan Akhir &amp; Kunci Arsip Rekapitulasi Sah" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="835" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="107" value="Pilih Menu &quot;Cetak Rekap Dinas&quot; Lengkap Lembar Pengesahan" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="905" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="108" value="Generate Lembar Rekapitulasi Resmi Kop Surat &amp; TTD Kaban Siap Cetak" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="905" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="109" value="Klik Tombol &quot;Logout&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1575" y="975" width="210" height="36" as="geometry"/></mxCell>
-<mxCell id="110" value="Hapus Sesi Eksekutif Pimpinan &amp;
-Redirect ke Halaman Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="975" width="210" height="36" as="geometry"/></mxCell>
+<mxCell id="110" value="Hapus Sesi Eksekutif Pimpinan &amp; Redirect ke Halaman Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;strokeColor=#000000;strokeWidth=1.2;fillColor=none;fontColor=#000000;fontFamily=Segoe UI;fontSize=9.5;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="1915" y="975" width="210" height="36" as="geometry"/></mxCell>
 <mxCell id="111" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="2009" y="1035" width="22" height="22" as="geometry"/></mxCell>
 <mxCell id="112" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="93" target="94"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="113" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endSize=6;strokeColor=#000000;strokeWidth=1.2;fontFamily=Segoe UI;fontSize=9;fontColor=#000000;labelBackgroundColor=none;" edge="1" parent="1" source="94" target="95"><mxGeometry relative="1" as="geometry"/></mxCell>

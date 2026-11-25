@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 0 700 810" width="700" height="810">
+<defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5" fill="none" stroke="#000000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+<style>
+      text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #000000; }
+      .title { font-size: 13px; font-weight: bold; text-anchor: middle; }
+      .header { font-size: 12px; font-weight: bold; text-anchor: middle; }
+      .act-text { font-size: 10.5px; text-anchor: middle; dominant-baseline: middle; }
+      .guard { font-size: 10px; font-style: italic; fill: #000000; }
+      .frame { fill: none; stroke: #000000; stroke-width: 1.5; }
+      .swimlane { fill: none; stroke: #000000; stroke-width: 1.2; }
+      .divider { stroke: #000000; stroke-width: 1; stroke-dasharray: 5,4; }
+      .action { fill: #ffffff; stroke: #000000; stroke-width: 1.2; rx: 14; ry: 14; }
+      .action-trans { fill: none; stroke: #000000; stroke-width: 1.2; rx: 14; ry: 14; }
+      .decision { fill: none; stroke: #000000; stroke-width: 1.2; }
+      .flow { fill: none; stroke: #000000; stroke-width: 1.2; marker-end: url(#arrow); }
+    </style>
+<!-- DIAGRAM 1: FREE USER -->
+<text x="390" y="40" class="title">Gambar 5. 35 Activity Diagram Pengajuan &amp; Cek Status Izin Unduh (Free User / Masyarakat)</text>
+<rect x="50" y="50" width="680" height="740" class="frame" />
+<rect x="50" y="50" width="340" height="30" class="swimlane" />
+<text x="220" y="70" class="header">Free User / Tamu / Masyarakat (Pemohon)</text>
+<rect x="390" y="50" width="340" height="30" class="swimlane" />
+<text x="560" y="70" class="header">Sistem Wasbang (Backend &amp; Storage)</text>
+<line x1="390" y1="80" x2="390" y2="790" class="divider" />
+<circle cx="220" cy="105" r="9" fill="#000000" />
+<rect x="115" y="138" width="210" height="36" class="action" />
+<text x="220" y="150" class="act-text">Buka Detail Kegiatan &amp;</text>
+<text x="220" y="164" class="act-text">Direktori Arsip Dokumentasi</text>
+<rect x="115" y="198" width="210" height="34" class="action" />
+<text x="220" y="219" class="act-text">Klik Tombol "Minta Izin Unduh"</text>
+<rect x="455" y="198" width="210" height="34" class="action" />
+<text x="560" y="212" class="act-text">Tampilkan Modal Form Permohonan</text>
+<text x="560" y="225" class="act-text">Izin Unduh Berkas Dokumentasi</text>
+<rect x="115" y="258" width="210" height="36" class="action" />
+<text x="220" y="271" class="act-text">Isi Form Permohonan:</text>
+<text x="220" y="284" class="act-text">(Nama, Instansi, Kontak, Berkas, Alasan)</text>
+<rect x="115" y="318" width="210" height="34" class="action" />
+<text x="220" y="339" class="act-text">Klik Tombol "Kirim Permohonan"</text>
+<rect x="455" y="318" width="210" height="34" class="action" />
+<text x="560" y="331" class="act-text">Simpan ke wasbang_izin_unduhs</text>
+<text x="560" y="344" class="act-text">&amp; Terbitkan Kode Tiket Permohonan</text>
+<rect x="115" y="378" width="210" height="36" class="action" />
+<text x="220" y="391" class="act-text">Terima &amp; Catat Kode Tiket</text>
+<text x="220" y="404" class="act-text">(Contoh: WBS-IZIN-2026-0001)</text>
+<rect x="115" y="440" width="210" height="36" class="action" />
+<text x="220" y="453" class="act-text">Input Kode Tiket &amp;</text>
+<text x="220" y="466" class="act-text">Klik "Cek Status Izin"</text>
+<rect x="455" y="440" width="210" height="36" class="action" />
+<text x="560" y="453" class="act-text">Query Status Izin Unduh</text>
+<text x="560" y="466" class="act-text">Berdasarkan Kode Tiket</text>
+<polygon points="560,500 580,516 560,532 540,516" class="decision" />
+<rect x="455" y="556" width="210" height="36" class="action" />
+<text x="560" y="569" class="act-text">Tampilkan Status: "Pending"</text>
+<text x="560" y="582" class="act-text">atau "Ditolak" Beserta Catatan Staf</text>
+<rect x="455" y="618" width="210" height="36" class="action" />
+<text x="560" y="631" class="act-text">Tampilkan Status "Disetujui" &amp;</text>
+<text x="560" y="644" class="act-text">Aktifkan Tombol "Unduh Berkas"</text>
+<rect x="115" y="618" width="210" height="36" class="action" />
+<text x="220" y="639" class="act-text">Klik Tombol "Unduh Berkas"</text>
+<rect x="455" y="680" width="210" height="36" class="action" />
+<text x="560" y="693" class="act-text">Verifikasi Token Akses Aktif &amp;</text>
+<text x="560" y="706" class="act-text">Kirim Unduhan File Arsip (Download)</text>
+<circle cx="560" cy="753" r="11" fill="none" stroke="#000000" stroke-width="1.5" />
+<circle cx="560" cy="753" r="7" fill="#000000" />
+<path d="M 220 114 L 220 138" class="flow" />
+<path d="M 220 174 L 220 198" class="flow" />
+<path d="M 325 215 L 455 215" class="flow" />
+<path d="M 560 232 L 560 245 L 220 245 L 220 258" class="flow" />
+<path d="M 220 294 L 220 318" class="flow" />
+<path d="M 325 335 L 455 335" class="flow" />
+<path d="M 560 352 L 560 365 L 220 365 L 220 378" class="flow" />
+<path d="M 220 414 L 220 440" class="flow" />
+<path d="M 325 458 L 455 458" class="flow" />
+<path d="M 560 476 L 560 500" class="flow" />
+<path d="M 560 532 L 560 556" class="flow" />
+<text x="568" y="546" class="guard">[Belum / Ditolak]</text>
+<path d="M 540 516 L 420 516 L 420 636 L 455 636" class="flow" />
+<text x="430" y="510" class="guard">[Disetujui]</text>
+<path d="M 455 636 L 325 636" class="flow" />
+<path d="M 220 654 L 220 698 L 455 698" class="flow" />
+<path d="M 560 716 L 560 742" class="flow" />
+<path d="M 665 574 L 695 574 L 695 753 L 571 753" class="flow" />
+<!-- DIAGRAM 2: STAF PELAKSANA VALIDASI -->
+<text x="1120" y="40" class="title">Gambar 5. 36 Activity Diagram Validasi Izin Unduh Arsip (Staf Pelaksana Wasbang)</text>
+<rect x="780" y="50" width="680" height="740" class="frame" />
+<rect x="780" y="50" width="340" height="30" class="swimlane" />
+<text x="950" y="70" class="header">Staf Pelaksana Wasbang (Verifikator)</text>
+<rect x="1120" y="50" width="340" height="30" class="swimlane" />
+<text x="1290" y="70" class="header">Sistem Wasbang (Backend &amp; Database)</text>
+<line x1="1120" y1="80" x2="1120" y2="790" class="divider" />
+<circle cx="950" cy="105" r="9" fill="#000000" />
+<rect x="845" y="138" width="210" height="36" class="action" />
+<text x="950" y="150" class="act-text">Masuk Panel Staf Wasbang &amp;</text>
+<text x="950" y="164" class="act-text">Pilih Menu "Validasi Izin Unduh"</text>
+<rect x="845" y="198" width="210" height="34" class="action" />
+<text x="950" y="219" class="act-text">Buka Tabel Validasi Izin Unduh</text>
+<rect x="1185" y="198" width="210" height="36" class="action" />
+<text x="1290" y="211" class="act-text">Ambil Data dari wasbang_izin_unduhs</text>
+<text x="1290" y="224" class="act-text">&amp; Render Daftar Antrean (Status 'pending')</text>
+<rect x="845" y="260" width="210" height="38" class="action" />
+<text x="950" y="273" class="act-text">Telaah Data &amp; Alasan Pemohon:</text>
+<text x="950" y="286" class="act-text">(Nama, Instansi, Kontak, Berkas, Alasan)</text>
+<polygon points="950,325 970,341 950,357 930,341" class="decision" />
+<rect x="800" y="390" width="140" height="36" class="action" />
+<text x="870" y="412" class="act-text">Klik Tombol "Setujui Izin"</text>
+<rect x="1185" y="388" width="210" height="42" class="action" />
+<text x="1290" y="401" class="act-text">Update Status 'approved' di DB,</text>
+<text x="1290" y="413" class="act-text">Terbitkan Token Akses (Berlaku 7 Hari)</text>
+<text x="1290" y="425" class="act-text">&amp; Catat approved_by (ID Staf)</text>
+<rect x="955" y="468" width="150" height="40" class="action" />
+<text x="1030" y="482" class="act-text">Tulis Alasan Penolakan di Form</text>
+<text x="1030" y="495" class="act-text">&amp; Klik Tombol "Tolak Izin"</text>
+<rect x="1185" y="468" width="210" height="40" class="action" />
+<text x="1290" y="482" class="act-text">Update Status 'rejected' &amp;</text>
+<text x="1290" y="495" class="act-text">Simpan catatan_staf Penolakan ke DB</text>
+<rect x="1185" y="550" width="210" height="38" class="action" />
+<text x="1290" y="563" class="act-text">Tampilkan Notifikasi Konfirmasi:</text>
+<text x="1290" y="576" class="act-text">"Izin Berhasil Diproses (Disetujui/Ditolak)"</text>
+<rect x="1185" y="618" width="210" height="36" class="action" />
+<text x="1290" y="631" class="act-text">Segarkan Tabel Validasi Izin Unduh</text>
+<text x="1290" y="644" class="act-text">&amp; Perbarui Badge Notifikasi Antrean</text>
+<circle cx="1290" cy="699" r="11" fill="none" stroke="#000000" stroke-width="1.5" />
+<circle cx="1290" cy="699" r="7" fill="#000000" />
+<path d="M 950 114 L 950 138" class="flow" />
+<path d="M 950 174 L 950 198" class="flow" />
+<path d="M 1055 215 L 1185 215" class="flow" />
+<path d="M 1290 234 L 1290 247 L 950 247 L 950 260" class="flow" />
+<path d="M 950 298 L 950 325" class="flow" />
+<path d="M 930 341 L 870 341 L 870 390" class="flow" />
+<text x="878" y="360" class="guard">[Setujui]</text>
+<path d="M 940 408 L 1185 408" class="flow" />
+<path d="M 970 341 L 1030 341 L 1030 468" class="flow" />
+<text x="1038" y="360" class="guard">[Tolak]</text>
+<path d="M 1105 488 L 1185 488" class="flow" />
+<path d="M 1290 430 L 1290 550" class="flow" />
+<path d="M 1395 488 L 1415 488 L 1415 569 L 1395 569" class="flow" />
+<path d="M 1290 588 L 1290 618" class="flow" />
+<path d="M 1290 654 L 1290 688" class="flow" />
+</svg>
