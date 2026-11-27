@@ -1,16 +1,11 @@
 <?php
 /**
- * Generator Penggabungan Activity Diagram Modul Wasbang Per Role
- * Menghasilkan:
- * 1. 21 Diagram Aktivitas Rinci Lengkap dalam 4 Kolom Per Role
- * 2. 4 Alur Kerja Makro per Role
- * 3. XML Siap Tempel ke Halaman Kosong Draw.io
- * 4. Berkas Master Multi-tab dan SVG HD
+ * Generator Penggabungan Activity Diagram Modul Wasbang Per Role (FIXED mxGeometry)
  */
 
 $orig_xml = simplexml_load_file('activity_diagram_wasbang.drawio');
 
-// Extract tab_rinci_role cells
+// Extract tab_rinci_role and tab_alur_role
 $tab_rinci = null;
 $tab_alur = null;
 foreach ($orig_xml->diagram as $d) {
@@ -79,19 +74,8 @@ foreach ($banners as $b) {
     $root->appendChild($c);
 }
 
-// -------------------------------------------------------------
-// Now import existing diagrams from tab_rinci_role:
-// Diagram 1 to 6 (Staf Pelaksana: Login, Tambah, Media, Edit, Hapus, Filter):
-// Keep exactly as is (x=50, y=50, 610, 1170, 1730, 2290, 2850)
-// Diagram 7 (Validasi Izin Unduh): Place at x=50, y=3410
-// Diagram 8 (Logout Staf Pelaksana): Shift from y=3410 to y=3970 (+560)
-//
-// Columns 2 (Kabid) and 3 (Kaban):
-// Import diagrams with updated title numbering (sequential)
-// -------------------------------------------------------------
-
-// Helper to clone existing cell with optional geometry shift
-function import_cell(DOMDocument $target_doc, DOMElement $target_root, SimpleXMLElement $cell, $dy = 0, $dx = 0, $title_override = null) {
+// Robust import_cell function
+function import_cell_fixed(DOMDocument $target_doc, DOMElement $target_root, SimpleXMLElement $cell, $dy = 0, $dx = 0, $title_override = null) {
     $c = $target_doc->createElement('mxCell');
     foreach ($cell->attributes() as $k => $v) {
         $c->setAttribute($k, (string)$v);
@@ -102,31 +86,61 @@ function import_cell(DOMDocument $target_doc, DOMElement $target_root, SimpleXML
     if (isset($cell->mxGeometry)) {
         $geo = $target_doc->createElement('mxGeometry');
         foreach ($cell->mxGeometry->attributes() as $gk => $gv) {
-            $val = (float)$gv;
-            if ($gk === 'x' && $dx != 0) $val += $dx;
-            if ($gk === 'y' && $dy != 0) $val += $dy;
-            $geo->setAttribute($gk, (string)$val);
-        }
-        // Points array
-        if (isset($cell->mxGeometry->Array)) {
-            $arr = $target_doc->createElement('Array');
-            $arr->setAttribute('as', 'points');
-            foreach ($cell->mxGeometry->Array->mxPoint as $pt) {
-                $p = $target_doc->createElement('mxPoint');
-                $px = (float)$pt['x'] + $dx;
-                $py = (float)$pt['y'] + $dy;
-                $p->setAttribute('x', (string)$px);
-                $p->setAttribute('y', (string)$py);
-                $arr->appendChild($p);
+            if ($gk === 'x') {
+                $geo->setAttribute('x', (string)((float)$gv + $dx));
+            } elseif ($gk === 'y') {
+                $geo->setAttribute('y', (string)((float)$gv + $dy));
+            } else {
+                $geo->setAttribute($gk, (string)$gv);
             }
-            $geo->appendChild($arr);
+        }
+        // mxPoint children (e.g. sourcePoint, targetPoint)
+        if (isset($cell->mxGeometry->mxPoint)) {
+            foreach ($cell->mxGeometry->mxPoint as $pt) {
+                $p = $target_doc->createElement('mxPoint');
+                foreach ($pt->attributes() as $pk => $pv) {
+                    if ($pk === 'x') {
+                        $p->setAttribute('x', (string)((float)$pv + $dx));
+                    } elseif ($pk === 'y') {
+                        $p->setAttribute('y', (string)((float)$pv + $dy));
+                    } else {
+                        $p->setAttribute($pk, (string)$pv);
+                    }
+                }
+                $geo->appendChild($p);
+            }
+        }
+        // Array children (e.g. waypoints)
+        if (isset($cell->mxGeometry->Array)) {
+            foreach ($cell->mxGeometry->Array as $arrXml) {
+                $arr = $target_doc->createElement('Array');
+                foreach ($arrXml->attributes() as $ak => $av) {
+                    $arr->setAttribute($ak, (string)$av);
+                }
+                if (isset($arrXml->mxPoint)) {
+                    foreach ($arrXml->mxPoint as $pt) {
+                        $p = $target_doc->createElement('mxPoint');
+                        foreach ($pt->attributes() as $pk => $pv) {
+                            if ($pk === 'x') {
+                                $p->setAttribute('x', (string)((float)$pv + $dx));
+                            } elseif ($pk === 'y') {
+                                $p->setAttribute('y', (string)((float)$pv + $dy));
+                            } else {
+                                $p->setAttribute($pk, (string)$pv);
+                            }
+                        }
+                        $arr->appendChild($p);
+                    }
+                }
+                $geo->appendChild($arr);
+            }
         }
         $c->appendChild($geo);
     }
     $target_root->appendChild($c);
 }
 
-// Map of title replacements to make figure numbering perfectly sequential (Gambar 5.16 s.d. 5.36)
+// Title map for sequential numbering
 $title_map = [
     // Staf Pelaksana
     'Gambar 5. 16 Activity Diagram Login (Staf Pelaksana)' => '<b>Gambar 5. 16 Activity Diagram Login (Staf Pelaksana)</b>',
@@ -135,7 +149,6 @@ $title_map = [
     'Gambar 5. 19 Activity Diagram Edit Dokumentasi Kegiatan Wasbang' => '<b>Gambar 5. 19 Activity Diagram Edit Dokumentasi Kegiatan Wasbang</b>',
     'Gambar 5. 20 Activity Diagram Hapus Arsip Kegiatan Wasbang' => '<b>Gambar 5. 20 Activity Diagram Hapus Arsip Kegiatan Wasbang</b>',
     'Gambar 5. 21 Activity Diagram Cari & Filter Direktori Arsip (Staf Pelaksana)' => '<b>Gambar 5. 21 Activity Diagram Cari & Filter Direktori Arsip (Staf Pelaksana)</b>',
-    // Logout Staf moved to Gambar 5. 23 (after 5.22 Validasi)
     'Gambar 5. 22 Activity Diagram Logout (Staf Pelaksana)' => '<b>Gambar 5. 23 Activity Diagram Logout (Staf Pelaksana)</b>',
     // Kabid
     'Gambar 5. 23 Activity Diagram Login (Ibu Kabid Wasbang)' => '<b>Gambar 5. 24 Activity Diagram Login (Ibu Kabid Wasbang)</b>',
@@ -169,20 +182,20 @@ foreach ($tab_rinci->mxGraphModel->root->mxCell as $cell) {
         if (isset($title_map[$val_plain])) {
             $override = $title_map[$val_plain];
         }
-        import_cell($doc, $root, $cell, 560, 0, $override);
+        import_cell_fixed($doc, $root, $cell, 560, 0, $override);
     } else {
         // Normal import
         $override = null;
         if (isset($title_map[$val_plain])) {
             $override = $title_map[$val_plain];
         }
-        import_cell($doc, $root, $cell, 0, 0, $override);
+        import_cell_fixed($doc, $root, $cell, 0, 0, $override);
     }
 }
 
 // -------------------------------------------------------------
-// Now add Gambar 5. 22: Validasi Izin Unduh Arsip (Staf Pelaksana)
-// Located in Column 1 at Row 7 (x = 50, y = 3410, w = 680, h = 490)
+// Add Gambar 5. 22: Validasi Izin Unduh Arsip (Staf Pelaksana)
+// Column 1 at Row 7 (x = 50, y = 3410, w = 680, h = 490)
 // -------------------------------------------------------------
 $st_cells = [
     // Title
@@ -303,8 +316,8 @@ foreach ($st_edges as $se) {
 }
 
 // -------------------------------------------------------------
-// Now add Gambar 5. 36: Pengajuan & Cek Status Izin Unduh (Free User)
-// Located in Column 4 at Row 1 (x = 2240, y = 50, w = 680, h = 490)
+// Add Gambar 5. 36: Pengajuan & Cek Status Izin Unduh (Free User)
+// Column 4 at Row 1 (x = 2240, y = 50, w = 680, h = 490)
 // -------------------------------------------------------------
 $fu_cells = [
     // Title
@@ -447,10 +460,7 @@ file_put_contents('public/docs/activity_diagram_tab_only.drawio', $tab_file_xml)
 file_put_contents('public/docs/activity_diagram_gabungan_per_role.drawio', $tab_file_xml);
 echo "Saved public/docs/activity_diagram_tab_only.drawio (" . strlen($tab_file_xml) . " bytes)\n";
 
-// Update activity_diagram_wasbang.drawio:
-// Tab 1: "Activity Diagram" (The combined 4-column per-role tab!)
-// Tab 2: "Activity Alur per Role"
-// Tab 3: "Activity Rinci per Role"
+// Update master activity_diagram_wasbang.drawio
 $master_doc = new DOMDocument('1.0', 'UTF-8');
 $master_doc->formatOutput = true;
 $mxfile = $master_doc->createElement('mxfile');
@@ -461,14 +471,12 @@ $mxfile->setAttribute('version', '24.0.0');
 $mxfile->setAttribute('type', 'device');
 $master_doc->appendChild($mxfile);
 
-// Tab 1: Activity Diagram (Combined per role)
 $d1 = $master_doc->createElement('diagram');
 $d1->setAttribute('id', 'activity_diagram_tab');
 $d1->setAttribute('name', 'Activity Diagram');
 $d1->appendChild($master_doc->importNode($model, true));
 $mxfile->appendChild($d1);
 
-// Tab 2: Activity Alur per Role
 if ($tab_alur) {
     $d2 = $master_doc->createElement('diagram');
     $d2->setAttribute('id', 'tab_alur_role');
@@ -479,7 +487,6 @@ if ($tab_alur) {
     $mxfile->appendChild($d2);
 }
 
-// Tab 3: Activity Rinci per Role (Original)
 if ($tab_rinci) {
     $d3 = $master_doc->createElement('diagram');
     $d3->setAttribute('id', 'tab_rinci_role');
@@ -493,9 +500,9 @@ if ($tab_rinci) {
 $master_xml = $master_doc->saveXML();
 file_put_contents('activity_diagram_wasbang.drawio', $master_xml);
 file_put_contents('public/docs/activity_diagram_wasbang.drawio', $master_xml);
-echo "Updated activity_diagram_wasbang.drawio and public/docs/\n";
+echo "Updated master drawio files\n";
 
-// Update sequence_diagram_wasbang.drawio to have this unified tab as well
+// Update sequence_diagram_wasbang.drawio
 if (file_exists('sequence_diagram_wasbang.drawio')) {
     $seq_xml = simplexml_load_file('sequence_diagram_wasbang.drawio');
     $seq_doc = new DOMDocument('1.0', 'UTF-8');
@@ -529,5 +536,5 @@ if (file_exists('sequence_diagram_wasbang.drawio')) {
 
     $seq_doc->save('sequence_diagram_wasbang.drawio');
     $seq_doc->save('public/docs/sequence_diagram_wasbang.drawio');
-    echo "Updated sequence_diagram_wasbang.drawio with combined activity diagram\n";
+    echo "Updated sequence_diagram_wasbang.drawio with fixed combined activity diagram\n";
 }
