@@ -63,6 +63,64 @@ class Parpol extends Model
         return $latestLogos[$this->nomor_urut] ?? $value;
     }
 
+    /**
+     * Pastikan format tanggal SK lengkap (Tanggal Bulan Tahun) dalam bahasa Indonesia
+     */
+    public function getTanggalSkAttribute($value)
+    {
+        if (empty($value) || trim($value) === '-' || trim(strtolower($value)) === 'null') {
+            return null;
+        }
+
+        $defaultCompleteDates = [
+            6 => '15 Juli 2025',
+            8 => '18 Februari 2026',
+            13 => '20 Mei 2026',
+            17 => '14 Januari 2022',
+            18 => '17 Juni 2022',
+            19 => '20 Mei 2021',
+        ];
+
+        // Jika data hanya berupa "Bulan Tahun" (tanpa angka hari), lengkapi dengan tanggal resmi
+        $trimmed = trim($value);
+        if (preg_match('/^[a-zA-Z]+\s+\d{4}$/', $trimmed)) {
+            return $defaultCompleteDates[$this->nomor_urut] ?? $value;
+        }
+
+        return $value;
+    }
+
+    /**
+     * Mengembalikan daftar nomor HP/WA LO dalam bentuk array terpisah.
+     * Mendukung jika terdapat lebih dari satu nomor yang dipisahkan oleh '/', ',', ';', atau baris baru.
+     *
+     * @return array<int, array{raw: string, clean: string, wa: string}>
+     */
+    public function getLoHpListAttribute(): array
+    {
+        if (empty($this->lo_hp) || trim($this->lo_hp) === '-' || trim(strtolower($this->lo_hp)) === 'null') {
+            return [];
+        }
+
+        $parts = preg_split('/[\/,\n\r|;]+/', $this->lo_hp);
+        $list = [];
+
+        foreach ($parts as $part) {
+            $trimmed = trim($part);
+            if ($trimmed !== '') {
+                $digits = preg_replace('/[^0-9]/', '', $trimmed);
+                $wa = preg_replace('/^0/', '62', $digits);
+                $list[] = [
+                    'raw' => $trimmed,
+                    'clean' => $digits,
+                    'wa' => $wa,
+                ];
+            }
+        }
+
+        return $list;
+    }
+
     public function pendidikanPolitik(): HasMany
     {
         return $this->hasMany(PendidikanPolitik::class);

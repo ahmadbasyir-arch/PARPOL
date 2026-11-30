@@ -392,11 +392,17 @@
             .navbar-parpol .btn-login-portal,
             .navbar-parpol .btn-user-portal {
                 width: 100% !important;
-                justify-content: center;
+                max-width: 100% !important;
+                justify-content: center !important;
                 padding: 10px 16px !important;
                 min-height: 44px;
                 font-size: 0.92rem;
                 border-radius: 8px;
+            }
+            .navbar-parpol .btn-user-portal .user-name-text,
+            .navbar-parpol .btn-user-portal .text-truncate {
+                max-width: none !important;
+                white-space: nowrap !important;
             }
             .navbar-parpol .dropdown {
                 width: 100%;
@@ -450,17 +456,113 @@
             background-color: #eff6ff;
         }
 
-        /* Padding Horizontal Nyaman Kontainer Navbar Desktop (px-6 s.d. px-8) */
+        /* ========================================================
+           Desktop Navbar Parpol Optimization (PC / Layar >= 1200px)
+           Mencegah tombol 'Admin Bakesbangpol' terpotong di tepi kanan
+           pada zoom 100%, 90%, maupun zoom lainnya dengan perataan presisi.
+           ======================================================== */
         @media (min-width: 1200px) {
+            .navbar-parpol {
+                overflow-x: clip !important;
+            }
             .navbar-parpol .container-fluid {
-                padding-left: 2.5rem !important;
-                padding-right: 2.5rem !important;
+                padding-left: 1.25rem !important;
+                padding-right: 1.5rem !important; /* Ruang aman 24px dari tepi kanan/scrollbar */
+                max-width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+            }
+            .navbar-parpol .navbar-collapse {
+                display: flex !important;
+                flex-basis: auto !important;
+                justify-content: flex-end !important;
+                align-items: center !important;
+                min-width: 0 !important;
+                flex-grow: 1 !important;
+            }
+            .navbar-brand {
+                margin-right: 0.5rem !important;
+            }
+            .navbar-brand .brand-title {
+                font-size: 1.05rem !important;
+                letter-spacing: 0.4px !important;
+                word-spacing: 1.5px !important;
+            }
+            .navbar-brand .brand-sub {
+                font-size: 0.64rem !important;
+                letter-spacing: 0.8px !important;
+            }
+            .navbar-nav {
+                gap: 0.35rem !important;
+                margin-bottom: 0 !important;
+                align-items: center !important;
+            }
+            .navbar-nav .nav-link {
+                padding: 6px 9px !important;
+                font-size: 0.81rem !important;
+                border-radius: 6px !important;
+                white-space: nowrap !important;
+            }
+            .navbar-nav .nav-link i {
+                margin-right: 4px !important;
+                font-size: 0.83rem !important;
+            }
+            .navbar-collapse > .d-flex {
+                margin-left: 0.65rem !important;
+                gap: 0.4rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                flex-shrink: 0 !important;
+            }
+            .btn-parpol {
+                padding: 5px 10px !important;
+                font-size: 0.79rem !important;
+                border-radius: 6px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+            .btn-user-portal {
+                padding: 5px 11px !important;
+                font-size: 0.79rem !important;
+                border-radius: 6px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
             }
         }
-        @media (min-width: 1400px) {
+
+        @media (min-width: 1440px) {
             .navbar-parpol .container-fluid {
-                padding-left: 3.5rem !important;
-                padding-right: 3.5rem !important;
+                padding-left: 1.75rem !important;
+                padding-right: 2rem !important;
+            }
+            .navbar-brand .brand-title {
+                font-size: 1.15rem !important;
+                letter-spacing: 0.8px !important;
+                word-spacing: 2px !important;
+            }
+            .navbar-brand .brand-sub {
+                font-size: 0.68rem !important;
+                letter-spacing: 1.2px !important;
+            }
+            .navbar-nav {
+                gap: 0.6rem !important;
+            }
+            .navbar-nav .nav-link {
+                padding: 7px 12px !important;
+                font-size: 0.85rem !important;
+            }
+            .navbar-collapse > .d-flex {
+                margin-left: 0.85rem !important;
+                gap: 0.5rem !important;
+            }
+            .btn-parpol {
+                padding: 6px 12px !important;
+                font-size: 0.81rem !important;
+            }
+            .btn-user-portal {
+                padding: 6px 12px !important;
+                font-size: 0.81rem !important;
             }
         }
 
@@ -535,7 +637,7 @@
             background-color: #ffffff;
             color: #1e293b !important;
             font-weight: 600;
-            padding: 6px 10px;
+            padding: 6px 12px;
             border-radius: 6px;
             border: 1.5px solid #0f766e;
             box-shadow: 0 2px 5px rgba(15, 118, 110, 0.15);
@@ -544,9 +646,14 @@
             font-size: 0.81rem;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             flex-shrink: 0;
-            max-width: 175px;
+            max-width: none;
+        }
+
+        .btn-user-portal .user-name-text {
+            display: inline-block;
+            white-space: nowrap;
         }
 
         .btn-user-portal:hover {
@@ -766,8 +873,8 @@
 
     <!-- Navigasi Utama -->
     <nav class="navbar navbar-expand-xl navbar-parpol shadow-sm sticky-top">
-        <div class="container-fluid {{ request()->routeIs('wasbang.*') ? 'px-2 px-xl-3' : 'px-3 px-md-4 px-xl-5 px-xxl-5' }}">
-            <div class="d-flex align-items-center gap-2">
+        <div class="container-fluid {{ request()->routeIs('wasbang.*') ? 'px-2 px-xl-3' : 'px-3 px-md-4 pe-xl-4 ps-xl-3' }}">
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
                 @if(request()->routeIs('wasbang.*'))
                     <a class="navbar-brand d-flex align-items-center gap-2 me-1" href="{{ route('wasbang.index') }}">
                         <img src="{{ asset('images/tanahlaut.png') }}" alt="Logo Kab. Tanah Laut" style="width: 36px; height: auto; object-fit: contain;" class="flex-shrink-0">
@@ -828,8 +935,8 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             
-            <div class="collapse navbar-collapse" id="navbarMenu">
-                <ul class="navbar-nav ms-auto mb-2 mb-xl-0 align-items-xl-center {{ request()->routeIs('wasbang.*') ? 'gap-1 gap-xl-2' : 'gap-1 gap-xl-4 gap-xxl-5' }}">
+            <div class="collapse navbar-collapse min-w-0" id="navbarMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-xl-0 align-items-xl-center">
                     @if(request()->routeIs('wasbang.*'))
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('wasbang.index') }}#beranda-wasbang"><i class="bi bi-house-door me-1"></i> Beranda</a>
@@ -894,7 +1001,7 @@
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('parpol.home') }}#lapor"><i class="bi bi-pencil-square me-1"></i> Update Data</a>
+                            <a class="nav-link" href="{{ route('parpol.home') }}#lapor"><i class="bi bi-pencil-square me-1"></i> Lapor Perubahan Data</a>
                         </li>
                     @endif
 
@@ -916,7 +1023,7 @@
                 </ul>
 
                 <!-- Tombol Aksi di Pojok Kanan Atas (1 Kolom Vertikal di HP, Sebaris di Desktop) -->
-                <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center {{ request()->routeIs('wasbang.*') ? 'gap-2 gap-xl-2 ms-xl-2 ms-xxl-3' : 'gap-2 gap-xl-3 ms-xl-4 ms-xxl-5' }} mt-3 mt-xl-0 pt-3 pt-xl-0 border-top border-xl-0 flex-shrink-0">
+                <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center {{ request()->routeIs('wasbang.*') ? 'gap-2 gap-xl-2 ms-xl-2 ms-xxl-3' : 'gap-2 ms-xl-2 ms-xxl-3' }} mt-3 mt-xl-0 pt-3 pt-xl-0 border-top border-xl-0 flex-shrink-0">
                     @if(request()->routeIs('wasbang.*'))
                         <a class="btn btn-warning text-dark fw-bold btn-sm rounded-3 shadow-sm text-decoration-none d-flex align-items-center justify-content-center" href="{{ route('wasbang.cetak') }}" target="_blank" title="Cetak Rekapitulasi Berkas Arsip">
                             <i class="bi bi-printer-fill me-1"></i> <span class="d-none d-xxl-inline">Rekap Arsip</span><span class="d-inline d-xxl-none">Arsip</span>
@@ -929,24 +1036,24 @@
                     
                     @auth
                         <div class="dropdown">
-                            <button class="btn btn-user-portal dropdown-toggle d-inline-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="max-width: 220px;" title="{{ auth()->user()->parpol->nama_partai ?? auth()->user()->name }}">
+                            <button class="btn btn-user-portal dropdown-toggle d-inline-flex align-items-center justify-content-center justify-content-xl-start" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ auth()->user()->parpol->nama_partai ?? auth()->user()->name }}">
                                 @if(auth()->user()->isParpol() && auth()->user()->parpol)
                                     <span style="width: 20px; height: 20px; border-radius: 4px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #cbd5e1;" class="me-1 flex-shrink-0">
                                         <img src="{{ asset(auth()->user()->parpol->logo) }}" alt="{{ auth()->user()->parpol->akronim }}" style="width: 100%; height: 100%; object-fit: contain;">
                                     </span>
-                                    <span class="text-truncate" style="max-width: 105px;">{{ str_replace('PARTAI ', '', auth()->user()->parpol->akronim ?? 'Partai') }}</span>
+                                    <span class="user-name-text">{{ str_replace('PARTAI ', '', auth()->user()->parpol->akronim ?? 'Partai') }}</span>
                                 @elseif(auth()->user()->isKaban())
                                     <i class="bi bi-person-check-fill text-primary fs-6 me-1 flex-shrink-0"></i>
-                                    <span class="text-truncate" style="max-width: 150px;">Bapak Kepala Badan</span>
+                                    <span class="user-name-text">Bapak Kepala Badan</span>
                                 @elseif(auth()->user()->isKabidWasbang())
                                     <i class="bi bi-person-check-fill text-danger fs-6 me-1 flex-shrink-0"></i>
-                                    <span class="text-truncate" style="max-width: 150px;">Ibu Kabid Wasbang</span>
+                                    <span class="user-name-text">Ibu Kabid Wasbang</span>
                                 @elseif(auth()->user()->isStafWasbang())
                                     <i class="bi bi-person-badge-fill text-success fs-6 me-1 flex-shrink-0"></i>
-                                    <span class="text-truncate" style="max-width: 150px;">Staf Wasbang</span>
+                                    <span class="user-name-text">Staf Wasbang</span>
                                 @else
                                     <i class="bi bi-shield-check text-primary fs-6 me-1 flex-shrink-0"></i>
-                                    <span class="text-truncate" style="max-width: 150px;">Admin Bakesbangpol</span>
+                                    <span class="user-name-text">Admin Bakesbangpol</span>
                                 @endif
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2" style="min-width: 260px;">
@@ -1029,14 +1136,14 @@
                                         <form action="{{ route('wasbang.logout') }}" method="POST">
                                             @csrf
                                             <button type="submit" class="dropdown-item py-2 small text-danger">
-                                                <i class="bi bi-box-arrow-right me-2"></i> Keluar (Logout)
+                                                <i class="bi bi-box-arrow-right me-2"></i> Keluar Sistem
                                             </button>
                                         </form>
                                     @else
                                         <form action="{{ route('logout') }}" method="POST">
                                             @csrf
                                             <button type="submit" class="dropdown-item py-2 small text-danger">
-                                                <i class="bi bi-box-arrow-right me-2"></i> Keluar (Logout)
+                                                <i class="bi bi-box-arrow-right me-2"></i> Keluar Sistem
                                             </button>
                                         </form>
                                     @endif
@@ -1046,7 +1153,7 @@
                     @else
                         @if(request()->routeIs('wasbang.*'))
                             <a class="btn btn-danger btn-sm fw-bold px-3 py-2 rounded-3 shadow-sm text-decoration-none d-flex align-items-center justify-content-center" href="{{ route('wasbang.login') }}">
-                                <i class="bi bi-box-arrow-in-right me-1"></i> Login Wasbang
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Masuk Wasbang
                             </a>
                         @else
                             <a class="btn-login-portal text-decoration-none d-flex align-items-center justify-content-center" href="{{ route('login') }}">

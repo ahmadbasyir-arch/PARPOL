@@ -177,4 +177,74 @@ class ParpolController extends Controller
 
         return back()->with('success', 'Visi & Misi resmi partai ' . $parpol->akronim . ' berhasil diperbarui dan disinkronkan ke portal publik!');
     }
+
+    /**
+     * Pembaruan data pengurus, legalitas SK DPP, status SK3P3, dan kontak LO oleh Admin Bakesbangpol
+     */
+    public function updateByAdmin(Request $request, $id)
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403, 'Akses ditolak: Hanya Administrator Bakesbangpol yang berhak memperbarui data legalitas partai politik.');
+        }
+
+        $parpol = Parpol::findOrFail($id);
+
+        $validated = $request->validate([
+            'ketua' => 'required|string|max:255',
+            'no_hp_ketua' => 'nullable|string|max:50',
+            'sekretaris' => 'required|string|max:255',
+            'bendahara' => 'required|string|max:255',
+            'no_sk' => 'required|string|max:255',
+            'tanggal_sk' => 'nullable|string|max:100',
+            'sk3p3' => 'required|string|in:Ada,Dalam Proses,Belum Ada',
+            'lo_nama' => 'nullable|string|max:255',
+            'lo_hp' => 'nullable|string|max:50',
+            'alamat' => 'nullable|string|max:500',
+            'kecamatan' => 'nullable|string|max:100',
+        ], [
+            'ketua.required' => 'Nama Ketua partai politik wajib diisi.',
+            'sekretaris.required' => 'Nama Sekretaris partai politik wajib diisi.',
+            'bendahara.required' => 'Nama Bendahara partai politik wajib diisi.',
+            'no_sk.required' => 'Nomor Surat Keputusan (SK) DPP wajib diisi.',
+            'sk3p3.required' => 'Status verifikasi kelengkapan SK3P3 wajib dipilih.',
+        ]);
+
+        $parpol->update($validated);
+
+        return back()->with('success', 'Data kepengurusan (Ketua, Sekretaris, Bendahara) dan legalitas SK resmi partai ' . $parpol->akronim . ' berhasil diperbarui oleh Administrator Bakesbangpol!');
+    }
+
+    /**
+     * Perbarui status permohonan pembaruan data/aspirasi dari LO partai
+     */
+    public function updateStatusAspirasi(Request $request, $id)
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403);
+        }
+
+        $aspirasi = Aspirasi::findOrFail($id);
+        $status = $request->input('status', 'selesai');
+        $aspirasi->update(['status' => $status]);
+
+        return back()->with('success', 'Status permohonan LO/Aspirasi berhasil diperbarui menjadi: ' . ucfirst($status));
+    }
+
+    /**
+     * Hapus arsip permohonan pembaruan data / aspirasi
+     */
+    public function destroyAspirasi($id)
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403);
+        }
+
+        $aspirasi = Aspirasi::findOrFail($id);
+        $aspirasi->delete();
+
+        return back()->with('success', 'Arsip permohonan LO/Aspirasi berhasil dihapus.');
+    }
 }

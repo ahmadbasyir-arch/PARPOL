@@ -290,10 +290,17 @@
         background: #dcfce7;
         color: #15803d;
         border: 1px solid #86efac;
-        font-weight: 700;
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        font-size: 0.76rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        white-space: nowrap !important;
+        flex-shrink: 0;
+        box-shadow: 0 1px 2px rgba(22, 101, 52, 0.06);
     }
 
     /* Sebaran Wilayah */
@@ -538,10 +545,10 @@
                         <tr>
                             <th class="text-center" style="width: 50px;">NO</th>
                             <th style="min-width: 220px;">PARPOL</th>
-                            <th style="min-width: 200px;">LEGALITAS</th>
+                            <th style="min-width: 245px; width: 245px;">LEGALITAS</th>
                             <th style="min-width: 240px;">PENGURUS</th>
                             <th style="min-width: 220px;">ALAMAT KANTOR</th>
-                            <th class="text-center" style="width: 80px;">SK3P3</th>
+                            <th class="text-center text-nowrap" style="width: 105px; min-width: 105px;">SK3P3</th>
                             <th class="text-center" style="width: 90px;">AKSI</th>
                         </tr>
                     </thead>
@@ -574,13 +581,19 @@
                                 </td>
 
                                 <!-- LEGALITAS -->
-                                <td class="py-2">
+                                <td class="py-2" style="min-width: 245px;">
                                     <div class="small lh-sm">
                                         <span class="text-muted d-block" style="font-size: 0.72rem;">No SK Kepengurusan:</span>
-                                        <strong class="text-dark d-block text-break" style="font-size: 0.82rem;">{{ $p->no_sk }}</strong>
-                                        @if ($p->tanggal_sk)
-                                            <div class="text-muted mt-1" style="font-size: 0.75rem;">
-                                                <i class="bi bi-calendar-check me-1 text-primary"></i> {{ $p->tanggal_sk }}
+                                        <strong class="text-dark d-block" style="font-size: 0.83rem; line-height: 1.35; word-break: break-word;">{{ $p->no_sk }}</strong>
+                                        @if (!empty($p->tanggal_sk) && trim($p->tanggal_sk) !== '-')
+                                            <div class="text-muted mt-1.5 d-flex align-items-center gap-1.5 text-nowrap" style="font-size: 0.76rem;">
+                                                <i class="bi bi-calendar-check text-primary flex-shrink-0" style="font-size: 0.86rem; margin-right: 2px;"></i>
+                                                <span class="fw-semibold text-dark">{{ $p->tanggal_sk }}</span>
+                                            </div>
+                                        @else
+                                            <div class="text-muted mt-1.5 d-flex align-items-center gap-1.5 text-nowrap" style="font-size: 0.74rem;">
+                                                <i class="bi bi-calendar-x text-secondary flex-shrink-0" style="font-size: 0.84rem; margin-right: 2px;"></i>
+                                                <span class="fst-italic text-secondary">Tanggal belum diatur</span>
                                             </div>
                                         @endif
                                     </div>
@@ -595,7 +608,16 @@
                                         @if ($p->lo_nama && $p->lo_nama != '-')
                                             <div class="mt-1 pt-1 border-top text-muted" style="font-size: 0.76rem;">
                                                 <span>LO:</span> <strong class="text-primary">{{ $p->lo_nama }}</strong>
-                                                @if ($p->lo_hp)
+                                                @if (!empty($p->lo_hp_list))
+                                                    <div class="d-flex flex-column gap-0.5 mt-0.5">
+                                                        @foreach ($p->lo_hp_list as $hp)
+                                                            <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" class="text-decoration-none text-success d-inline-flex align-items-center gap-1.5 text-nowrap" style="font-size: 0.75rem;">
+                                                                <i class="bi bi-whatsapp flex-shrink-0" style="font-size: 0.78rem;"></i>
+                                                                <span class="fw-semibold">{{ $hp['raw'] }}</span>
+                                                            </a>
+                                                        @endforeach
+                                                    </div>
+                                                @elseif ($p->lo_hp)
                                                     <span class="ms-1 text-dark fw-semibold">({{ $p->lo_hp }})</span>
                                                 @endif
                                             </div>
@@ -614,14 +636,16 @@
                                 </td>
 
                                 <!-- SK3P3 -->
-                                <td class="text-center py-2">
+                                <td class="text-center py-2 text-nowrap" style="min-width: 105px;">
                                     @if (strtolower($p->sk3p3) === 'ada')
-                                        <span class="badge-sk">
-                                            <i class="bi bi-check2-circle me-1"></i> Ada
+                                        <span class="badge-sk text-nowrap">
+                                            <i class="bi bi-check2-circle flex-shrink-0" style="font-size: 0.88rem;"></i>
+                                            <span>Ada</span>
                                         </span>
                                     @else
-                                        <span class="badge bg-warning text-dark border border-warning rounded-pill px-2 py-1 fw-semibold small">
-                                            <i class="bi bi-hourglass-split me-1"></i> Belum
+                                        <span class="badge bg-warning bg-opacity-25 text-dark border border-warning rounded-pill px-2.5 py-1 fw-semibold small text-nowrap d-inline-flex align-items-center justify-content-center gap-1.5" style="font-size: 0.76rem; white-space: nowrap !important;">
+                                            <i class="bi bi-hourglass-split flex-shrink-0" style="font-size: 0.82rem;"></i>
+                                            <span>Belum</span>
                                         </span>
                                     @endif
                                 </td>
@@ -761,7 +785,16 @@
                                     </div>
                                     <div class="mb-0 text-break">
                                         <span class="text-muted">LO:</span> <strong class="text-primary">{{ $p->lo_nama }}</strong>
-                                        @if ($p->lo_hp)
+                                        @if (!empty($p->lo_hp_list))
+                                            <div class="d-flex flex-column gap-1 mt-1">
+                                                @foreach ($p->lo_hp_list as $hp)
+                                                    <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" class="text-decoration-none text-success d-inline-flex align-items-center gap-1.5 text-nowrap" style="font-size: 0.8rem;">
+                                                        <i class="bi bi-whatsapp flex-shrink-0" style="font-size: 0.82rem;"></i>
+                                                        <span class="fw-semibold">{{ $hp['raw'] }}</span>
+                                                    </a>
+                                                @endforeach
+                                            </div>
+                                        @elseif ($p->lo_hp)
                                             <div class="text-dark mt-0.5">
                                                 <i class="bi bi-telephone-fill text-secondary me-1"></i> <span class="fw-semibold">{{ $p->lo_hp }}</span>
                                             </div>
@@ -1306,9 +1339,12 @@
                                 <div class="p-3 bg-light rounded-3 mb-3 small">
                                     <div class="text-muted">Nomor Surat Keputusan (SK):</div>
                                     <strong class="text-dark fs-6">{{ $p->no_sk }}</strong>
-                                    @if ($p->tanggal_sk)
+                                    @if (!empty($p->tanggal_sk) && trim($p->tanggal_sk) !== '-')
                                         <div class="text-muted mt-2">Tanggal Penetapan SK:</div>
-                                        <strong>{{ $p->tanggal_sk }}</strong>
+                                        <strong class="text-dark">{{ $p->tanggal_sk }}</strong>
+                                    @else
+                                        <div class="text-muted mt-2">Tanggal Penetapan SK:</div>
+                                        <span class="text-secondary fst-italic">Tanggal belum diatur</span>
                                     @endif
                                     <div class="text-muted mt-2">Status SK3P3:</div>
                                     @if (strtolower($p->sk3p3) === 'ada')
@@ -1362,7 +1398,21 @@
                                         <i class="bi bi-person-badge me-1"></i> Petugas Penghubung (LO)
                                     </span>
                                     <h6 class="fw-bold text-dark mb-2">{{ $p->lo_nama }}</h6>
-                                    @if ($p->lo_hp)
+                                    @if (!empty($p->lo_hp_list))
+                                        <div class="d-flex flex-column gap-2">
+                                            @foreach ($p->lo_hp_list as $hp)
+                                                <div class="p-2 bg-white rounded-2 border d-flex align-items-center gap-2">
+                                                    <div class="text-success fs-5 flex-shrink-0"><i class="bi bi-whatsapp"></i></div>
+                                                    <div class="min-w-0">
+                                                        <span class="text-muted small d-block" style="font-size: 0.72rem;">Nomor WhatsApp / Kontak LO:</span>
+                                                        <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" class="text-decoration-none text-success fw-bold fs-6">
+                                                            {{ $hp['raw'] }}
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    @elseif ($p->lo_hp)
                                         <div class="p-2 bg-white rounded-2 border d-flex align-items-center gap-2">
                                             <div class="text-primary fs-5"><i class="bi bi-telephone-fill"></i></div>
                                             <div>

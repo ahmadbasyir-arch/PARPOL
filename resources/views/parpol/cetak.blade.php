@@ -133,8 +133,10 @@
                     <td style="font-size: 9.5pt;">
                         <div>No SK Kepengurusan</div>
                         <strong>{{ $p->no_sk }}</strong>
-                        @if ($p->tanggal_sk)
-                            <div>{{ $p->tanggal_sk }}</div>
+                        @if (!empty($p->tanggal_sk) && trim($p->tanggal_sk) !== '-')
+                            <div style="color: #475569; font-size: 8.5pt; margin-top: 2px;">{{ $p->tanggal_sk }}</div>
+                        @else
+                            <div style="color: #94a3b8; font-size: 8.5pt; font-style: italic; margin-top: 2px;">Tanggal belum diatur</div>
                         @endif
                     </td>
                     <td style="font-size: 9.5pt;">

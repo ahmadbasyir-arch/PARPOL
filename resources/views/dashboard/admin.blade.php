@@ -2,34 +2,82 @@
 
 @section('title', 'Dashboard Administrator Bakesbangpol - SIPARPOL')
 
+@push('styles')
+<style>
+    /* ========================================================
+       Optimasi Khusus Tabel Permohonan & Aspirasi di Desktop (PC)
+       Menghilangkan scrollbar horizontal dan memastikan seluruh kolom muat 100%
+       dengan spasi elemen yang lega, proporsional, dan nyaman dibaca.
+       ======================================================== */
+    @media (min-width: 992px) {
+        #tab-permohonan .table-responsive {
+            overflow-x: visible !important;
+        }
+        #tab-permohonan .table {
+            table-layout: auto !important;
+            width: 100% !important;
+        }
+        #tab-permohonan .table td,
+        #tab-permohonan .table th {
+            padding: 12px 10px !important;
+        }
+        #tab-permohonan .col-no { width: 38px !important; min-width: 38px !important; }
+        #tab-permohonan .col-waktu { width: 130px !important; min-width: 130px !important; }
+        #tab-permohonan .col-kategori { width: 175px !important; min-width: 175px !important; white-space: nowrap !important; }
+        #tab-permohonan .col-pengirim { width: 160px !important; min-width: 160px !important; }
+        #tab-permohonan .col-rincian { width: auto !important; min-width: 220px !important; }
+        #tab-permohonan .col-status { width: 115px !important; min-width: 115px !important; }
+        #tab-permohonan .col-aksi { width: 110px !important; min-width: 110px !important; }
+    }
+
+    @media (max-width: 991.98px) {
+        #tab-permohonan .col-no { min-width: 40px; }
+        #tab-permohonan .col-waktu { min-width: 125px; }
+        #tab-permohonan .col-kategori { min-width: 165px; white-space: nowrap !important; }
+        #tab-permohonan .col-pengirim { min-width: 155px; }
+        #tab-permohonan .col-rincian { min-width: 220px; }
+        #tab-permohonan .col-status { min-width: 110px; }
+        #tab-permohonan .col-aksi { min-width: 110px; }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="py-3 py-md-4 bg-light" style="min-height: 85vh;">
     <div class="container py-1 py-md-2">
 
         <!-- Welcome Banner -->
         <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
-            <div class="card-body p-3 p-sm-4 p-md-5 text-white">
-                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
-                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 flex-grow-1 min-w-0">
-                        <div class="bg-white rounded-3 p-2 shadow d-flex align-items-center justify-content-center flex-shrink-0" style="width: 64px; height: 64px;">
+            <div class="card-body p-3 p-sm-4 p-md-4 p-lg-5 text-white">
+                <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+                        <div class="bg-white rounded-3 p-2 shadow-sm d-flex align-items-center justify-content-center flex-shrink-0" style="width: 58px; height: 58px;">
                             <img src="{{ asset('images/tanahlaut.png') }}" alt="Lambang Kabupaten Tanah Laut" style="width: 100%; height: 100%; object-fit: contain;">
                         </div>
                         <div class="flex-grow-1 min-w-0">
-                            <span class="badge bg-warning text-dark text-uppercase px-2.5 py-1 mb-2 fw-bold text-wrap text-start lh-base" style="font-size: 0.75rem; white-space: normal;">Hak Akses: Superadmin</span>
-                            <h3 class="fw-bold mb-1 fs-4 fs-md-3 text-break">{{ $user->name }}</h3>
-                            <p class="text-white-50 mb-0 small text-break">
-                                Panel Verifikasi Bantuan Keuangan &amp; Pelaporan Kegiatan Parpol Kabupaten Tanah Laut
+                            <span class="badge bg-warning text-dark text-uppercase px-2.5 py-1 mb-1 fw-bold text-wrap text-start lh-base" style="font-size: 0.72rem; letter-spacing: 0.4px;">Hak Akses: Superadmin Bakesbangpol</span>
+                            <h3 class="fw-bold mb-1 fs-5 fs-sm-4 fs-md-3 text-break">{{ $user->name }}</h3>
+                            <p class="text-white-50 mb-0 small text-break d-none d-sm-block">
+                                Panel Verifikasi Legalitas SK3P3, Kepengurusan Parpol &amp; Realisasi Bantuan Keuangan Kabupaten Tanah Laut
                             </p>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-2 mt-2 mt-md-0 w-100 w-md-auto justify-content-start justify-content-md-end flex-shrink-0">
-                        <a href="{{ route('parpol.home') }}" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 flex-fill flex-md-grow-0 text-center fw-semibold">
+                    <div class="d-block d-sm-none w-100">
+                        <p class="text-white-50 mb-0 small text-break" style="font-size: 0.82rem;">
+                            Panel Verifikasi Legalitas SK3P3, Kepengurusan Parpol &amp; Realisasi Bantuan Keuangan Kabupaten Tanah Laut
+                        </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mt-1 mt-lg-0 w-100 w-lg-auto justify-content-start justify-content-lg-end flex-wrap flex-sm-nowrap flex-shrink-0">
+                        <a href="{{ route('parpol.cetak') }}" target="_blank" class="btn btn-warning btn-sm rounded-pill px-3 py-2 text-dark fw-bold shadow-sm flex-fill flex-lg-grow-0 text-center">
+                            <i class="bi bi-printer-fill me-1"></i> Cetak Dokumen A4
+                        </a>
+                        <a href="{{ route('parpol.home') }}" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 flex-fill flex-lg-grow-0 text-center fw-semibold">
                             <i class="bi bi-eye me-1"></i> Portal Publik
                         </a>
-                        <form action="{{ route('logout') }}" method="POST" class="d-inline flex-fill flex-md-grow-0">
+                        <form action="{{ route('logout') }}" method="POST" class="d-inline flex-fill flex-lg-grow-0 m-0">
                             @csrf
                             <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3 py-2 w-100 text-center fw-semibold">
-                                <i class="bi bi-box-arrow-right me-1"></i> Logout
+                                <i class="bi bi-box-arrow-right me-1"></i> Keluar
                             </button>
                         </form>
                     </div>
@@ -67,7 +115,7 @@
             </div>
         @endif
 
-        <!-- 4 Kartu Statistik Ringkas (Grid 2 Kolom Kompak di Ponsel) -->
+        <!-- 4 Kartu Statistik Ringkas -->
         <div class="row g-2 g-md-3 mb-4">
             <div class="col-6 col-lg-3">
                 <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3 h-100 bg-white">
@@ -89,8 +137,8 @@
                             <i class="bi bi-cash-stack"></i>
                         </div>
                         <div>
-                            <span class="text-muted small d-block" style="font-size: 0.72rem;">Biaya Terserap</span>
-                            <h5 class="fw-bold mb-0 text-success fs-6 fs-md-5">Rp {{ number_format($totalBiaya, 0, ',', '.') }}</h5>
+                            <span class="text-muted small d-block" style="font-size: 0.72rem;">Dana Banpol Terserap</span>
+                            <h5 class="fw-bold mb-0 text-success fs-6 fs-md-5 text-nowrap" style="white-space: nowrap;">Rp {{ number_format($totalBiaya, 0, ',', '.') }}</h5>
                         </div>
                     </div>
                 </div>
@@ -99,11 +147,11 @@
                 <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3 h-100 bg-white">
                     <div class="d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-2 gap-sm-3">
                         <div class="bg-warning bg-opacity-10 text-warning rounded-3 p-2 p-sm-3 fs-5 fs-sm-4 flex-shrink-0">
-                            <i class="bi bi-mortarboard-fill"></i>
+                            <i class="bi bi-patch-check-fill"></i>
                         </div>
                         <div>
-                            <span class="text-muted small d-block" style="font-size: 0.72rem;">Kegiatan Masuk</span>
-                            <h5 class="fw-bold mb-0 text-dark fs-6 fs-md-5">{{ $dikpols->count() }} Kegiatan</h5>
+                            <span class="text-muted small d-block" style="font-size: 0.72rem;">Legalitas SK3P3</span>
+                            <h5 class="fw-bold mb-0 text-dark fs-6 fs-md-5">{{ $totalSk3p3Ada ?? 16 }} / {{ $totalParpol }} Sah</h5>
                         </div>
                     </div>
                 </div>
@@ -112,128 +160,430 @@
                 <div class="card border-0 shadow-sm rounded-3 p-2 p-sm-3 h-100 bg-white">
                     <div class="d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-2 gap-sm-3">
                         <div class="bg-info bg-opacity-10 text-info rounded-3 p-2 p-sm-3 fs-5 fs-sm-4 flex-shrink-0">
-                            <i class="bi bi-people-fill"></i>
+                            <i class="bi bi-mortarboard-fill"></i>
                         </div>
                         <div>
-                            <span class="text-muted small d-block" style="font-size: 0.72rem;">Kaderisasi</span>
-                            <h5 class="fw-bold mb-0 text-dark fs-6 fs-md-5">{{ $totalPeserta }} Orang</h5>
+                            <span class="text-muted small d-block" style="font-size: 0.72rem;">Realisasi Dikpol</span>
+                            <h5 class="fw-bold mb-0 text-dark fs-6 fs-md-5">{{ $dikpols->count() }} Kegiatan</h5>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Tabel Laporan Masuk yang Membutuhkan Verifikasi -->
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-            <div class="card-header bg-white p-3 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 border-bottom">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-clipboard2-check-fill text-primary fs-5"></i>
-                    <div>
-                        <h6 class="fw-bold mb-0">Daftar Laporan Pelaksanaan Bantuan Keuangan Masuk</h6>
-                        <small class="text-muted">Kelola dan entri laporan kegiatan untuk seluruh 20 partai politik</small>
+        <!-- ======================================================== -->
+        <!-- TAB NAVIGASI UTAMA DASHBOARD ADMINISTRATOR BAKESBANGPOL  -->
+        <!-- ======================================================== -->
+        <ul class="nav nav-pills nav-fill p-1.5 bg-white rounded-4 shadow-sm mb-4 border d-flex flex-column flex-md-row gap-1" id="adminDashboardTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold py-2.5 px-3 rounded-3 d-flex align-items-center justify-content-center gap-2" id="tab-parpol-nav" data-bs-toggle="pill" data-bs-target="#tab-parpol" type="button" role="tab" aria-controls="tab-parpol" aria-selected="true">
+                    <i class="bi bi-bank2 text-primary fs-5"></i>
+                    <span>Legalitas &amp; Pengurus 20 Parpol</span>
+                    <span class="badge bg-primary text-white ms-1">{{ $totalParpol }}</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold py-2.5 px-3 rounded-3 d-flex align-items-center justify-content-center gap-2" id="tab-dikpol-nav" data-bs-toggle="pill" data-bs-target="#tab-dikpol" type="button" role="tab" aria-controls="tab-dikpol" aria-selected="false">
+                    <i class="bi bi-clipboard2-check-fill text-success fs-5"></i>
+                    <span>Realisasi Dikpol &amp; Banpol</span>
+                    <span class="badge bg-success text-white ms-1">{{ $dikpols->count() }}</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold py-2.5 px-3 rounded-3 d-flex align-items-center justify-content-center gap-2" id="tab-permohonan-nav" data-bs-toggle="pill" data-bs-target="#tab-permohonan" type="button" role="tab" aria-controls="tab-permohonan" aria-selected="false">
+                    <i class="bi bi-inbox-fill text-warning fs-5"></i>
+                    <span>Permohonan LO &amp; Aspirasi</span>
+                    @php
+                        $pendingCount = isset($permohonans) ? $permohonans->where('status', 'diproses')->count() : 0;
+                    @endphp
+                    @if($pendingCount > 0)
+                        <span class="badge bg-danger text-white ms-1">{{ $pendingCount }} Baru</span>
+                    @else
+                        <span class="badge bg-secondary-subtle text-secondary border ms-1">{{ isset($permohonans) ? $permohonans->count() : 0 }}</span>
+                    @endif
+                </button>
+            </li>
+        </ul>
+
+        <!-- ISI KONTEN TAB DASHBOARD -->
+        <div class="tab-content" id="adminDashboardTabsContent">
+
+            <!-- ======================================================== -->
+            <!-- TAB 1: KELOLA LEGALITAS & KEPENGURUSAN 20 PARTAI POLITIK -->
+            <!-- ======================================================== -->
+            <div class="tab-pane fade show active" id="tab-parpol" role="tabpanel" aria-labelledby="tab-parpol-nav">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <div class="card-header bg-white p-3 d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="bi bi-shield-check text-primary fs-4 flex-shrink-0"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Direktori Legalitas SK &amp; Pengurus 20 Partai Politik</h6>
+                                <small class="text-muted">Kelola nama resmi Ketua, Sekretaris, Bendahara, No. SK DPP, SK3P3, dan kontak LO</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap flex-sm-nowrap w-100 w-lg-auto justify-content-between justify-content-lg-end flex-shrink-0">
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 small text-nowrap">
+                                <i class="bi bi-patch-check-fill me-1"></i> {{ $totalSk3p3Ada ?? 16 }} Terverifikasi SK3P3
+                            </span>
+                            <a href="{{ route('parpol.cetak') }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1 shadow-sm text-nowrap flex-shrink-0">
+                                <i class="bi bi-printer"></i> Cetak Rekapitulasi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Geser Layar di Ponsel -->
+                    <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
+                        <i class="bi bi-arrow-left-right text-primary fs-6"></i>
+                        <span>Geser tabel ke samping untuk melihat Ketua, SK DPP, dan tombol Edit</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-uppercase text-secondary">
+                                <tr>
+                                    <th class="text-center" style="width: 50px;">No</th>
+                                    <th style="min-width: 220px;">Partai Politik</th>
+                                    <th style="min-width: 210px;">Ketua DPC / DPD</th>
+                                    <th style="min-width: 210px;">Sekretaris &amp; Bendahara</th>
+                                    <th style="min-width: 245px;">Legalitas SK DPP</th>
+                                    <th class="text-center" style="min-width: 140px;">Status SK3P3</th>
+                                    <th style="min-width: 180px;">Petugas LO Parpol</th>
+                                    <th class="text-center" style="min-width: 120px;">Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($parpols as $p)
+                                    <tr>
+                                        <td class="text-center fw-bold text-secondary">
+                                            {{ sprintf('%02d', $p->nomor_urut) }}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="flex-shrink-0 d-flex align-items-center justify-content-center p-1" style="width: 44px; height: 44px; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; overflow: hidden;">
+                                                    <img src="{{ asset($p->logo) }}?v=16" alt="{{ $p->akronim }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                                </div>
+                                                <div>
+                                                    <span class="fw-bold text-dark d-block text-nowrap">{{ $p->akronim }}</span>
+                                                    <small class="text-muted d-block text-truncate" style="max-width: 180px;" title="{{ $p->nama_partai }}">{{ $p->nama_partai }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">{{ $p->ketua ?? '-' }}</div>
+                                            @if ($p->no_hp_ketua)
+                                                <small class="text-muted"><i class="bi bi-telephone me-1 text-primary"></i>{{ $p->no_hp_ketua }}</small>
+                                            @endif
+                                        </td>
+                                        <td class="small">
+                                            <div><span class="text-muted">Sekretaris:</span> <strong>{{ $p->sekretaris ?? '-' }}</strong></div>
+                                            <div><span class="text-muted">Bendahara:</span> <strong>{{ $p->bendahara ?? '-' }}</strong></div>
+                                        </td>
+                                        <td class="small" style="min-width: 245px;">
+                                            <div class="fw-semibold text-dark text-break" style="line-height: 1.35;">{{ $p->no_sk ?? 'Belum terdata' }}</div>
+                                            @if (!empty($p->tanggal_sk) && trim($p->tanggal_sk) !== '-')
+                                                <div class="text-muted mt-1 d-flex align-items-center gap-1.5" style="font-size: 0.76rem;">
+                                                    <i class="bi bi-calendar-check text-primary flex-shrink-0" style="font-size: 0.85rem; margin-right: 2px;"></i>
+                                                    <span class="fw-medium text-dark">{{ $p->tanggal_sk }}</span>
+                                                </div>
+                                            @else
+                                                <div class="text-muted mt-1 d-flex align-items-center gap-1.5" style="font-size: 0.74rem;">
+                                                    <i class="bi bi-calendar-x text-secondary flex-shrink-0" style="font-size: 0.82rem; margin-right: 2px;"></i>
+                                                    <span class="fst-italic text-secondary">Tanggal belum diatur</span>
+                                                </div>
+                                            @endif
+                                        </td>
+                                        <td class="text-center text-nowrap" style="min-width: 145px;">
+                                            @if ($p->sk3p3 == 'Ada')
+                                                <span class="badge bg-success bg-opacity-25 border border-success text-success px-2.5 py-1 small rounded-pill text-nowrap d-inline-flex align-items-center gap-1.5" style="white-space: nowrap !important;">
+                                                    <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+                                                    <span>Terverifikasi SK3P3</span>
+                                                </span>
+                                            @else
+                                                <span class="badge bg-warning bg-opacity-25 border border-warning text-dark px-2.5 py-1 small rounded-pill text-nowrap d-inline-flex align-items-center gap-1.5" style="white-space: nowrap !important;">
+                                                    <i class="bi bi-hourglass-split flex-shrink-0"></i>
+                                                    <span>Dalam Proses</span>
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td class="small" style="min-width: 175px;">
+                                            <div class="fw-semibold text-dark mb-1 d-flex align-items-center gap-2">
+                                                <i class="bi bi-person-badge text-primary flex-shrink-0" style="font-size: 0.92rem;"></i>
+                                                <span class="text-break">{{ $p->lo_nama ?? 'Belum ada LO' }}</span>
+                                            </div>
+                                            @if (!empty($p->lo_hp_list))
+                                                <div class="d-flex flex-column gap-1" style="row-gap: 4px !important;">
+                                                    @foreach ($p->lo_hp_list as $hp)
+                                                        <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" class="text-decoration-none text-success d-inline-flex align-items-center gap-2 text-nowrap" style="font-size: 0.82rem; line-height: 1.35;" title="Hubungi via WhatsApp ({{ $hp['raw'] }})" aria-label="Hubungi WhatsApp {{ $hp['raw'] }}">
+                                                            <i class="bi bi-whatsapp flex-shrink-0 text-success" style="font-size: 0.88rem;"></i>
+                                                            <span class="fw-medium">{{ $hp['raw'] }}</span>
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            @elseif ($p->lo_hp)
+                                                <a href="https://wa.me/{{ preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $p->lo_hp)) }}" target="_blank" class="text-decoration-none text-success d-inline-flex align-items-center gap-2 text-nowrap" style="font-size: 0.82rem; line-height: 1.35;" title="Hubungi via WhatsApp" aria-label="Hubungi WhatsApp">
+                                                    <i class="bi bi-whatsapp flex-shrink-0 text-success" style="font-size: 0.88rem;"></i>
+                                                    <span class="fw-medium">{{ $p->lo_hp }}</span>
+                                                </a>
+                                            @else
+                                                <small class="text-muted fst-italic">Nomor belum diatur</small>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#modalEditParpolAdmin{{ $p->id }}" title="Edit Data Pengurus & SK Partai">
+                                                <i class="bi bi-pencil-square"></i> Edit
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-between justify-content-sm-end">
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-2 small d-none d-md-inline-block">
-                        Total {{ $dikpols->count() }} Laporan
-                    </span>
-                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 py-2 shadow-sm d-flex align-items-center justify-content-center gap-1 w-100 w-sm-auto" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
-                        <i class="bi bi-plus-circle-fill"></i> Tambah Laporan Kegiatan Baru
-                    </button>
+            </div>
+
+            <!-- ======================================================== -->
+            <!-- TAB 2: MANAJEMEN REALISASI DIKPOL & BANTUAN KEUANGAN     -->
+            <!-- ======================================================== -->
+            <div class="tab-pane fade" id="tab-dikpol" role="tabpanel" aria-labelledby="tab-dikpol-nav">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <div class="card-header bg-white p-3 d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="bi bi-clipboard2-check-fill text-success fs-4 flex-shrink-0"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Daftar Laporan Pelaksanaan Bantuan Keuangan (Banpol)</h6>
+                                <small class="text-muted">Kelola dan entri laporan kegiatan untuk seluruh 20 partai politik</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap flex-sm-nowrap w-100 w-lg-auto justify-content-between justify-content-lg-end flex-shrink-0">
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-2 small text-nowrap">
+                                Total {{ $dikpols->count() }} Laporan
+                            </span>
+                            <button type="button" class="btn btn-success btn-sm rounded-pill px-3 py-2 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 text-nowrap flex-shrink-0" style="column-gap: 8px !important;" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
+                                <i class="bi bi-plus-circle-fill" style="margin-right: 2px;"></i>
+                                <span>Tambah Laporan Kegiatan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Geser Layar di Ponsel -->
+                    <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
+                        <i class="bi bi-arrow-left-right text-primary fs-6"></i>
+                        <span>Geser tabel ke samping untuk melihat detail LPJ &amp; aksi</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-uppercase text-secondary">
+                                <tr>
+                                    <th class="text-center" style="width: 45px;">No</th>
+                                    <th style="min-width: 200px;">Partai Politik</th>
+                                    <th style="min-width: 220px;">Nama Kegiatan / Agenda</th>
+                                    <th style="min-width: 190px;">Tempat &amp; Waktu</th>
+                                    <th class="text-end text-nowrap" style="min-width: 140px; white-space: nowrap !important;">Biaya Realisasi</th>
+                                    <th class="text-center" style="min-width: 110px;">Dokumentasi</th>
+                                    <th class="text-center" style="min-width: 120px;">Status</th>
+                                    <th class="text-center" style="width: 150px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($dikpols as $idx => $item)
+                                    <tr>
+                                        <td class="text-center fw-bold">{{ $idx + 1 }}</td>
+                                        <td style="min-width: 200px;">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="flex-shrink-0 d-flex align-items-center justify-content-center p-1.5" style="width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-shrink: 0; aspect-ratio: 1/1; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; overflow: hidden; padding: 4px;">
+                                                    <img src="{{ asset($item->parpol->logo) }}?v=16" alt="{{ $item->parpol->akronim }}" style="width: 100%; height: 100%; object-fit: contain; aspect-ratio: 1/1;">
+                                                </div>
+                                                <div>
+                                                    <span class="fw-bold text-dark d-block text-nowrap" style="font-size: 0.88rem; white-space: nowrap;">{{ $item->parpol->akronim }}</span>
+                                                    <small class="text-muted" style="font-size: 0.72rem;">No. {{ sprintf('%02d', $item->parpol->nomor_urut) }}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold text-dark">{{ $item->nama_kegiatan }}</div>
+                                            <span class="text-muted small"><i class="bi bi-people me-1"></i>{{ $item->peserta_jumlah }} Peserta</span>
+                                        </td>
+                                        <td class="small" style="min-width: 190px;">
+                                            <div class="d-flex align-items-center gap-2 mb-1 text-dark fw-semibold" style="column-gap: 8px !important;">
+                                                <i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="font-size: 0.95rem; margin-right: 3px;"></i>
+                                                <span>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</span>
+                                            </div>
+                                            <div class="text-muted text-nowrap d-flex align-items-center gap-2" style="column-gap: 8px !important;">
+                                                <i class="bi bi-calendar3 flex-shrink-0 text-primary" style="font-size: 0.85rem; margin-right: 3px;"></i>
+                                                <span class="text-nowrap">{{ $item->tanggal_pelaksanaan }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-end fw-bold text-success text-nowrap" style="white-space: nowrap !important; min-width: 140px;">
+                                            <span class="text-nowrap" style="white-space: nowrap !important;">Rp {{ number_format($item->jumlah_biaya, 0, ',', '.') }}</span>
+                                        </td>
+                                        <td class="text-center">
+                                            @if ($item->dokumentasi)
+                                                <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modalFotoAdmin{{ $item->id }}" title="Lihat Foto Dokumentasi">
+                                                    <img src="{{ asset($item->dokumentasi) }}" alt="Foto" class="rounded border shadow-sm" style="width: 44px; height: 32px; object-fit: cover;">
+                                                </a>
+                                            @else
+                                                <span class="badge bg-light text-muted border">Tanpa Foto</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-success bg-opacity-25 border border-success text-success px-2 py-1 small rounded-pill">
+                                                <i class="bi bi-check-circle-fill me-1"></i> Terverifikasi
+                                            </span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDetailDikpolAdmin{{ $item->id }}" title="Lihat Detail LPJ">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditDikpolAdmin{{ $item->id }}" title="Edit Laporan Kegiatan">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalHapusDikpolAdmin{{ $item->id }}" title="Hapus Laporan Kegiatan">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="8" class="text-center py-5 text-muted">
+                                            <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                                            <p class="mb-2 fw-semibold">Belum ada berkas laporan masuk dari partai politik.</p>
+                                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
+                                                <i class="bi bi-plus-circle me-1"></i> Tambah Laporan Sekarang
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
-            <!-- Petunjuk Geser Layar Sentuh di Ponsel -->
-            <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
-                <i class="bi bi-arrow-left-right text-primary fs-6"></i>
-                <span>Geser tabel ke samping untuk melihat detail LPJ & aksi</span>
+            <!-- ======================================================== -->
+            <!-- TAB 3: KOTAK MASUK PERMOHONAN LO & ASPIRASI MASYARAKAT   -->
+            <!-- ======================================================== -->
+            <div class="tab-pane fade" id="tab-permohonan" role="tabpanel" aria-labelledby="tab-permohonan-nav">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <div class="card-header bg-white p-3 d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="bi bi-inbox-fill text-warning fs-4 flex-shrink-0"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Kotak Masuk Permohonan Pembaruan Data LO &amp; Aspirasi</h6>
+                                <small class="text-muted">Daftar permohonan dari formulir 'Lapor Perubahan Data' oleh LO partai dan pesan aspirasi publik</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <span class="badge bg-warning-subtle text-dark border border-warning-subtle rounded-pill px-3 py-2 small text-nowrap">
+                                Total {{ $permohonans->count() }} Permohonan
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Geser Layar di Ponsel -->
+                    <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
+                        <i class="bi bi-arrow-left-right text-primary fs-6"></i>
+                        <span>Geser tabel ke samping untuk melihat rincian permohonan &amp; aksi</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-uppercase text-secondary">
+                                <tr>
+                                    <th class="text-center col-no">No</th>
+                                    <th class="col-waktu">Waktu Masuk</th>
+                                    <th class="col-kategori">Kategori</th>
+                                    <th class="col-pengirim">Nama Pengirim / Pemohon</th>
+                                    <th class="col-rincian">Subjek &amp; Rincian Permohonan</th>
+                                    <th class="text-center col-status">Status</th>
+                                    <th class="text-center text-nowrap col-aksi">Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($permohonans as $idx => $asp)
+                                    <tr>
+                                        <td class="text-center fw-bold text-secondary col-no">{{ $idx + 1 }}</td>
+                                        <td class="col-waktu">
+                                            <div class="d-inline-flex align-items-center gap-2 text-nowrap" style="column-gap: 8px !important;">
+                                                <i class="bi bi-clock flex-shrink-0 text-primary" style="font-size: 1.05rem;"></i>
+                                                <div class="d-flex flex-column text-start" style="line-height: 1.25;">
+                                                    <span class="fw-semibold text-dark" style="font-size: 0.81rem;">{{ $asp->created_at ? $asp->created_at->format('d/m/Y') : '-' }}</span>
+                                                    <span class="text-muted" style="font-size: 0.72rem;">{{ $asp->created_at ? $asp->created_at->format('H:i') : '' }} WITA</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="col-kategori">
+                                            @if (str_contains(strtolower($asp->kategori ?? ''), 'pengurus') || str_contains(strtolower($asp->kategori ?? ''), 'pembaruan'))
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1 text-nowrap d-inline-flex align-items-center gap-2 shadow-sm" style="font-size: 0.76rem; font-weight: 500; white-space: nowrap !important; column-gap: 6px !important;">
+                                                    <i class="bi bi-file-earmark-person-fill flex-shrink-0" style="margin-right: 6px; font-size: 0.82rem;"></i>
+                                                    <span>Perubahan Pengurus</span>
+                                                </span>
+                                            @else
+                                                <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-1 text-nowrap d-inline-flex align-items-center gap-2 shadow-sm" style="font-size: 0.76rem; font-weight: 500; white-space: nowrap !important; column-gap: 6px !important;">
+                                                    <i class="bi bi-chat-left-text-fill flex-shrink-0" style="margin-right: 6px; font-size: 0.82rem;"></i>
+                                                    <span>{{ $asp->kategori ?? 'Aspirasi' }}</span>
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td class="col-pengirim">
+                                            <div class="fw-bold text-dark text-truncate" style="max-width: 165px;" title="{{ $asp->nama }}">{{ $asp->nama }}</div>
+                                            <small class="text-muted text-truncate d-block" style="max-width: 165px; font-size: 0.74rem;" title="{{ $asp->email }}">{{ $asp->email }}</small>
+                                        </td>
+                                        <td class="col-rincian">
+                                            <div class="fw-semibold text-dark mb-1" style="font-size: 0.86rem; line-height: 1.35;">{{ $asp->subjek }}</div>
+                                            <div class="small text-muted mb-0 text-break" style="font-size: 0.79rem; line-height: 1.5;">
+                                                {!! nl2br(e($asp->pesan)) !!}
+                                            </div>
+                                        </td>
+                                        <td class="text-center col-status">
+                                            @if ($asp->status == 'selesai')
+                                                <span class="badge bg-success bg-opacity-25 border border-success text-success px-2.5 py-1.5 rounded-pill small fw-semibold">
+                                                    <i class="bi bi-check2-all me-1"></i> Selesai
+                                                </span>
+                                            @else
+                                                <span class="badge bg-warning bg-opacity-25 border border-warning text-dark px-2.5 py-1.5 rounded-pill small fw-semibold">
+                                                    <i class="bi bi-hourglass-split me-1"></i> Perlu Ditindak
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center text-nowrap col-aksi">
+                                            <div class="d-inline-flex align-items-center justify-content-center gap-2" style="column-gap: 8px !important;">
+                                                @if ($asp->status != 'selesai')
+                                                    <form action="{{ route('admin.aspirasi.status', $asp->id) }}" method="POST" class="d-inline m-0">
+                                                        @csrf
+                                                        @method('PATCH')
+                                                        <input type="hidden" name="status" value="selesai">
+                                                        <button type="submit" class="btn btn-outline-success btn-sm rounded-3 text-nowrap d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; border-radius: 8px !important; padding: 0; flex-shrink: 0;" title="Tandai Selesai" aria-label="Tandai Selesai">
+                                                            <i class="bi bi-check-lg flex-shrink-0" style="font-size: 1.15rem;"></i>
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                                <form action="{{ route('admin.aspirasi.destroy', $asp->id) }}" method="POST" class="d-inline m-0" onsubmit="return confirm('Hapus arsip permohonan ini?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-3 text-nowrap d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; border-radius: 8px !important; padding: 0; flex-shrink: 0;" title="Hapus Arsip Permohonan" aria-label="Hapus Arsip Permohonan">
+                                                        <i class="bi bi-trash3 flex-shrink-0" style="font-size: 0.95rem;"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="7" class="text-center py-5 text-muted">
+                                            <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                                            <p class="mb-0 fw-semibold">Kotak masuk permohonan pembaruan data dan aspirasi saat ini masih kosong.</p>
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light small text-uppercase text-secondary">
-                        <tr>
-                            <th class="text-center" style="width: 45px;">No</th>
-                            <th style="min-width: 200px;">Partai Politik</th>
-                            <th style="min-width: 220px;">Nama Kegiatan / Agenda</th>
-                            <th style="min-width: 170px;">Tempat &amp; Waktu</th>
-                            <th class="text-end" style="min-width: 130px;">Biaya Realisasi</th>
-                            <th class="text-center" style="min-width: 110px;">Dokumentasi</th>
-                            <th class="text-center" style="min-width: 120px;">Status</th>
-                            <th class="text-center" style="width: 150px;">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($dikpols as $idx => $item)
-                            <tr>
-                                <td class="text-center fw-bold">{{ $idx + 1 }}</td>
-                                <td style="min-width: 200px;">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center p-1.5" style="width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-shrink: 0; aspect-ratio: 1/1; border-radius: 10px; background: #ffffff; border: 1px solid #cbd5e1; overflow: hidden; padding: 4px;">
-                                            <img src="{{ asset($item->parpol->logo) }}?v=16" alt="{{ $item->parpol->akronim }}" style="width: 100%; height: 100%; object-fit: contain; aspect-ratio: 1/1;">
-                                        </div>
-                                        <div>
-                                            <span class="fw-bold text-dark d-block text-nowrap whitespace-nowrap" style="font-size: 0.88rem; white-space: nowrap;">{{ $item->parpol->akronim }}</span>
-                                            <small class="text-muted" style="font-size: 0.72rem;">No. {{ sprintf('%02d', $item->parpol->nomor_urut) }}</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="fw-semibold text-dark">{{ $item->nama_kegiatan }}</div>
-                                    <span class="text-muted small"><i class="bi bi-people me-1"></i>{{ $item->peserta_jumlah }} Peserta</span>
-                                </td>
-                                <td class="small" style="min-width: 170px;">
-                                    <div><i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</div>
-                                    <div class="text-muted text-nowrap whitespace-nowrap d-inline-flex inline-flex align-items-center gap-1.5 mt-0.5" style="white-space: nowrap; gap: 0.375rem;">
-                                        <i class="bi bi-calendar3 flex-shrink-0"></i>
-                                        <span>{{ $item->tanggal_pelaksanaan }}</span>
-                                    </div>
-                                </td>
-                                <td class="text-end fw-bold text-success">
-                                    Rp {{ number_format($item->jumlah_biaya, 0, ',', '.') }}
-                                </td>
-                                <td class="text-center">
-                                    @if ($item->dokumentasi)
-                                        <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modalFotoAdmin{{ $item->id }}" title="Lihat Foto Dokumentasi">
-                                            <img src="{{ asset($item->dokumentasi) }}" alt="Foto" class="rounded border shadow-sm" style="width: 44px; height: 32px; object-fit: cover;">
-                                        </a>
-                                    @else
-                                        <span class="badge bg-light text-muted border">Tanpa Foto</span>
-                                    @endif
-                                </td>
-                                <td class="text-center">
-                                    <span class="badge bg-success bg-opacity-25 border border-success text-success px-2 py-1 small">
-                                        <i class="bi bi-check-circle-fill me-1"></i> Terverifikasi
-                                    </span>
-                                </td>
-                                <td class="text-center">
-                                    <div class="btn-group btn-group-sm" role="group">
-                                        <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDetailDikpolAdmin{{ $item->id }}" title="Lihat Detail LPJ">
-                                            <i class="bi bi-eye"></i>
-                                        </button>
-                                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditDikpolAdmin{{ $item->id }}" title="Edit Laporan Kegiatan">
-                                            <i class="bi bi-pencil-square"></i>
-                                        </button>
-                                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalHapusDikpolAdmin{{ $item->id }}" title="Hapus Laporan Kegiatan">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="8" class="text-center py-5 text-muted">
-                                    <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
-                                    <p class="mb-2 fw-semibold">Belum ada berkas laporan masuk dari partai politik.</p>
-                                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
-                                        <i class="bi bi-plus-circle me-1"></i> Tambah Laporan Sekarang
-                                    </button>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
         </div>
 
     </div>
@@ -326,7 +676,7 @@
 
                         <div class="col-12">
                             <label class="form-label fw-bold small text-dark">Keterangan Tambahan / Ringkasan LPJ</label>
-                            <textarea name="keterangan" rows="2" class="form-control rounded-3" placeholder="Contoh: Menghadirkan narasumber dari Bawaslu & Akademisi dengan materi penguatan integritas pemilu...">{{ old('keterangan') }}</textarea>
+                            <textarea name="keterangan" rows="2" class="form-control rounded-3" placeholder="Contoh: Menghadirkan narasumber dari Bawaslu &amp; Akademisi dengan materi penguatan integritas pemilu...">{{ old('keterangan') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -342,7 +692,144 @@
 </div>
 
 <!-- ======================================================== -->
-<!-- MODAL: EDIT, DETAIL, HAPUS & PREVIEW FOTO (ADMIN)        -->
+<!-- MODAL: EDIT DATA PENGURUS & SK 20 PARPOL (SUPERADMIN)    -->
+<!-- ======================================================== -->
+@foreach ($parpols as $p)
+    <div class="modal fade" id="modalEditParpolAdmin{{ $p->id }}" tabindex="-1" aria-labelledby="modalEditParpolAdminLabel{{ $p->id }}" aria-hidden="true" data-bs-focus="false">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-dark text-white p-3 px-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div style="width: 44px; height: 44px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 2px;">
+                            <img src="{{ asset($p->logo) }}?v=16" alt="{{ $p->akronim }}" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0 text-white" id="modalEditParpolAdminLabel{{ $p->id }}">
+                                Edit Legalitas &amp; Pengurus: {{ $p->akronim }}
+                            </h5>
+                            <small class="text-white-50">Nomor Urut {{ sprintf('%02d', $p->nomor_urut) }} &bull; {{ $p->nama_partai }}</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('admin.parpol.update', $p->id) }}" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-body p-4">
+                        <div class="alert alert-info py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-check fs-5 text-primary"></i>
+                            <span>Sebagai <strong>Admin Bakesbangpol</strong>, Anda berwenang memvalidasi dan memperbarui nama resmi Ketua, Sekretaris, Bendahara, No. SK DPP, dan status verifikasi SK3P3 partai ini.</span>
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Susunan Pengurus Inti (KSB) -->
+                            <div class="col-12">
+                                <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 d-flex align-items-center" style="font-size: 0.92rem;">
+                                    <i class="bi bi-person-lines-fill text-primary fs-5 flex-shrink-0" style="margin-right: 10px;"></i>
+                                    <span>Susunan Pengurus Inti (Ketua, Sekretaris, Bendahara)</span>
+                                </h6>
+                            </div>
+
+                            <div class="col-md-7">
+                                <label class="form-label fw-bold small text-dark">Nama Ketua DPC / DPD <span class="text-danger">*</span></label>
+                                <input type="text" name="ketua" class="form-control rounded-3" placeholder="Nama Lengkap dan Gelar Ketua" required value="{{ old('ketua', $p->ketua) }}">
+                            </div>
+
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold small text-dark">No. HP / Kontak Ketua</label>
+                                <input type="text" name="no_hp_ketua" class="form-control rounded-3" placeholder="Contoh: 081234567890" value="{{ old('no_hp_ketua', $p->no_hp_ketua) }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Nama Sekretaris <span class="text-danger">*</span></label>
+                                <input type="text" name="sekretaris" class="form-control rounded-3" placeholder="Nama Sekretaris" required value="{{ old('sekretaris', $p->sekretaris) }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Nama Bendahara <span class="text-danger">*</span></label>
+                                <input type="text" name="bendahara" class="form-control rounded-3" placeholder="Nama Bendahara" required value="{{ old('bendahara', $p->bendahara) }}">
+                            </div>
+
+                            <!-- Legalitas SK DPP & Status SK3P3 -->
+                            <div class="col-12 mt-3">
+                                <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 d-flex align-items-center" style="font-size: 0.92rem;">
+                                    <i class="bi bi-file-earmark-check-fill text-success fs-5 flex-shrink-0" style="margin-right: 10px;"></i>
+                                    <span>Legalitas Surat Keputusan (SK) DPP &amp; SK3P3</span>
+                                </h6>
+                            </div>
+
+                            <div class="col-md-7">
+                                <label class="form-label fw-bold small text-dark">Nomor SK Resmi dari DPP <span class="text-danger">*</span></label>
+                                <input type="text" name="no_sk" class="form-control rounded-3" placeholder="Contoh: SK-01/DPP-PARTAI/VIII/2024" required value="{{ old('no_sk', $p->no_sk) }}">
+                            </div>
+
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold small text-dark">Tanggal Penerbitan SK</label>
+                                <input type="text" name="tanggal_sk" class="form-control rounded-3" placeholder="Contoh: 15 Agustus 2024" value="{{ old('tanggal_sk', $p->tanggal_sk) }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Status Verifikasi Berkas SK3P3 <span class="text-danger">*</span></label>
+                                <select name="sk3p3" class="form-select rounded-3" required>
+                                    <option value="Ada" {{ old('sk3p3', $p->sk3p3) == 'Ada' ? 'selected' : '' }}>Ada (Terverifikasi Sah)</option>
+                                    <option value="Dalam Proses" {{ old('sk3p3', $p->sk3p3) == 'Dalam Proses' ? 'selected' : '' }}>Dalam Proses Verifikasi</option>
+                                    <option value="Belum Ada" {{ old('sk3p3', $p->sk3p3) == 'Belum Ada' ? 'selected' : '' }}>Belum Ada / Belum Terbit</option>
+                                </select>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.73rem;">
+                                    <i class="bi bi-info-circle me-1"></i> Surat Keterangan Penelitian Persyaratan Parpol
+                                </small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Kecamatan Domisili Kantor</label>
+                                <select name="kecamatan" class="form-select rounded-3">
+                                    @php
+                                        $kecamatans = ['Pelaihari', 'Batu Ampar', 'Tambang Ulang', 'Bati-Bati', 'Kurau', 'Bumi Makmur', 'Takisung', 'Panyipatan', 'Jorong', 'Kintap', 'Bajuin'];
+                                    @endphp
+                                    @foreach ($kecamatans as $kec)
+                                        <option value="{{ $kec }}" {{ old('kecamatan', $p->kecamatan) == $kec ? 'selected' : '' }}>Kecamatan {{ $kec }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Petugas Penghubung (LO) & Alamat -->
+                            <div class="col-12 mt-3">
+                                <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 d-flex align-items-center" style="font-size: 0.92rem;">
+                                    <i class="bi bi-geo-alt-fill text-danger fs-5 flex-shrink-0" style="margin-right: 10px;"></i>
+                                    <span>Kontak Petugas Penghubung (LO) &amp; Kantor Sekretariat</span>
+                                </h6>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Nama Petugas Penghubung (LO)</label>
+                                <input type="text" name="lo_nama" class="form-control rounded-3" placeholder="Nama Petugas LO" value="{{ old('lo_nama', $p->lo_nama) }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Nomor HP / WhatsApp LO</label>
+                                <input type="text" name="lo_hp" class="form-control rounded-3" placeholder="Contoh: 081234567890" value="{{ old('lo_hp', $p->lo_hp) }}">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-dark">Alamat Lengkap Kantor Sekretariat DPC/DPD</label>
+                                <textarea name="alamat" rows="2" class="form-control rounded-3" placeholder="Alamat jalan, nomor, RT/RW, kelurahan/desa">{{ old('alamat', $p->alamat) }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light p-3">
+                        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                            <i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Data Parpol
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endforeach
+
+<!-- ======================================================== -->
+<!-- MODAL: EDIT, DETAIL, HAPUS & PREVIEW FOTO DIKPOL         -->
 <!-- ======================================================== -->
 @foreach ($dikpols as $item)
     <!-- Modal Detail LPJ Admin -->
@@ -386,7 +873,7 @@
                             </tr>
                             <tr>
                                 <th class="text-secondary">Biaya Terserap</th>
-                                <td class="fw-bold text-success fs-6">Rp {{ number_format($item->jumlah_biaya, 0, ',', '.') }}</td>
+                                <td class="fw-bold text-success fs-6 text-nowrap">Rp {{ number_format($item->jumlah_biaya, 0, ',', '.') }}</td>
                             </tr>
                             @if ($item->keterangan)
                                 <tr>

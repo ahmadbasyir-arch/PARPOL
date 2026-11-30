@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Aspirasi;
 use App\Models\Parpol;
 use App\Models\PendidikanPolitik;
 use App\Models\User;
@@ -92,6 +93,8 @@ class AuthController extends Controller
             $totalBiaya = $dikpols->sum('jumlah_biaya');
             $totalPeserta = $dikpols->sum('peserta_jumlah');
             $parpols = Parpol::with('pendidikanPolitik')->orderBy('nomor_urut')->get();
+            $permohonans = Aspirasi::latest()->get();
+            $totalSk3p3Ada = Parpol::where('sk3p3', 'Ada')->count();
 
             return view('dashboard.admin', compact(
                 'user',
@@ -99,7 +102,9 @@ class AuthController extends Controller
                 'dikpols',
                 'totalBiaya',
                 'totalPeserta',
-                'parpols'
+                'parpols',
+                'permohonans',
+                'totalSk3p3Ada'
             ));
         }
 
