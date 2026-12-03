@@ -2,9 +2,32 @@
 
 @section('title', 'Dashboard Pengurus ' . ($parpol->akronim ?? 'Partai') . ' - SIPARPOL')
 
+@push('styles')
+<style>
+    @media (min-width: 992px) {
+        .container-parpol-wide {
+            max-width: min(96vw, 1520px) !important;
+            width: 100% !important;
+        }
+        .table-responsive {
+            overflow-x: visible !important;
+        }
+        .table-responsive .table {
+            table-layout: auto !important;
+            width: 100% !important;
+        }
+        .table-responsive .table th,
+        .table-responsive .table td {
+            min-width: 0 !important;
+            padding: 10px 8px !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="py-3 py-md-4 bg-light" style="min-height: 85vh;">
-    <div class="container py-1 py-md-2">
+    <div class="container container-parpol-wide py-1 py-md-2">
 
         <!-- Welcome Banner Partai -->
         <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);">

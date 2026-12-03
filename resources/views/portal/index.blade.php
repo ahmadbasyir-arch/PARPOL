@@ -309,7 +309,7 @@
                                 <div>
                                     <h6 class="fw-bold text-dark mb-1">SIPARPOL</h6>
                                     <p class="text-muted small mb-0" style="font-size: 0.78rem;">
-                                        Partai Politik &bull; Data 20 Parpol &bull; Dikpol
+                                        Partai Politik &bull; Data {{ $globalTotalParpol ?? 20 }} Parpol &bull; Dikpol
                                     </p>
                                 </div>
                             </div>

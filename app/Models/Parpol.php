@@ -37,6 +37,10 @@ class Parpol extends Model
      */
     public function getLogoAttribute($value)
     {
+        if (!empty($value) && str_starts_with($value, 'uploads/')) {
+            return $value;
+        }
+
         $latestLogos = [
             1 => 'images/parpol/pkb.png',
             2 => 'images/parpol/gerindra.png',
@@ -60,7 +64,7 @@ class Parpol extends Model
             20 => 'images/parpol/buruh.png',
         ];
 
-        return $latestLogos[$this->nomor_urut] ?? $value;
+        return $latestLogos[$this->nomor_urut] ?? ($value ?: 'images/logo-parpol.svg');
     }
 
     /**

@@ -368,7 +368,7 @@
         }
 
         @media (max-width: 1199.98px) {
-            .navbar-collapse {
+            body.wasbang-scoped .navbar-collapse {
                 background: #ffffff;
                 border-radius: 14px;
                 border: 1px solid #e2e8f0;
@@ -376,7 +376,7 @@
                 padding: 16px 14px;
                 margin-top: 12px;
             }
-            .nav-link {
+            body.wasbang-scoped .nav-link {
                 padding: 11px 14px !important;
                 font-size: 0.94rem;
                 border-radius: 8px;
@@ -385,12 +385,13 @@
                 display: flex;
                 align-items: center;
             }
-            .nav-link:hover, .nav-link:focus {
+            body.wasbang-scoped .nav-link:hover,
+            body.wasbang-scoped .nav-link:focus {
                 background-color: #eff6ff;
             }
-            .navbar-parpol .btn-parpol,
-            .navbar-parpol .btn-login-portal,
-            .navbar-parpol .btn-user-portal {
+            body.wasbang-scoped .navbar-parpol .btn-parpol,
+            body.wasbang-scoped .navbar-parpol .btn-login-portal,
+            body.wasbang-scoped .navbar-parpol .btn-user-portal {
                 width: 100% !important;
                 max-width: 100% !important;
                 justify-content: center !important;
@@ -399,15 +400,62 @@
                 font-size: 0.92rem;
                 border-radius: 8px;
             }
-            .navbar-parpol .btn-user-portal .user-name-text,
-            .navbar-parpol .btn-user-portal .text-truncate {
+            body.wasbang-scoped .navbar-parpol .btn-user-portal .user-name-text,
+            body.wasbang-scoped .navbar-parpol .btn-user-portal .text-truncate {
                 max-width: none !important;
                 white-space: nowrap !important;
             }
-            .navbar-parpol .dropdown {
+            body.wasbang-scoped .navbar-parpol .dropdown {
                 width: 100%;
             }
-            .navbar-parpol .dropdown-menu {
+            body.wasbang-scoped .navbar-parpol .dropdown-menu {
+                width: 100%;
+                border: 1px solid #cbd5e1;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            body:not(.wasbang-scoped) .navbar-collapse {
+                background: #ffffff;
+                border-radius: 14px;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+                padding: 16px 14px;
+                margin-top: 12px;
+            }
+            body:not(.wasbang-scoped) .nav-link {
+                padding: 11px 14px !important;
+                font-size: 0.94rem;
+                border-radius: 8px;
+                margin-bottom: 3px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            body:not(.wasbang-scoped) .nav-link:hover,
+            body:not(.wasbang-scoped) .nav-link:focus {
+                background-color: #eff6ff;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .btn-parpol,
+            body:not(.wasbang-scoped) .navbar-parpol .btn-login-portal,
+            body:not(.wasbang-scoped) .navbar-parpol .btn-user-portal {
+                width: 100% !important;
+                max-width: 100% !important;
+                justify-content: center !important;
+                padding: 10px 16px !important;
+                min-height: 44px;
+                font-size: 0.92rem;
+                border-radius: 8px;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .btn-user-portal .user-name-text,
+            body:not(.wasbang-scoped) .navbar-parpol .btn-user-portal .text-truncate {
+                max-width: none !important;
+                white-space: nowrap !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .dropdown {
+                width: 100%;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .dropdown-menu {
                 width: 100%;
                 border: 1px solid #cbd5e1;
             }
@@ -457,21 +505,206 @@
         }
 
         /* ========================================================
-           Desktop Navbar Parpol Optimization (PC / Layar >= 1200px)
-           Mencegah tombol 'Admin Bakesbangpol' terpotong di tepi kanan
-           pada zoom 100%, 90%, maupun zoom lainnya dengan perataan presisi.
+           Desktop Navbar Parpol Optimization (PC / Layar >= 768px)
+           - Tetap rapi 1 baris hingga zoom 150% (768px+)
+           - Distribusi menu merata tanpa ruang kosong canggung
+           - Tombol Admin Bakesbangpol selalu tampil utuh di sisi kanan
            ======================================================== */
+        @media (min-width: 768px) {
+            body:not(.wasbang-scoped) .navbar-parpol {
+                overflow-x: clip !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
+                padding-left: 0.65rem !important;
+                padding-right: 0.75rem !important;
+                max-width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .navbar-collapse {
+                background: transparent !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin-top: 0 !important;
+                display: flex !important;
+                flex-basis: auto !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                min-width: 0 !important;
+                flex-grow: 1 !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand {
+                margin-right: 0.2rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand img {
+                width: 26px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand .brand-title {
+                font-size: 0.74rem !important;
+                letter-spacing: 0.1px !important;
+                word-spacing: 0.5px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand .brand-sub {
+                font-size: 0.5rem !important;
+                letter-spacing: 0.25px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .btn-outline-secondary.dropdown-toggle {
+                padding: 2px 6px !important;
+                font-size: 0.64rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav {
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-evenly !important;
+                align-items: center !important;
+                gap: 0.15rem !important;
+                margin: 0 0.2rem !important;
+                min-width: 0 !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav .nav-link {
+                padding: 4px 5px !important;
+                font-size: 0.66rem !important;
+                border-radius: 6px !important;
+                white-space: nowrap !important;
+                min-height: auto !important;
+                margin-bottom: 0 !important;
+                display: inline-flex !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav .nav-link i {
+                margin-right: 2px !important;
+                font-size: 0.68rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-collapse > .d-flex {
+                margin-left: 0.25rem !important;
+                gap: 0.3rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                flex-shrink: 0 !important;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                border-top: 0 !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .dropdown {
+                width: auto !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .dropdown-menu {
+                width: auto !important;
+            }
+            body:not(.wasbang-scoped) .btn-parpol,
+            body:not(.wasbang-scoped) .btn-login-portal,
+            body:not(.wasbang-scoped) .btn-user-portal {
+                width: auto !important;
+                max-width: none !important;
+                min-height: auto !important;
+                padding: 4px 7px !important;
+                font-size: 0.65rem !important;
+                line-height: 1.25 !important;
+                border-radius: 6px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            body:not(.wasbang-scoped) .navbar-parpol {
+                overflow-x: clip !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
+                padding-left: 1rem !important;
+                padding-right: 1.25rem !important;
+                max-width: 100% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .navbar-collapse {
+                display: flex !important;
+                flex-basis: auto !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                min-width: 0 !important;
+                flex-grow: 1 !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand {
+                margin-right: 0.35rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand img {
+                width: 32px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand .brand-title {
+                font-size: 0.88rem !important;
+                letter-spacing: 0.2px !important;
+                word-spacing: 1px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand .brand-sub {
+                font-size: 0.58rem !important;
+                letter-spacing: 0.5px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .btn-outline-secondary.dropdown-toggle {
+                padding: 3px 8px !important;
+                font-size: 0.71rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav {
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-evenly !important;
+                align-items: center !important;
+                gap: 0.25rem !important;
+                margin: 0 0.35rem !important;
+                min-width: 0 !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav .nav-link {
+                padding: 5px 8px !important;
+                font-size: 0.77rem !important;
+                border-radius: 6px !important;
+                white-space: nowrap !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav .nav-link i {
+                margin-right: 4px !important;
+                font-size: 0.78rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-collapse > .d-flex {
+                margin-left: 0.35rem !important;
+                gap: 0.4rem !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                flex-shrink: 0 !important;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                border-top: 0 !important;
+            }
+            body:not(.wasbang-scoped) .btn-parpol,
+            body:not(.wasbang-scoped) .btn-login-portal,
+            body:not(.wasbang-scoped) .btn-user-portal {
+                padding: 5px 11px !important;
+                font-size: 0.76rem !important;
+                line-height: 1.25 !important;
+                border-radius: 6px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+        }
+
         @media (min-width: 1200px) {
             .navbar-parpol {
                 overflow-x: clip !important;
             }
             .navbar-parpol .container-fluid {
                 padding-left: 1.25rem !important;
-                padding-right: 1.5rem !important; /* Ruang aman 24px dari tepi kanan/scrollbar */
+                padding-right: 1.75rem !important; /* Ruang aman 28px dari tepi kanan/scrollbar */
                 max-width: 100% !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
+                padding-left: 1.5rem !important;
+                padding-right: 1.75rem !important;
             }
             .navbar-parpol .navbar-collapse {
                 display: flex !important;
@@ -481,22 +714,42 @@
                 min-width: 0 !important;
                 flex-grow: 1 !important;
             }
+            body:not(.wasbang-scoped) .navbar-parpol .navbar-collapse {
+                justify-content: space-between !important;
+            }
             .navbar-brand {
                 margin-right: 0.5rem !important;
             }
+            body:not(.wasbang-scoped) .navbar-brand img {
+                width: 36px !important;
+            }
             .navbar-brand .brand-title {
-                font-size: 1.05rem !important;
+                font-size: 1rem !important;
+                letter-spacing: 0.3px !important;
+                word-spacing: 1px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-brand .brand-title {
+                font-size: 1.06rem !important;
                 letter-spacing: 0.4px !important;
-                word-spacing: 1.5px !important;
             }
             .navbar-brand .brand-sub {
-                font-size: 0.64rem !important;
-                letter-spacing: 0.8px !important;
+                font-size: 0.63rem !important;
+                letter-spacing: 0.7px !important;
+            }
+            body:not(.wasbang-scoped) .navbar-parpol .btn-outline-secondary.dropdown-toggle {
+                padding: 5px 11px !important;
+                font-size: 0.81rem !important;
             }
             .navbar-nav {
-                gap: 0.35rem !important;
+                gap: 0.3rem !important;
                 margin-bottom: 0 !important;
                 align-items: center !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav {
+                flex: 1 1 auto !important;
+                margin: 0 0.45rem !important;
+                justify-content: space-evenly !important;
+                gap: 0.35rem !important;
             }
             .navbar-nav .nav-link {
                 padding: 6px 9px !important;
@@ -504,16 +757,24 @@
                 border-radius: 6px !important;
                 white-space: nowrap !important;
             }
+            body:not(.wasbang-scoped) .navbar-nav .nav-link {
+                padding: 7px 13px !important;
+                font-size: 0.88rem !important;
+            }
             .navbar-nav .nav-link i {
                 margin-right: 4px !important;
-                font-size: 0.83rem !important;
+                font-size: 0.82rem !important;
             }
             .navbar-collapse > .d-flex {
-                margin-left: 0.65rem !important;
+                margin-left: 0.5rem !important;
                 gap: 0.4rem !important;
                 flex-direction: row !important;
                 align-items: center !important;
                 flex-shrink: 0 !important;
+            }
+            body:not(.wasbang-scoped) .navbar-collapse > .d-flex {
+                margin-left: 0.4rem !important;
+                gap: 0.5rem !important;
             }
             .btn-parpol {
                 padding: 5px 10px !important;
@@ -521,6 +782,13 @@
                 border-radius: 6px !important;
                 flex-shrink: 0 !important;
                 white-space: nowrap !important;
+            }
+            body:not(.wasbang-scoped) .btn-parpol,
+            body:not(.wasbang-scoped) .btn-login-portal,
+            body:not(.wasbang-scoped) .btn-user-portal {
+                padding: 7px 14px !important;
+                font-size: 0.85rem !important;
+                line-height: 1.25 !important;
             }
             .btn-user-portal {
                 padding: 5px 11px !important;
@@ -536,25 +804,46 @@
                 padding-left: 1.75rem !important;
                 padding-right: 2rem !important;
             }
+            body:not(.wasbang-scoped) .top-bar .container-fluid,
+            body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
+                max-width: 1360px !important;
+                margin-inline: auto !important;
+                padding-left: 2rem !important;
+                padding-right: 2rem !important;
+            }
             .navbar-brand .brand-title {
-                font-size: 1.15rem !important;
-                letter-spacing: 0.8px !important;
-                word-spacing: 2px !important;
+                font-size: 1.12rem !important;
+                letter-spacing: 0.6px !important;
+                word-spacing: 1.5px !important;
             }
             .navbar-brand .brand-sub {
-                font-size: 0.68rem !important;
-                letter-spacing: 1.2px !important;
+                font-size: 0.67rem !important;
+                letter-spacing: 1px !important;
             }
             .navbar-nav {
-                gap: 0.6rem !important;
+                gap: 0.55rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-nav {
+                flex: 1 1 auto !important;
+                margin: 0 0.6rem !important;
+                justify-content: space-evenly !important;
+                gap: 0.5rem !important;
             }
             .navbar-nav .nav-link {
                 padding: 7px 12px !important;
                 font-size: 0.85rem !important;
             }
+            body:not(.wasbang-scoped) .navbar-nav .nav-link {
+                padding: 8px 14px !important;
+                font-size: 0.9rem !important;
+            }
             .navbar-collapse > .d-flex {
                 margin-left: 0.85rem !important;
                 gap: 0.5rem !important;
+            }
+            body:not(.wasbang-scoped) .navbar-collapse > .d-flex {
+                margin-left: 0.5rem !important;
+                gap: 0.6rem !important;
             }
             .btn-parpol {
                 padding: 6px 12px !important;
@@ -563,6 +852,13 @@
             .btn-user-portal {
                 padding: 6px 12px !important;
                 font-size: 0.81rem !important;
+            }
+            body:not(.wasbang-scoped) .btn-parpol,
+            body:not(.wasbang-scoped) .btn-login-portal,
+            body:not(.wasbang-scoped) .btn-user-portal {
+                padding: 7px 15px !important;
+                font-size: 0.86rem !important;
+                line-height: 1.25 !important;
             }
         }
 
@@ -872,8 +1168,8 @@
     </div>
 
     <!-- Navigasi Utama -->
-    <nav class="navbar navbar-expand-xl navbar-parpol shadow-sm sticky-top">
-        <div class="container-fluid {{ request()->routeIs('wasbang.*') ? 'px-2 px-xl-3' : 'px-3 px-md-4 pe-xl-4 ps-xl-3' }}">
+    <nav class="navbar {{ request()->routeIs('wasbang.*') ? 'navbar-expand-xl' : 'navbar-expand-md' }} navbar-parpol shadow-sm sticky-top">
+        <div class="container-fluid {{ request()->routeIs('wasbang.*') ? 'px-2 px-xl-3' : 'px-3 px-md-3 px-lg-4' }}">
             <div class="d-flex align-items-center gap-2 flex-shrink-0">
                 @if(request()->routeIs('wasbang.*'))
                     <a class="navbar-brand d-flex align-items-center gap-2 me-1" href="{{ route('wasbang.index') }}">
@@ -914,7 +1210,7 @@
                                 <i class="bi bi-bank2 {{ request()->routeIs('parpol.*') ? 'text-white' : 'text-primary' }}"></i>
                                 <div>
                                     <div class="fw-bold">SIPARPOL TANAH LAUT</div>
-                                    <small class="{{ request()->routeIs('parpol.*') ? 'text-white-50' : 'text-muted' }}" style="font-size: 0.7rem;">Data 20 Parpol &amp; Realisasi Dikpol</small>
+                                    <small class="{{ request()->routeIs('parpol.*') ? 'text-white-50' : 'text-muted' }}" style="font-size: 0.7rem;">Data {{ $globalTotalParpol ?? 20 }} Parpol &amp; Realisasi Dikpol</small>
                                 </div>
                             </a>
                         </li>
@@ -936,7 +1232,7 @@
             </button>
             
             <div class="collapse navbar-collapse min-w-0" id="navbarMenu">
-                <ul class="navbar-nav ms-auto mb-2 mb-xl-0 align-items-xl-center">
+                <ul class="navbar-nav {{ request()->routeIs('wasbang.*') ? 'ms-auto mb-2 mb-xl-0 align-items-xl-center' : 'mb-2 mb-md-0 align-items-md-center' }}">
                     @if(request()->routeIs('wasbang.*'))
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('wasbang.index') }}#beranda-wasbang"><i class="bi bi-house-door me-1"></i> Beranda</a>
@@ -967,7 +1263,7 @@
                                         <i class="bi bi-table text-primary fs-6"></i>
                                         <div>
                                             <span class="fw-semibold d-block text-dark">Tabel Resmi Parpol</span>
-                                            <small class="text-muted" style="font-size: 0.72rem;">Rekapitulasi 20 Partai Politik</small>
+                                            <small class="text-muted" style="font-size: 0.72rem;">Rekapitulasi {{ $globalTotalParpol ?? 20 }} Partai Politik</small>
                                         </div>
                                     </a>
                                 </li>
@@ -1023,7 +1319,7 @@
                 </ul>
 
                 <!-- Tombol Aksi di Pojok Kanan Atas (1 Kolom Vertikal di HP, Sebaris di Desktop) -->
-                <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center {{ request()->routeIs('wasbang.*') ? 'gap-2 gap-xl-2 ms-xl-2 ms-xxl-3' : 'gap-2 ms-xl-2 ms-xxl-3' }} mt-3 mt-xl-0 pt-3 pt-xl-0 border-top border-xl-0 flex-shrink-0">
+                <div class="d-flex flex-column {{ request()->routeIs('wasbang.*') ? 'flex-xl-row align-items-stretch align-items-xl-center gap-2 gap-xl-2 ms-xl-2 ms-xxl-3 mt-3 mt-xl-0 pt-3 pt-xl-0 border-top border-xl-0' : 'flex-md-row align-items-stretch align-items-md-center gap-2 ms-md-2 mt-3 mt-md-0 pt-3 pt-md-0 border-top' }} flex-shrink-0">
                     @if(request()->routeIs('wasbang.*'))
                         <a class="btn btn-warning text-dark fw-bold btn-sm rounded-3 shadow-sm text-decoration-none d-flex align-items-center justify-content-center" href="{{ route('wasbang.cetak') }}" target="_blank" title="Cetak Rekapitulasi Berkas Arsip">
                             <i class="bi bi-printer-fill me-1"></i> <span class="d-none d-xxl-inline">Rekap Arsip</span><span class="d-inline d-xxl-none">Arsip</span>
@@ -1036,7 +1332,7 @@
                     
                     @auth
                         <div class="dropdown">
-                            <button class="btn btn-user-portal dropdown-toggle d-inline-flex align-items-center justify-content-center justify-content-xl-start" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ auth()->user()->parpol->nama_partai ?? auth()->user()->name }}">
+                            <button class="btn btn-user-portal dropdown-toggle d-inline-flex align-items-center justify-content-center {{ request()->routeIs('wasbang.*') ? 'justify-content-xl-start' : 'justify-content-md-start' }}" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ auth()->user()->parpol->nama_partai ?? auth()->user()->name }}">
                                 @if(auth()->user()->isParpol() && auth()->user()->parpol)
                                     <span style="width: 20px; height: 20px; border-radius: 4px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #cbd5e1;" class="me-1 flex-shrink-0">
                                         <img src="{{ asset(auth()->user()->parpol->logo) }}" alt="{{ auth()->user()->parpol->akronim }}" style="width: 100%; height: 100%; object-fit: contain;">
@@ -1157,7 +1453,7 @@
                             </a>
                         @else
                             <a class="btn-login-portal text-decoration-none d-flex align-items-center justify-content-center" href="{{ route('login') }}">
-                                <i class="bi bi-box-arrow-in-right me-1"></i> Login Petugas
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login
                             </a>
                         @endif
                     @endauth
@@ -1186,7 +1482,7 @@
                         </div>
                     </div>
                     <p class="text-secondary small mb-3" style="line-height: 1.7;">
-                        Sistem informasi publik yang menyajikan data otentik legalitas surat keputusan kepengurusan, jajaran pengurus (Ketua, Sekretaris, Bendahara), alamat sekretariat, kontak Liaison Officer (LO), serta status kelengkapan dokumen (SK3P3) 20 partai politik di Kabupaten Tanah Laut, Kalimantan Selatan.
+                        Sistem informasi publik yang menyajikan data otentik legalitas surat keputusan kepengurusan, jajaran pengurus (Ketua, Sekretaris, Bendahara), alamat sekretariat, kontak Liaison Officer (LO), serta status kelengkapan dokumen (SK3P3) {{ $globalTotalParpol ?? 20 }} partai politik di Kabupaten Tanah Laut, Kalimantan Selatan.
                     </p>
                     <div class="small text-muted">
                         <i class="bi bi-shield-check text-success me-1"></i> Data Terdaftar Resmi Sesuai Rekapitulasi Parpol Tanah Laut 2026.
@@ -1196,7 +1492,7 @@
                 <div class="col-lg-3 col-md-6">
                     <h5>Navigasi Direktori</h5>
                     <ul class="footer-links">
-                        <li><a href="#tabel-data">Tabel Dokumen Resmi (20 Parpol)</a></li>
+                        <li><a href="#tabel-data">Tabel Dokumen Resmi ({{ $globalTotalParpol ?? 20 }} Parpol)</a></li>
                         <li><a href="#galeri-partai">Galeri Logo & Profil DPC/DPD</a></li>
                         <li><a href="#dikpol">Matriks Pendidikan Politik (Banpol)</a></li>
                         <li><a href="#sebaran">Sebaran Kantor Kecamatan Pelaihari & Batu Ampar</a></li>
@@ -1216,7 +1512,7 @@
                         <i class="bi bi-info-circle text-primary me-2"></i> Sumber Data: Lembar Rekapitulasi Partai Politik Kab. Tanah Laut 2026
                     </p>
                     <p class="small text-secondary">
-                        <i class="bi bi-check2-all text-success me-2"></i> Rekapitulasi Lengkap 20 Partai Politik
+                        <i class="bi bi-check2-all text-success me-2"></i> Rekapitulasi Lengkap {{ $globalTotalParpol ?? 20 }} Partai Politik
                     </p>
                 </div>
             </div>
@@ -1228,7 +1524,7 @@
                     &copy; 2026 <strong>SIPARPOL Kabupaten Tanah Laut</strong>. Sistem Informasi Data Partai Politik.
                 </div>
                 <div class="col-md-5 text-center text-md-end mt-2 mt-md-0">
-                    <span class="badge bg-secondary me-2">20 Partai Politik</span>
+                    <span class="badge bg-secondary me-2">{{ $globalTotalParpol ?? 20 }} Partai Politik</span>
                     <span>Pelaihari &bull; Tanah Laut &bull; Kalsel</span>
                 </div>
             </div>
