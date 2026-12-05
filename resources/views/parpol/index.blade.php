@@ -6,55 +6,135 @@
 <style>
     /* Hero Section */
     .hero-section {
-        background: radial-gradient(circle at 80% 20%, rgba(30, 58, 138, 0.25), transparent 45%),
-                    linear-gradient(135deg, #090e1a 0%, #0f172a 50%, #172554 100%);
+        background: radial-gradient(circle at 80% 20%, rgba(30, 58, 138, 0.28), transparent 48%),
+                    linear-gradient(135deg, #090e1a 0%, #0f172a 55%, #172554 100%);
         color: #ffffff;
-        padding: 45px 0 65px;
+        padding: 56px 0 76px;
         position: relative;
+        z-index: 1;
     }
 
     @media (min-width: 992px) {
         .hero-section {
-            padding: 70px 0 95px;
+            padding: 84px 0 106px;
         }
     }
 
-    .hero-badge {
+    .hero-overline {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        background: rgba(30, 58, 138, 0.4);
-        border: 1px solid rgba(96, 165, 250, 0.4);
-        color: #93c5fd;
-        padding: 6px 14px;
-        border-radius: 50px;
+        gap: 10px;
+        color: #fcd34d;
         font-size: 0.78rem;
         font-weight: 700;
-        letter-spacing: 0.6px;
-        margin-bottom: 16px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .hero-overline::before {
+        content: '';
+        width: 22px;
+        height: 2px;
+        background-color: #f59e0b;
+        display: inline-block;
     }
 
     .hero-title {
-        font-size: clamp(1.75rem, 5.5vw, 2.9rem);
+        font-size: clamp(1.7rem, 3.6vw, 2.55rem);
         font-weight: 800;
         line-height: 1.2;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.02em;
         margin-bottom: 16px;
-        word-break: break-word;
+        color: #ffffff;
+        max-width: 680px;
     }
 
     .hero-title .highlight {
-        background: linear-gradient(120deg, #60a5fa, #38bdf8, #facc15);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: #fcd34d;
     }
 
     .hero-lead {
-        font-size: clamp(0.92rem, 2.5vw, 1.12rem);
+        font-size: clamp(0.92rem, 2.2vw, 1.04rem);
         color: #cbd5e1;
         line-height: 1.65;
-        margin-bottom: 24px;
-        max-width: 700px;
+        margin-bottom: 26px;
+        max-width: 640px;
+    }
+
+    /* Segmented Toggle Mode Tabel / Mode Kartu */
+    .view-mode-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background-color: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 4px;
+    }
+
+    .view-mode-btn {
+        border: 0;
+        background: transparent;
+        color: #475569;
+        font-weight: 600;
+        font-size: 0.84rem;
+        padding: 8px 16px;
+        min-height: 40px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .view-mode-btn:hover {
+        color: #0f172a;
+    }
+
+    .view-mode-btn.active {
+        background-color: var(--parpol-primary);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    .view-mode-btn:focus-visible {
+        outline: 2px solid #f59e0b;
+        outline-offset: 2px;
+    }
+
+    /* Banner CTA Pengkinian Data DPC */
+    .cta-lapor-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: #ffffff;
+        border-radius: 20px;
+        padding: 28px 22px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.28);
+    }
+
+    @media (min-width: 768px) {
+        .cta-lapor-banner {
+            padding: 36px 40px;
+        }
+    }
+
+    #tabel-data,
+    #galeri-partai,
+    #dikpol,
+    #sebaran,
+    #lapor {
+        scroll-margin-top: 84px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .party-card,
+        .view-mode-btn {
+            transition: none !important;
+        }
     }
 
     /* Stats Banner - Compact 2-column Grid on Mobile */
@@ -485,23 +565,22 @@
     <!-- ================= HERO SECTION ================= -->
     <section class="hero-section" id="beranda">
         <div class="container">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-lg-8">
-                    <div class="hero-badge">
-                        <i class="bi bi-shield-check text-warning"></i> REKAPITULASI RESMI TAHUN 2026
-                    </div>
+                    <div class="hero-overline">Rekapitulasi Resmi Tahun 2026</div>
                     <h1 class="hero-title">
-                        Data Partai Politik <span class="highlight">Kabupaten Tanah Laut</span>
+                        Data Partai Politik
+                        <span class="highlight d-block">Kabupaten Tanah Laut</span>
                     </h1>
                     <p class="hero-lead">
-                        Portal resmi sistem informasi rekapitulasi data legalitas surat keputusan (SK), susunan pengurus (Ketua, Sekretaris, Bendahara), petugas penghubung (LO), serta alamat kantor sekretariat {{ $totalParpol }} partai politik di Kabupaten Tanah Laut, Provinsi Kalimantan Selatan.
+                        Portal resmi sistem informasi rekapitulasi data legalitas surat keputusan (SK), susunan pengurus, petugas penghubung (LO), serta alamat sekretariat {{ $totalParpol }} partai politik di Kabupaten Tanah Laut, Provinsi Kalimantan Selatan.
                     </p>
                     <div class="d-flex flex-column flex-sm-row flex-wrap gap-2 gap-sm-3">
-                        <a href="#tabel-data" class="btn btn-primary btn-lg fw-bold px-3 px-sm-4 rounded-3 shadow-sm text-center">
-                            <i class="bi bi-table me-2"></i> Tabel Resmi ({{ $totalParpol }} Parpol)
+                        <a href="#tabel-data" onclick="switchParpolView('table')" class="btn btn-primary btn-lg fw-bold px-3 px-sm-4 rounded-3 shadow-sm text-center" style="min-height: 46px;">
+                            <i class="bi bi-table me-2" aria-hidden="true"></i> Tabel Resmi ({{ $totalParpol }} Parpol)
                         </a>
-                        <a href="#galeri-partai" class="btn btn-outline-light btn-lg fw-semibold px-3 px-sm-4 rounded-3 text-center">
-                            <i class="bi bi-grid-3x3-gap me-2"></i> Direktori Kartu & Logo
+                        <a href="#galeri-partai" onclick="switchParpolView('card')" class="btn btn-outline-light btn-lg fw-semibold px-3 px-sm-4 rounded-3 text-center" style="min-height: 46px;">
+                            <i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i> Direktori Kartu &amp; Logo
                         </a>
                     </div>
                 </div>
@@ -557,25 +636,40 @@
         </div>
     </div>
 
-    <!-- ================= TABEL DATA RESMI (PERSIS DOKUMEN FISIK) ================= -->
+    <!-- ================= DATA PARTAI POLITIK (MODE TABEL & MODE KARTU TERPADU) ================= -->
     <section class="py-4 py-md-5 mt-3 mt-md-4" id="tabel-data">
+        <span id="galeri-partai" aria-hidden="true"></span>
         <div class="container container-parpol-wide py-2 py-md-3">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-end mb-4 gap-3">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-end mb-4 gap-3">
                 <div>
-                    <span class="section-badge"><i class="bi bi-file-earmark-spreadsheet me-1"></i> Format Resmi Dokumen</span>
-                    <h2 class="section-title mb-1">Tabel Data Partai Politik Kab. Tanah Laut Tahun 2026</h2>
+                    <span class="section-badge"><i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i> Rekapitulasi Data Resmi</span>
+                    <h2 class="section-title mb-1">Data {{ $totalParpol }} Partai Politik Kab. Tanah Laut Tahun 2026</h2>
                     <p class="text-secondary small mb-0">
-                        Disusun persis berdasarkan lembar rekapitulasi partai politik Kabupaten Tanah Laut. Dilengkapi logo berkualitas tinggi dan kontak langsung LO.
+                        Pilih tampilan tabel lengkap atau direktori kartu ringkas untuk menelusuri kepengurusan, status SK3P3, dan rincian profil partai.
                     </p>
                 </div>
-                <div class="mt-2 mt-md-0 d-flex gap-2">
-                    <a href="{{ route('parpol.cetak') }}" target="_blank" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold w-100 w-md-auto text-center">
-                        <i class="bi bi-printer me-1"></i> Cetak Format Dokumen (A4)
+
+                <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-lg-end gap-2">
+                    <!-- Toggle Mode Tabel & Mode Kartu -->
+                    <div class="view-mode-switcher" role="tablist" aria-label="Pilih mode tampilan data partai politik">
+                        <button type="button" class="view-mode-btn active" id="btnModeTabel" role="tab" aria-selected="true" aria-controls="paneModeTabel" onclick="switchParpolView('table')">
+                            <i class="bi bi-table" aria-hidden="true"></i>
+                            <span>Mode Tabel</span>
+                        </button>
+                        <button type="button" class="view-mode-btn" id="btnModeKartu" role="tab" aria-selected="false" aria-controls="paneModeKartu" onclick="switchParpolView('card')">
+                            <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                            <span>Mode Kartu</span>
+                        </button>
+                    </div>
+
+                    <a href="{{ route('parpol.cetak') }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm rounded-3 px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1" style="min-height: 44px;">
+                        <i class="bi bi-printer" aria-hidden="true"></i>
+                        <span>Cetak A4</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Bilah Pencarian & Filter Cepat -->
+            <!-- Bilah Pencarian & Filter Cepat (Berlaku untuk Mode Tabel & Mode Kartu) -->
             <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white border">
                 <div class="row g-3 align-items-center">
                     <div class="col-12 col-md-6">
@@ -586,10 +680,10 @@
                             @if(request('kecamatan'))
                                 <input type="hidden" name="kecamatan" value="{{ request('kecamatan') }}">
                             @endif
-                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
-                            <input type="text" name="q" id="liveSearchInput" value="{{ request('q') }}" class="form-control border-start-0 ps-0" placeholder="Ketik nama partai atau pengurus (Enter untuk cari)..." onkeyup="filterParpolTable()">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted" aria-hidden="true"></i></span>
+                            <input type="text" name="q" id="liveSearchInput" value="{{ request('q') }}" class="form-control border-start-0 ps-0" placeholder="Ketik nama partai atau pengurus (Enter untuk cari)..." onkeyup="filterParpolTable()" aria-label="Cari partai politik atau pengurus">
                             @if(request('q'))
-                                <a href="{{ request()->fullUrlWithQuery(['q' => null, 'page' => 1]) }}#tabel-data" class="btn btn-outline-secondary border-start-0" title="Hapus Filter"><i class="bi bi-x-lg"></i></a>
+                                <a href="{{ request()->fullUrlWithQuery(['q' => null, 'page' => 1]) }}#tabel-data" class="btn btn-outline-secondary border-start-0" title="Hapus Filter" aria-label="Hapus kata kunci pencarian"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
                             @endif
                         </form>
                     </div>
@@ -601,141 +695,187 @@
                 </div>
             </div>
 
-            <!-- Petunjuk Geser Layar Sentuh di Ponsel -->
-            <div class="swipe-hint d-md-none">
-                <i class="bi bi-arrow-left-right text-primary fs-6"></i>
-                <span>Geser tabel ke samping untuk melihat seluruh data pengurus & status legalitas</span>
+            <!-- Empty State Pencarian Lokal -->
+            <div id="parpolEmptyState" class="d-none bg-white border rounded-4 p-4 text-center mb-4">
+                <i class="bi bi-search fs-2 text-secondary d-block mb-2" aria-hidden="true"></i>
+                <h5 class="fw-bold text-dark mb-1">Data Partai Tidak Ditemukan</h5>
+                <p class="text-muted small mb-3">Tidak ada partai politik pada halaman ini yang cocok dengan kata kunci pencarian Anda.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm px-3" onclick="resetLocalParpolSearch()">Tampilkan Ulang Daftar</button>
             </div>
 
-            <!-- Tabel Responsif -->
-            <div class="table-responsive shadow-sm rounded-4 border">
-                <table class="table table-parpol table-hover align-middle mb-0" id="mainParpolTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center" style="width: 50px;">NO</th>
-                            <th style="min-width: 220px;">PARPOL</th>
-                            <th style="min-width: 245px; width: 245px;">LEGALITAS</th>
-                            <th style="min-width: 240px;">PENGURUS</th>
-                            <th style="min-width: 220px;">ALAMAT KANTOR</th>
-                            <th class="text-center text-nowrap" style="width: 105px; min-width: 105px;">SK3P3</th>
-                            <th class="text-center" style="width: 90px;">AKSI</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($parpols as $p)
-                            <tr class="parpol-row" data-kecamatan="{{ $p->kecamatan }}" data-search="{{ strtolower($p->nama_partai . ' ' . $p->akronim . ' ' . $p->ketua . ' ' . $p->sekretaris . ' ' . $p->bendahara . ' ' . $p->lo_nama . ' ' . $p->alamat . ' ' . $p->no_sk) }}">
-                                <!-- NO -->
-                                <td class="text-center fw-bold fs-6 text-secondary py-2 text-nowrap">
-                                    {{ $p->nomor_urut }}
-                                </td>
+            <!-- PANE 1: MODE TABEL -->
+            <div id="paneModeTabel" role="tabpanel" aria-labelledby="btnModeTabel">
+                <!-- Petunjuk Geser Layar Sentuh di Ponsel -->
+                <div class="swipe-hint d-md-none">
+                    <i class="bi bi-arrow-left-right text-primary fs-6" aria-hidden="true"></i>
+                    <span>Geser tabel ke samping untuk melihat seluruh data pengurus &amp; status legalitas</span>
+                </div>
 
-                                <!-- PARPOL & LOGO -->
-                                <td class="py-2" style="min-width: 220px;">
-                                    <div class="d-flex align-items-center gap-2 gap-sm-3" style="min-width: 200px;">
-                                        <div class="logo-box flex-shrink-0">
-                                            <img src="{{ asset($p->logo) }}?v=16" alt="Logo {{ $p->akronim }}">
+                <div class="table-responsive shadow-sm rounded-4 border">
+                    <table class="table table-parpol table-hover align-middle mb-0" id="mainParpolTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="width: 50px;">NO</th>
+                                <th style="min-width: 220px;">PARPOL</th>
+                                <th style="min-width: 245px; width: 245px;">LEGALITAS</th>
+                                <th style="min-width: 240px;">PENGURUS</th>
+                                <th style="min-width: 220px;">ALAMAT KANTOR</th>
+                                <th class="text-center text-nowrap" style="width: 105px; min-width: 105px;">SK3P3</th>
+                                <th class="text-center" style="width: 90px;">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($parpols as $p)
+                                <tr class="parpol-row" data-kecamatan="{{ $p->kecamatan }}" data-search="{{ strtolower($p->nama_partai . ' ' . $p->akronim . ' ' . $p->ketua . ' ' . $p->sekretaris . ' ' . $p->bendahara . ' ' . $p->lo_nama . ' ' . $p->alamat . ' ' . $p->no_sk) }}">
+                                    <td class="text-center fw-bold fs-6 text-secondary py-2 text-nowrap">
+                                        {{ $p->nomor_urut }}
+                                    </td>
+                                    <td class="py-2" style="min-width: 220px;">
+                                        <div class="d-flex align-items-center gap-2 gap-sm-3" style="min-width: 200px;">
+                                            <div class="logo-box flex-shrink-0">
+                                                <img src="{{ asset($p->logo) }}?v=16" alt="Logo {{ $p->akronim }}">
+                                            </div>
+                                            <div class="lh-sm">
+                                                <h6 class="fw-bold text-dark mb-0.5 text-nowrap whitespace-nowrap" style="font-size: clamp(0.9rem, 3.5vw, 0.98rem); white-space: nowrap;">{{ $p->akronim }}</h6>
+                                                <span class="small text-muted d-block" style="font-size: 0.78rem;">{{ $p->nama_partai }}</span>
+                                                @if ($p->pendidikanPolitik->count() > 0)
+                                                    <div class="mt-1">
+                                                        <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">
+                                                            <i class="bi bi-mortarboard-fill me-1" aria-hidden="true"></i> {{ $p->pendidikanPolitik->count() }} Dikpol
+                                                        </span>
+                                                    </div>
+                                                @endif
+                                            </div>
                                         </div>
-                                        <div class="lh-sm">
-                                            <h6 class="fw-bold text-dark mb-0.5 text-nowrap whitespace-nowrap" style="font-size: clamp(0.9rem, 3.5vw, 0.98rem); white-space: nowrap;">{{ $p->akronim }}</h6>
-                                            <span class="small text-muted d-block" style="font-size: 0.78rem;">{{ $p->nama_partai }}</span>
-                                            @if ($p->pendidikanPolitik->count() > 0)
-                                                <div class="mt-1">
-                                                    <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">
-                                                        <i class="bi bi-mortarboard-fill me-1"></i> {{ $p->pendidikanPolitik->count() }} Dikpol
-                                                    </span>
+                                    </td>
+                                    <td class="py-2" style="min-width: 245px;">
+                                        <div class="small lh-sm">
+                                            <span class="text-muted d-block" style="font-size: 0.72rem;">No SK Kepengurusan:</span>
+                                            <strong class="text-dark d-block" style="font-size: 0.83rem; line-height: 1.35; word-break: break-word;">{{ $p->no_sk }}</strong>
+                                            @if (!empty($p->tanggal_sk) && trim($p->tanggal_sk) !== '-')
+                                                <div class="text-muted mt-1.5 d-flex align-items-center text-nowrap" style="font-size: 0.76rem; column-gap: 6px;">
+                                                    <i class="bi bi-calendar-check text-primary flex-shrink-0" style="font-size: 0.86rem;" aria-hidden="true"></i>
+                                                    <span class="fw-semibold text-dark">{{ $p->tanggal_sk }}</span>
+                                                </div>
+                                            @else
+                                                <div class="text-muted mt-1.5 d-flex align-items-center text-nowrap" style="font-size: 0.74rem; column-gap: 6px;">
+                                                    <i class="bi bi-calendar-x text-secondary flex-shrink-0" style="font-size: 0.84rem;" aria-hidden="true"></i>
+                                                    <span class="fst-italic text-secondary">Tanggal belum diatur</span>
                                                 </div>
                                             @endif
                                         </div>
-                                    </div>
-                                </td>
-
-                                <!-- LEGALITAS -->
-                                <td class="py-2" style="min-width: 245px;">
-                                    <div class="small lh-sm">
-                                        <span class="text-muted d-block" style="font-size: 0.72rem;">No SK Kepengurusan:</span>
-                                        <strong class="text-dark d-block" style="font-size: 0.83rem; line-height: 1.35; word-break: break-word;">{{ $p->no_sk }}</strong>
-                                        @if (!empty($p->tanggal_sk) && trim($p->tanggal_sk) !== '-')
-                                            <div class="text-muted mt-1.5 d-flex align-items-center text-nowrap" style="font-size: 0.76rem; column-gap: 6px;">
-                                                <i class="bi bi-calendar-check text-primary flex-shrink-0" style="font-size: 0.86rem;"></i>
-                                                <span class="fw-semibold text-dark">{{ $p->tanggal_sk }}</span>
+                                    </td>
+                                    <td class="py-2">
+                                        <div class="small lh-sm" style="min-width: 220px;">
+                                            <div class="mb-1"><span class="text-muted">Ketua:</span> <strong>{{ $p->ketua }}</strong></div>
+                                            <div class="mb-1"><span class="text-muted">Sekretaris:</span> <strong>{{ $p->sekretaris }}</strong></div>
+                                            <div class="mb-1"><span class="text-muted">Bendahara:</span> <strong>{{ $p->bendahara }}</strong></div>
+                                            @if ($p->lo_nama && $p->lo_nama != '-')
+                                                <div class="mt-1 pt-1 border-top text-muted" style="font-size: 0.76rem;">
+                                                    <span>LO:</span> <strong class="text-primary">{{ $p->lo_nama }}</strong>
+                                                    @if (!empty($p->lo_hp_list))
+                                                        <div class="d-flex flex-column gap-0.5 mt-0.5">
+                                                            @foreach ($p->lo_hp_list as $hp)
+                                                                <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-success d-inline-flex align-items-center text-nowrap" style="font-size: 0.75rem; column-gap: 6px;">
+                                                                    <i class="bi bi-whatsapp flex-shrink-0" style="font-size: 0.78rem;" aria-hidden="true"></i>
+                                                                    <span class="fw-semibold">{{ $hp['raw'] }}</span>
+                                                                </a>
+                                                            @endforeach
+                                                        </div>
+                                                    @elseif ($p->lo_hp)
+                                                        <span class="ms-1 text-dark fw-semibold">({{ $p->lo_hp }})</span>
+                                                    @endif
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </td>
+                                    <td class="py-2">
+                                        <div class="small lh-sm" style="min-width: 200px;">
+                                            <div class="text-secondary d-flex align-items-start" style="column-gap: 7px; line-height: 1.45;">
+                                                <i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                                                <span>{{ Str::limit($p->alamat, 60) }}</span>
                                             </div>
+                                            <div class="mt-1">
+                                                <span class="badge bg-light text-secondary border" style="font-size: 0.72rem;">Kec. {{ $p->kecamatan }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center py-2 text-nowrap" style="min-width: 105px;">
+                                        @if (strtolower($p->sk3p3) === 'ada')
+                                            <span class="badge-sk text-nowrap">
+                                                <i class="bi bi-check2-circle flex-shrink-0" style="font-size: 0.88rem;" aria-hidden="true"></i>
+                                                <span>Ada</span>
+                                            </span>
                                         @else
-                                            <div class="text-muted mt-1.5 d-flex align-items-center text-nowrap" style="font-size: 0.74rem; column-gap: 6px;">
-                                                <i class="bi bi-calendar-x text-secondary flex-shrink-0" style="font-size: 0.84rem;"></i>
-                                                <span class="fst-italic text-secondary">Tanggal belum diatur</span>
-                                            </div>
+                                            <span class="badge bg-warning bg-opacity-25 text-dark border border-warning rounded-pill px-2.5 py-1 fw-semibold small text-nowrap d-inline-flex align-items-center justify-content-center gap-1.5" style="font-size: 0.76rem; white-space: nowrap !important;">
+                                                <i class="bi bi-hourglass-split flex-shrink-0" style="font-size: 0.82rem;" aria-hidden="true"></i>
+                                                <span>Belum</span>
+                                            </span>
                                         @endif
-                                    </div>
-                                </td>
-
-                                <!-- PENGURUS -->
-                                <td class="py-2">
-                                    <div class="small lh-sm" style="min-width: 220px;">
-                                        <div class="mb-1"><span class="text-muted">Ketua:</span> <strong>{{ $p->ketua }}</strong></div>
-                                        <div class="mb-1"><span class="text-muted">Sekretaris:</span> <strong>{{ $p->sekretaris }}</strong></div>
-                                        <div class="mb-1"><span class="text-muted">Bendahara:</span> <strong>{{ $p->bendahara }}</strong></div>
-                                        @if ($p->lo_nama && $p->lo_nama != '-')
-                                            <div class="mt-1 pt-1 border-top text-muted" style="font-size: 0.76rem;">
-                                                <span>LO:</span> <strong class="text-primary">{{ $p->lo_nama }}</strong>
-                                                @if (!empty($p->lo_hp_list))
-                                                    <div class="d-flex flex-column gap-0.5 mt-0.5">
-                                                        @foreach ($p->lo_hp_list as $hp)
-                                                            <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" class="text-decoration-none text-success d-inline-flex align-items-center text-nowrap" style="font-size: 0.75rem; column-gap: 6px;">
-                                                                <i class="bi bi-whatsapp flex-shrink-0" style="font-size: 0.78rem;"></i>
-                                                                <span class="fw-semibold">{{ $hp['raw'] }}</span>
-                                                            </a>
-                                                        @endforeach
-                                                    </div>
-                                                @elseif ($p->lo_hp)
-                                                    <span class="ms-1 text-dark fw-semibold">({{ $p->lo_hp }})</span>
-                                                @endif
-                                            </div>
-                                        @endif
-                                    </div>
-                                </td>
-
-                                <!-- ALAMAT -->
-                                <td class="py-2">
-                                    <div class="small lh-sm" style="min-width: 200px;">
-                                        <div class="text-secondary d-flex align-items-start" style="column-gap: 7px; line-height: 1.45;">
-                                            <i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="margin-top: 2px;"></i>
-                                            <span>{{ Str::limit($p->alamat, 60) }}</span>
-                                        </div>
-                                        <div class="mt-1">
-                                            <span class="badge bg-light text-secondary border" style="font-size: 0.72rem;">Kec. {{ $p->kecamatan }}</span>
-                                        </div>
-                                    </div>
-                                </td>
-
-                                <!-- SK3P3 -->
-                                <td class="text-center py-2 text-nowrap" style="min-width: 105px;">
-                                    @if (strtolower($p->sk3p3) === 'ada')
-                                        <span class="badge-sk text-nowrap">
-                                            <i class="bi bi-check2-circle flex-shrink-0" style="font-size: 0.88rem;"></i>
-                                            <span>Ada</span>
-                                        </span>
-                                    @else
-                                        <span class="badge bg-warning bg-opacity-25 text-dark border border-warning rounded-pill px-2.5 py-1 fw-semibold small text-nowrap d-inline-flex align-items-center justify-content-center gap-1.5" style="font-size: 0.76rem; white-space: nowrap !important;">
-                                            <i class="bi bi-hourglass-split flex-shrink-0" style="font-size: 0.82rem;"></i>
-                                            <span>Belum</span>
-                                        </span>
-                                    @endif
-                                </td>
-
-                                <!-- AKSI -->
-                                <td class="text-center py-2">
-                                    <button type="button" class="btn btn-sm btn-primary text-white rounded-3 px-3 py-1.5 d-inline-flex align-items-center justify-content-center shadow-sm" data-bs-toggle="modal" data-bs-target="#modalParpol{{ $p->id }}" style="font-size: 0.79rem; font-weight: 600; column-gap: 6px; white-space: nowrap; border-radius: 8px !important;">
-                                        <i class="bi bi-eye-fill"></i>
-                                        <span>Detail</span>
-                                    </button>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                                    </td>
+                                    <td class="text-center py-2">
+                                        <button type="button" class="btn btn-sm btn-primary text-white rounded-3 px-3 py-1.5 d-inline-flex align-items-center justify-content-center shadow-sm" data-bs-toggle="modal" data-bs-target="#modalParpol{{ $p->id }}" style="font-size: 0.79rem; font-weight: 600; column-gap: 6px; white-space: nowrap; border-radius: 8px !important; min-height: 38px;">
+                                            <i class="bi bi-eye-fill" aria-hidden="true"></i>
+                                            <span>Detail</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center py-4 text-muted">Belum ada data partai politik yang sesuai dengan filter.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- Navigasi Halaman Pagination (Sebelumnya / Selanjutnya) -->
+            <!-- PANE 2: MODE KARTU RINGKAS (Logo, Nama Partai, Status SK, Ketua + Tombol Detail) -->
+            <div id="paneModeKartu" class="d-none" role="tabpanel" aria-labelledby="btnModeKartu">
+                <div class="row g-3 g-md-4">
+                    @forelse ($parpols as $p)
+                        <div class="col-12 col-md-6 col-lg-4 parpol-card-item" data-kecamatan="{{ $p->kecamatan }}" data-search="{{ strtolower($p->nama_partai . ' ' . $p->akronim . ' ' . $p->ketua . ' ' . $p->sekretaris . ' ' . $p->bendahara . ' ' . $p->lo_nama . ' ' . $p->alamat . ' ' . $p->no_sk) }}">
+                            <div class="party-card">
+                                <div class="party-card-header bg-light border-bottom">
+                                    <span class="badge bg-dark rounded-pill px-3 py-1.5 fw-bold">NO. {{ $p->nomor_urut }}</span>
+                                    @if (strtolower($p->sk3p3) === 'ada')
+                                        <span class="badge-sk"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> SK3P3: Ada</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark border border-warning rounded-pill px-2.5 py-1 fw-bold small"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> SK3P3: Belum</span>
+                                    @endif
+                                </div>
+
+                                <div class="party-card-body text-center py-4 px-3">
+                                    <div class="mx-auto mb-3 logo-card-wrapper" style="width: 68px; height: 68px; padding: 6px; background: #ffffff; border-radius: 14px; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); overflow: hidden;">
+                                        <img src="{{ asset($p->logo) }}?v=16" alt="Logo {{ $p->akronim }}" width="56" height="56" style="width: 100%; height: 100%; object-fit: contain; border-radius: 8px;">
+                                    </div>
+
+                                    <h5 class="fw-bold text-dark mb-1">{{ $p->akronim }}</h5>
+                                    <p class="text-muted small mb-3 lh-sm">{{ $p->nama_partai }}</p>
+
+                                    <div class="p-2.5 rounded-3 bg-light border small mt-auto">
+                                        <span class="text-muted d-block" style="font-size: 0.72rem;">Ketua DPC / DPD</span>
+                                        <strong class="text-dark d-block text-truncate" title="{{ $p->ketua }}">{{ $p->ketua }}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="party-card-footer px-3 pb-3 pt-1">
+                                    <button type="button" class="btn btn-primary btn-sm w-100 py-2 fw-semibold rounded-3 d-inline-flex align-items-center justify-content-center gap-2" data-bs-toggle="modal" data-bs-target="#modalParpol{{ $p->id }}" style="min-height: 42px;">
+                                        <i class="bi bi-eye-fill" aria-hidden="true"></i>
+                                        <span>Detail</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-12">
+                            <div class="bg-white border rounded-4 p-4 text-center text-muted">Belum ada data partai politik yang sesuai dengan filter.</div>
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+            <!-- Navigasi Halaman Pagination Terpadu -->
             @if ($parpols->hasPages())
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 p-3 mt-3 bg-white border rounded-4 shadow-sm">
                     <div class="text-muted small text-center text-md-start">
@@ -749,13 +889,13 @@
                             @if ($parpols->onFirstPage())
                                 <li class="page-item disabled" style="flex-shrink: 0 !important;">
                                     <span class="page-link rounded-pill fw-semibold text-muted bg-light border" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        <i class="bi bi-chevron-left me-0.5"></i> Sebelumnya
+                                        <i class="bi bi-chevron-left me-0.5" aria-hidden="true"></i> Sebelumnya
                                     </span>
                                 </li>
                             @else
                                 <li class="page-item" style="flex-shrink: 0 !important;">
-                                    <a class="page-link rounded-pill fw-semibold border text-primary bg-white" href="{{ $parpols->previousPageUrl() }}#tabel-data" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        <i class="bi bi-chevron-left me-0.5"></i> Sebelumnya
+                                    <a class="page-link parpol-page-link rounded-pill fw-semibold border text-primary bg-white" href="{{ $parpols->previousPageUrl() }}#tabel-data" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
+                                        <i class="bi bi-chevron-left me-0.5" aria-hidden="true"></i> Sebelumnya
                                     </a>
                                 </li>
                             @endif
@@ -763,7 +903,7 @@
                             {{-- Nomor Halaman --}}
                             @foreach ($parpols->getUrlRange(1, $parpols->lastPage()) as $page => $url)
                                 <li class="page-item {{ $page == $parpols->currentPage() ? 'active' : '' }}" style="flex-shrink: 0 !important;">
-                                    <a class="page-link page-link-num rounded-circle fw-bold border text-center" href="{{ $url }}#tabel-data" style="width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; padding: 0 !important; font-size: 0.75rem !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;">
+                                    <a class="page-link parpol-page-link page-link-num rounded-circle fw-bold border text-center" href="{{ $url }}#tabel-data" style="width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; padding: 0 !important; font-size: 0.75rem !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;">
                                         {{ $page }}
                                     </a>
                                 </li>
@@ -772,14 +912,14 @@
                             {{-- Tombol Selanjutnya --}}
                             @if ($parpols->hasMorePages())
                                 <li class="page-item" style="flex-shrink: 0 !important;">
-                                    <a class="page-link rounded-pill fw-semibold border text-primary bg-white" href="{{ $parpols->nextPageUrl() }}#tabel-data" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        Selanjutnya <i class="bi bi-chevron-right ms-0.5"></i>
+                                    <a class="page-link parpol-page-link rounded-pill fw-semibold border text-primary bg-white" href="{{ $parpols->nextPageUrl() }}#tabel-data" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
+                                        Selanjutnya <i class="bi bi-chevron-right ms-0.5" aria-hidden="true"></i>
                                     </a>
                                 </li>
                             @else
                                 <li class="page-item disabled" style="flex-shrink: 0 !important;">
                                     <span class="page-link rounded-pill fw-semibold text-muted bg-light border" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        Selanjutnya <i class="bi bi-chevron-right ms-0.5"></i>
+                                        Selanjutnya <i class="bi bi-chevron-right ms-0.5" aria-hidden="true"></i>
                                     </span>
                                 </li>
                             @endif
@@ -789,164 +929,10 @@
                     {{-- Opsi Per Halaman --}}
                     <div class="d-flex align-items-center gap-1 small text-muted justify-content-center">
                         <span>Per Hal:</span>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 6, 'page' => 1]) }}#tabel-data" class="btn btn-sm {{ request('per_page') == 6 ? 'btn-primary text-white' : 'btn-outline-secondary' }}">6</a>
-                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 9, 'page' => 1]) }}#tabel-data" class="btn btn-sm {{ (request('per_page') == 9 || !request('per_page')) ? 'btn-primary text-white' : 'btn-outline-secondary' }}">9</a>
-                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 'all', 'page' => 1]) }}#tabel-data" class="btn btn-sm {{ (request('per_page') == 'all' || request('per_page') == 20) ? 'btn-primary text-white' : 'btn-outline-secondary' }}">Semua</a>
-                        </div>
-                    </div>
-                </div>
-            @endif
-        </div>
-    </section>
-
-    <!-- ================= GALERI DIREKTORI KARTU (MODERN VIEW) ================= -->
-    <section class="py-5 bg-white border-top border-bottom" id="galeri-partai">
-        <div class="container py-4">
-            <div class="text-center mb-5">
-                <span class="section-badge"><i class="bi bi-grid-3x3-gap me-1"></i> Direktori Profil</span>
-                <h2 class="section-title">Direktori Kartu {{ $totalParpol }} Partai Politik</h2>
-                <p class="section-subtitle">
-                    Tampilan kartu visual modern yang memudahkan pembaca melihat lambang partai, pimpinan DPC/DPD, dan nomor kontak petugas penghubung.
-                </p>
-            </div>
-
-            <div class="row g-3 g-md-4">
-                @foreach ($parpols as $p)
-                    <div class="col-12 col-md-6 col-lg-4">
-                        <div class="party-card">
-                            <div class="party-card-header bg-light border-bottom">
-                                <span class="badge bg-dark rounded-pill px-3 py-2 fw-bold">NO. {{ $p->nomor_urut }}</span>
-                                @if (strtolower($p->sk3p3) === 'ada')
-                                    <span class="badge-sk"><i class="bi bi-check-circle-fill me-1"></i> SK3P3: Ada</span>
-                                @else
-                                    <span class="badge bg-warning text-dark border border-warning rounded-pill px-2 py-1 fw-bold small"><i class="bi bi-hourglass-split me-1"></i> SK3P3: Belum</span>
-                                @endif
-                            </div>
-
-                            <div class="party-card-body text-center">
-                                <div class="mx-auto mb-2 mb-sm-3 logo-card-wrapper" style="width: 72px; height: 72px; padding: 4px; background: #ffffff; border-radius: 14px; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.06); overflow: hidden;">
-                                    <img src="{{ asset($p->logo) }}?v=16" alt="Logo {{ $p->akronim }}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px;">
-                                </div>
-
-                                <h5 class="fw-bold text-dark mb-1">{{ $p->akronim }}</h5>
-                                <p class="text-muted small mb-2 lh-sm">{{ $p->nama_partai }}</p>
-
-                                @if ($p->pendidikanPolitik->count() > 0)
-                                    <div class="mb-2">
-                                        <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle rounded-pill px-3 py-1 small fw-semibold">
-                                            <i class="bi bi-mortarboard-fill me-1"></i> {{ $p->pendidikanPolitik->count() }} Kegiatan Dikpol Terlaksana
-                                        </span>
-                                    </div>
-                                @elseif (!empty($p->visi) || !empty($p->misi))
-                                    <div class="mb-2">
-                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill px-3 py-1 small fw-semibold">
-                                            <i class="bi bi-compass-fill me-1"></i> Visi &amp; Misi Resmi Tersedia
-                                        </span>
-                                    </div>
-                                @endif
-
-                                <div class="text-start p-2 rounded-3 bg-light border small mb-1.5 mt-auto">
-                                    <div class="mb-0.5 text-break">
-                                        <span class="text-muted">Ketua:</span> <strong class="text-dark">{{ $p->ketua }}</strong>
-                                    </div>
-                                    <div class="mb-0.5 text-break">
-                                        <span class="text-muted">Sekretaris:</span> <strong class="text-dark">{{ $p->sekretaris }}</strong>
-                                    </div>
-                                    <div class="mb-0.5 text-break">
-                                        <span class="text-muted">Bendahara:</span> <strong class="text-dark">{{ $p->bendahara }}</strong>
-                                    </div>
-                                    <div class="mb-0 text-break">
-                                        <span class="text-muted">LO:</span> <strong class="text-primary">{{ $p->lo_nama }}</strong>
-                                        @if (!empty($p->lo_hp_list))
-                                            <div class="d-flex flex-column gap-1 mt-1">
-                                                @foreach ($p->lo_hp_list as $hp)
-                                                    <a href="https://wa.me/{{ $hp['wa'] }}" target="_blank" class="text-decoration-none text-success d-inline-flex align-items-center gap-1.5 text-nowrap" style="font-size: 0.8rem;">
-                                                        <i class="bi bi-whatsapp flex-shrink-0" style="font-size: 0.82rem;"></i>
-                                                        <span class="fw-semibold">{{ $hp['raw'] }}</span>
-                                                    </a>
-                                                @endforeach
-                                            </div>
-                                        @elseif ($p->lo_hp)
-                                            <div class="text-dark mt-0.5">
-                                                <i class="bi bi-telephone-fill text-secondary me-1"></i> <span class="fw-semibold">{{ $p->lo_hp }}</span>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="text-start small text-secondary lh-sm mb-1" style="font-size: 0.76rem;">
-                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> {{ Str::limit($p->alamat, 75) }}
-                                </div>
-                            </div>
-
-                            <div class="party-card-footer">
-                                <button class="btn {{ ($p->pendidikanPolitik->count() > 0 || !empty($p->visi) || !empty($p->misi)) ? 'btn-primary' : 'btn-outline-primary' }} btn-sm w-100 py-1.5" data-bs-toggle="modal" data-bs-target="#modalParpol{{ $p->id }}">
-                                    <i class="bi bi-info-circle me-1"></i> {{ $p->pendidikanPolitik->count() > 0 ? 'Rincian & Dikpol' : (!empty($p->visi) || !empty($p->misi) ? 'Rincian & Visi-Misi' : 'Rincian SK & Profil') }}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            <!-- Navigasi Halaman Pagination (Galeri) -->
-            @if ($parpols->hasPages())
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 p-2.5 p-md-3 mt-2 mt-md-2.5 bg-white border rounded-4 shadow-sm" style="margin-top: 10px !important;">
-                    <div class="text-muted small text-center text-md-start">
-                        Menampilkan <strong class="text-dark">{{ $parpols->firstItem() }}</strong> - <strong class="text-dark">{{ $parpols->lastItem() }}</strong> dari <strong class="text-dark">{{ $parpols->total() }}</strong> Partai Politik
-                        <span class="badge bg-light text-secondary border ms-1">Halaman {{ $parpols->currentPage() }} dari {{ $parpols->lastPage() }}</span>
-                    </div>
-
-                    <nav aria-label="Navigasi Galeri Parpol" class="w-100 w-md-auto d-flex justify-content-center">
-                        <ul class="pagination pagination-sm pagination-custom mb-0 align-items-center justify-content-center justify-content-md-end" style="display: flex !important; flex-wrap: nowrap !important; gap: 4px !important; margin: 0 auto !important;">
-                            {{-- Tombol Sebelumnya --}}
-                            @if ($parpols->onFirstPage())
-                                <li class="page-item disabled" style="flex-shrink: 0 !important;">
-                                    <span class="page-link rounded-pill fw-semibold text-muted bg-white border" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        <i class="bi bi-chevron-left me-0.5"></i> Sebelumnya
-                                    </span>
-                                </li>
-                            @else
-                                <li class="page-item" style="flex-shrink: 0 !important;">
-                                    <a class="page-link rounded-pill fw-semibold border text-primary bg-white" href="{{ $parpols->previousPageUrl() }}#galeri-partai" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        <i class="bi bi-chevron-left me-0.5"></i> Sebelumnya
-                                    </a>
-                                </li>
-                            @endif
-
-                            {{-- Nomor Halaman --}}
-                            @foreach ($parpols->getUrlRange(1, $parpols->lastPage()) as $page => $url)
-                                <li class="page-item {{ $page == $parpols->currentPage() ? 'active' : '' }}" style="flex-shrink: 0 !important;">
-                                    <a class="page-link page-link-num rounded-circle fw-bold border text-center" href="{{ $url }}#galeri-partai" style="width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; padding: 0 !important; font-size: 0.75rem !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;">
-                                        {{ $page }}
-                                    </a>
-                                </li>
-                            @endforeach
-
-                            {{-- Tombol Selanjutnya --}}
-                            @if ($parpols->hasMorePages())
-                                <li class="page-item" style="flex-shrink: 0 !important;">
-                                    <a class="page-link rounded-pill fw-semibold border text-primary bg-white" href="{{ $parpols->nextPageUrl() }}#galeri-partai" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        Selanjutnya <i class="bi bi-chevron-right ms-0.5"></i>
-                                    </a>
-                                </li>
-                            @else
-                                <li class="page-item disabled" style="flex-shrink: 0 !important;">
-                                    <span class="page-link rounded-pill fw-semibold text-muted bg-white border" style="font-size: 0.72rem !important; padding: 4px 8px !important; white-space: nowrap !important;">
-                                        Selanjutnya <i class="bi bi-chevron-right ms-0.5"></i>
-                                    </span>
-                                </li>
-                            @endif
-                        </ul>
-                    </nav>
-
-                    <div class="d-flex align-items-center gap-1 small text-muted justify-content-center">
-                        <span>Per Hal:</span>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 6, 'page' => 1]) }}#galeri-partai" class="btn btn-sm {{ request('per_page') == 6 ? 'btn-primary text-white' : 'btn-outline-secondary' }}">6</a>
-                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 9, 'page' => 1]) }}#galeri-partai" class="btn btn-sm {{ (request('per_page') == 9 || !request('per_page')) ? 'btn-primary text-white' : 'btn-outline-secondary' }}">9</a>
-                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 'all', 'page' => 1]) }}#galeri-partai" class="btn btn-sm {{ (request('per_page') == 'all' || request('per_page') == 20) ? 'btn-primary text-white' : 'btn-outline-secondary' }}">Semua</a>
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Jumlah partai per halaman">
+                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 6, 'page' => 1]) }}#tabel-data" class="btn btn-sm parpol-perpage-link {{ request('per_page') == 6 ? 'btn-primary text-white' : 'btn-outline-secondary' }}">6</a>
+                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 9, 'page' => 1]) }}#tabel-data" class="btn btn-sm parpol-perpage-link {{ (request('per_page') == 9 || !request('per_page')) ? 'btn-primary text-white' : 'btn-outline-secondary' }}">9</a>
+                            <a href="{{ request()->fullUrlWithQuery(['per_page' => 'all', 'page' => 1]) }}#tabel-data" class="btn btn-sm parpol-perpage-link {{ (request('per_page') == 'all' || request('per_page') == 20) ? 'btn-primary text-white' : 'btn-outline-secondary' }}">Semua</a>
                         </div>
                     </div>
                 </div>
@@ -1267,93 +1253,117 @@
         </div>
     </section>
 
-    <!-- ================= UPDATE DATA PENGURUS / LO ================= -->
+    <!-- ================= BANNER CTA PENGKINIAN DATA DPC PARPOL ================= -->
     <section class="py-5 bg-white border-top border-bottom" id="lapor">
-        <div class="container py-3 py-md-4">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-12 col-lg-5 mb-3 mb-lg-0">
-                    <span class="section-badge"><i class="bi bi-pencil-square me-1"></i> Layanan Khusus Parpol</span>
-                    <h2 class="section-title mb-3">Pengkinian / Perubahan Data DPC Parpol</h2>
-                    <p class="text-secondary mb-4">
-                        Bagi pengurus DPC/DPD atau Liaison Officer (LO) partai politik di Kabupaten Tanah Laut yang memiliki pembaharuan Surat Keputusan (SK) atau pergantian pengurus, silakan ajukan laporan perubahan melalui formulir ini.
-                    </p>
-
-                    <div class="d-flex flex-column gap-3">
-                        <div class="d-flex gap-3">
-                            <div class="text-primary fs-4 flex-shrink-0"><i class="bi bi-file-earmark-arrow-up"></i></div>
-                            <div>
-                                <h6 class="fw-bold mb-1">Lampirkan Nomor SK Terbaru</h6>
-                                <p class="text-secondary small mb-0">Pastikan nomor SK DPP/DPD dan tanggal penetapan dicantumkan lengkap.</p>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-3">
-                            <div class="text-primary fs-4 flex-shrink-0"><i class="bi bi-telephone-fill"></i></div>
-                            <div>
-                                <h6 class="fw-bold mb-1">Konfirmasi Kontak LO</h6>
-                                <p class="text-secondary small mb-0">Tim verifikator akan menghubungi nomor kontak / telepon LO terdaftar untuk verifikasi dokumen.</p>
-                            </div>
-                        </div>
+        <div class="container py-2 py-md-3">
+            @if (session('lapor_success'))
+                <div class="alert alert-success d-flex align-items-center mb-4 rounded-4 shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill fs-4 me-3 flex-shrink-0" aria-hidden="true"></i>
+                    <div>
+                        <strong>Laporan Terkirim!</strong> {{ session('lapor_success') }}
                     </div>
                 </div>
+            @endif
 
-                <div class="col-12 col-lg-7">
-                    <div class="p-3 p-sm-4 p-md-5 rounded-4 border bg-light shadow-sm">
-                        <h4 class="fw-bold text-dark mb-3">Formulir Permohonan Pembaruan Data</h4>
-
-                        @if (session('lapor_success'))
-                            <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
-                                <i class="bi bi-check-circle-fill fs-4 me-3 flex-shrink-0"></i>
-                                <div>
-                                    <strong>Laporan Terkirim!</strong> {{ session('lapor_success') }}
-                                </div>
-                            </div>
-                        @endif
-
-                        <form action="{{ route('parpol.lapor') }}" method="POST">
-                            @csrf
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <label class="form-label small fw-bold">Pilih Partai Politik <span class="text-danger">*</span></label>
-                                    <select class="form-select form-select-lg" name="nama_partai" required style="min-height: 48px; font-size: 16px;">
-                                        <option value="">-- Pilih Partai Politik ({{ $totalParpol }} Parpol) --</option>
-                                        @foreach (($allParpols ?? $parpols) as $p)
-                                            <option value="{{ $p->akronim }} - {{ $p->nama_partai }}">{{ $p->nomor_urut }}. {{ $p->akronim }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-bold">Nama Pemohon / Pelapor <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control form-control-lg" name="nama_pemohon" placeholder="Nama lengkap Anda" required style="min-height: 48px; font-size: 16px;">
-                                </div>
-
-                                <div class="col-12 col-md-6">
-                                    <label class="form-label small fw-bold">Jabatan di Partai <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control form-control-lg" name="jabatan" placeholder="Contoh: LO / Sekretaris DPC" required style="min-height: 48px; font-size: 16px;">
-                                </div>
-
-                                <div class="col-12 col-md-6">
-                                    <label class="form-label small fw-bold">No. Kontak / Telepon Aktif (WhatsApp) <span class="text-danger">*</span></label>
-                                    <input type="tel" class="form-control form-control-lg" name="no_hp" placeholder="08xxxxxxxxxx" required style="min-height: 48px; font-size: 16px;">
-                                </div>
-
-                                <div class="col-12">
-                                    <label class="form-label small fw-bold">Rincian Perubahan Data <span class="text-danger">*</span></label>
-                                    <textarea class="form-control" name="rincian_perubahan" rows="4" placeholder="Sampaikan perubahan yang diajukan (misal: Nomor SK baru, pergantian nama pengurus, atau pemindahan alamat kantor)..." required style="font-size: 16px; min-height: 110px;"></textarea>
-                                </div>
-
-                                <div class="col-12 mt-3">
-                                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2" style="min-height: 50px; font-size: 1.05rem;">
-                                        <i class="bi bi-send-check fs-5"></i> Kirim Permohonan Pembaruan
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
+            <div class="cta-lapor-banner d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-4">
+                <div style="max-width: 720px;">
+                    <div class="text-warning fw-bold text-uppercase small mb-2" style="letter-spacing: 0.08em;">
+                        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Layanan Khusus Parpol
                     </div>
+                    <h2 class="fw-bold text-white mb-2" style="font-size: clamp(1.35rem, 3vw, 1.85rem); letter-spacing: -0.015em;">
+                        Pengkinian / Perubahan Data DPC Parpol
+                    </h2>
+                    <p class="text-light opacity-75 mb-0" style="font-size: 0.94rem; line-height: 1.6;">
+                        Pengurus DPC/DPD atau Liaison Officer (LO) yang memiliki pembaruan Nomor SK, pergantian pengurus, atau perubahan alamat sekretariat dapat mengajukan laporan melalui formulir resmi kami.
+                    </p>
+                </div>
+
+                <div class="flex-shrink-0 w-100 w-lg-auto">
+                    <button type="button" class="btn btn-warning text-dark fw-bold px-4 py-3 rounded-3 shadow-sm d-inline-flex align-items-center justify-content-center gap-2 w-100 w-lg-auto" data-bs-toggle="modal" data-bs-target="#modalLaporPerubahan" style="min-height: 48px; font-size: 0.95rem;">
+                        <i class="bi bi-file-earmark-plus-fill" aria-hidden="true"></i>
+                        <span>Buka Formulir Pembaruan</span>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- ================= MODAL FORMULIR PEMBARUAN DATA DPC PARPOL ================= -->
+    <div class="modal fade" id="modalLaporPerubahan" tabindex="-1" aria-labelledby="modalLaporPerubahanLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+                <div class="modal-header bg-dark text-white p-3 p-md-4">
+                    <div>
+                        <span class="badge bg-warning text-dark fw-bold text-uppercase mb-1" style="font-size: 0.7rem;">Layanan Khusus Parpol</span>
+                        <h4 class="modal-title fw-bold mb-0 fs-5" id="modalLaporPerubahanLabel">Formulir Permohonan Pembaruan Data</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <form action="{{ route('parpol.lapor') }}" method="POST">
+                    @csrf
+                    <div class="modal-body p-3 p-md-4 bg-light">
+                        @if ($errors->hasAny(['nama_partai', 'nama_pemohon', 'jabatan', 'no_hp', 'rincian_perubahan']))
+                            <div class="alert alert-danger small mb-3" role="alert">
+                                <strong>Periksa kembali isian formulir:</strong>
+                                <ul class="mb-0 mt-1 ps-3">
+                                    @foreach ($errors->all() as $err)
+                                        <li>{{ $err }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="laporNamaPartai" class="form-label small fw-bold">Pilih Partai Politik <span class="text-danger">*</span></label>
+                                <select id="laporNamaPartai" class="form-select" name="nama_partai" required style="min-height: 46px; font-size: 15px;">
+                                    <option value="">-- Pilih Partai Politik ({{ $totalParpol }} Parpol) --</option>
+                                    @foreach (($allParpols ?? $parpols) as $p)
+                                        @php $optVal = $p->akronim . ' - ' . $p->nama_partai; @endphp
+                                        <option value="{{ $optVal }}" {{ old('nama_partai') === $optVal ? 'selected' : '' }}>{{ $p->nomor_urut }}. {{ $p->akronim }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="laporNamaPemohon" class="form-label small fw-bold">Nama Pemohon / Pelapor <span class="text-danger">*</span></label>
+                                <input id="laporNamaPemohon" type="text" class="form-control" name="nama_pemohon" value="{{ old('nama_pemohon') }}" placeholder="Nama lengkap Anda" required style="min-height: 46px; font-size: 15px;">
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="laporJabatan" class="form-label small fw-bold">Jabatan di Partai <span class="text-danger">*</span></label>
+                                <input id="laporJabatan" type="text" class="form-control" name="jabatan" value="{{ old('jabatan') }}" placeholder="Contoh: LO / Sekretaris DPC" required style="min-height: 46px; font-size: 15px;">
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="laporNoHp" class="form-label small fw-bold">No. Kontak / Telepon Aktif (WhatsApp) <span class="text-danger">*</span></label>
+                                <input id="laporNoHp" type="tel" class="form-control" name="no_hp" value="{{ old('no_hp') }}" placeholder="08xxxxxxxxxx" required style="min-height: 46px; font-size: 15px;">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="laporRincian" class="form-label small fw-bold">Rincian Perubahan Data <span class="text-danger">*</span></label>
+                                <textarea id="laporRincian" class="form-control" name="rincian_perubahan" rows="4" placeholder="Sampaikan perubahan yang diajukan (misal: Nomor SK baru, pergantian nama pengurus, atau pemindahan alamat kantor)..." required style="font-size: 15px; min-height: 110px;">{{ old('rincian_perubahan') }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 p-2.5 bg-white rounded-3 border small text-secondary d-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle-fill text-primary flex-shrink-0" aria-hidden="true"></i>
+                            <span>Lampirkan nomor SK terbaru pada rincian. Tim verifikator akan menghubungi nomor LO untuk konfirmasi berkas.</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer bg-white p-3 d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-outline-secondary px-3" data-bs-dismiss="modal" style="min-height: 44px;">Batal</button>
+                        <button type="submit" class="btn btn-primary fw-bold px-4 d-inline-flex align-items-center justify-content-center gap-2" style="min-height: 44px;">
+                            <i class="bi bi-send-check" aria-hidden="true"></i>
+                            <span>Kirim Permohonan Pembaruan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- ================= MODAL DETAIL PROFIL TIAP PARTAI ================= -->
     @foreach (($allParpols ?? $parpols) as $p)
@@ -1551,7 +1561,7 @@
                                                                     <i class="bi bi-star-fill me-1"></i> Cita-Cita Politik Resmi
                                                                 </span>
                                                             </div>
-                                                            <div class="fw-normal" style="white-space: pre-line; font-size: 1.15rem; line-height: 1.85; color: #0f172a;">{{ $p->visi }}</div>
+                                                            @include('parpol.partials.formatted-text', ['text' => $p->visi])
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1572,7 +1582,7 @@
                                                                     <i class="bi bi-check2-circle me-1"></i> Agenda &amp; Aksi Strategis
                                                                 </span>
                                                             </div>
-                                                            <div class="fw-normal" style="white-space: pre-line; font-size: 1.15rem; line-height: 1.85; color: #0f172a;">{{ $p->misi }}</div>
+                                                            @include('parpol.partials.formatted-text', ['text' => $p->misi])
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1725,35 +1735,72 @@
 
 @push('scripts')
 <script>
-    // Live Search Filter Tabel
-    function filterParpolTable() {
-        let input = document.getElementById('liveSearchInput').value.toLowerCase();
-        let rows = document.querySelectorAll('.parpol-row');
+    // Toggle Mode Tabel & Mode Kartu pada Section Data Partai Politik
+    function switchParpolView(mode, save = true) {
+        const paneTabel = document.getElementById('paneModeTabel');
+        const paneKartu = document.getElementById('paneModeKartu');
+        const btnTabel = document.getElementById('btnModeTabel');
+        const btnKartu = document.getElementById('btnModeKartu');
+        if (!paneTabel || !paneKartu || !btnTabel || !btnKartu) return;
 
-        rows.forEach(row => {
-            let searchContent = row.getAttribute('data-search');
-            if (searchContent.includes(input)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+        const isCard = mode === 'card';
+        paneTabel.classList.toggle('d-none', isCard);
+        paneKartu.classList.toggle('d-none', !isCard);
+
+        btnTabel.classList.toggle('active', !isCard);
+        btnTabel.setAttribute('aria-selected', !isCard ? 'true' : 'false');
+
+        btnKartu.classList.toggle('active', isCard);
+        btnKartu.setAttribute('aria-selected', isCard ? 'true' : 'false');
+
+        const targetHash = isCard ? '#galeri-partai' : '#tabel-data';
+        document.querySelectorAll('.parpol-page-link, .parpol-perpage-link').forEach(function (link) {
+            const baseHref = link.getAttribute('href').split('#')[0];
+            link.setAttribute('href', baseHref + targetHash);
         });
+
+        if (save) {
+            try {
+                sessionStorage.setItem('parpolViewMode', isCard ? 'card' : 'table');
+            } catch (e) {}
+        }
     }
 
-    // Filter berdasarkan Kecamatan
-    function filterByKecamatan(kec, btn) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    // Live Search Filter (sinkron untuk Mode Tabel & Mode Kartu)
+    function filterParpolTable() {
+        const inputEl = document.getElementById('liveSearchInput');
+        if (!inputEl) return;
+        const input = inputEl.value.toLowerCase().trim();
 
-        let rows = document.querySelectorAll('.parpol-row');
-        rows.forEach(row => {
-            let rowKec = row.getAttribute('data-kecamatan');
-            if (kec === 'all' || rowKec === kec) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+        const rows = document.querySelectorAll('.parpol-row');
+        const cards = document.querySelectorAll('.parpol-card-item');
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+            const searchContent = row.getAttribute('data-search') || '';
+            const match = searchContent.includes(input);
+            row.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
         });
+
+        cards.forEach(function (card) {
+            const searchContent = card.getAttribute('data-search') || '';
+            card.style.display = searchContent.includes(input) ? '' : 'none';
+        });
+
+        const emptyEl = document.getElementById('parpolEmptyState');
+        if (emptyEl) {
+            emptyEl.classList.toggle('d-none', visibleCount > 0 || input === '');
+        }
+    }
+
+    function resetLocalParpolSearch() {
+        const inputEl = document.getElementById('liveSearchInput');
+        if (inputEl) {
+            inputEl.value = '';
+            filterParpolTable();
+            inputEl.focus();
+        }
     }
 
     // Modal Pembesar Foto Dokumentasi Dikpol (tanpa membuka tab baru, mendukung tombol Kembali)
@@ -1781,6 +1828,37 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        // Pulihkan mode tampilan dari hash URL (#galeri-partai / #tabel-data) atau sessionStorage
+        const hash = window.location.hash;
+        if (hash === '#galeri-partai') {
+            switchParpolView('card', true);
+        } else if (hash === '#tabel-data') {
+            switchParpolView('table', true);
+        } else {
+            try {
+                const saved = sessionStorage.getItem('parpolViewMode');
+                if (saved === 'card') {
+                    switchParpolView('card', false);
+                }
+            } catch (e) {}
+        }
+
+        // Sinkronkan klik tautan dropdown navbar ke #galeri-partai / #tabel-data saat berada di halaman ini
+        window.addEventListener('hashchange', function () {
+            if (window.location.hash === '#galeri-partai') {
+                switchParpolView('card', true);
+            } else if (window.location.hash === '#tabel-data') {
+                switchParpolView('table', true);
+            }
+        });
+
+        @if ($errors->hasAny(['nama_partai', 'nama_pemohon', 'jabatan', 'no_hp', 'rincian_perubahan']))
+            const laporModalEl = document.getElementById('modalLaporPerubahan');
+            if (laporModalEl) {
+                bootstrap.Modal.getOrCreateInstance(laporModalEl).show();
+            }
+        @endif
+
         document.querySelectorAll('.modal-foto-dikpol').forEach(function (modalEl) {
             modalEl.addEventListener('hidden.bs.modal', function () {
                 if (activeReturnModalId) {

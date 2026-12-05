@@ -769,11 +769,18 @@
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" placeholder="Contoh: 15000000" required value="{{ old('jumlah_biaya') }}">
+                            @php $oldAdminBiaya = old('jumlah_biaya'); @endphp
+                            <div class="rupiah-field-group">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldAdminBiaya !== null && $oldAdminBiaya !== '') ? number_format((int) $oldAdminBiaya, 0, ',', '.') : '' }}">
+                                </div>
+                                <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldAdminBiaya }}">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                </div>
                             </div>
-                            <small class="text-muted" style="font-size: 0.75rem;">Masukkan angka bulat (contoh: 15000000 untuk Rp 15.000.000)</small>
                         </div>
 
                         <div class="col-12">
@@ -1157,9 +1164,17 @@
 
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" required value="{{ old('jumlah_biaya', $item->jumlah_biaya) }}">
+                                @php $editAdminBiayaVal = old('jumlah_biaya', $item->jumlah_biaya); @endphp
+                                <div class="rupiah-field-group">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? number_format((int) $editAdminBiayaVal, 0, ',', '.') : '' }}">
+                                    </div>
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? (int) $editAdminBiayaVal : '' }}">
+                                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                    </div>
                                 </div>
                             </div>
 

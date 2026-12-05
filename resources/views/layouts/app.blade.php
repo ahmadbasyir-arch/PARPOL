@@ -543,9 +543,9 @@
                 width: 26px !important;
             }
             body:not(.wasbang-scoped) .navbar-brand .brand-title {
-                font-size: 0.74rem !important;
+                font-size: 0.72rem !important;
                 letter-spacing: 0.1px !important;
-                word-spacing: 0.5px !important;
+                word-spacing: 0.4px !important;
             }
             body:not(.wasbang-scoped) .navbar-brand .brand-sub {
                 font-size: 0.5rem !important;
@@ -553,21 +553,21 @@
             }
             body:not(.wasbang-scoped) .navbar-parpol .btn-outline-secondary.dropdown-toggle {
                 padding: 2px 6px !important;
-                font-size: 0.64rem !important;
+                font-size: 0.63rem !important;
             }
             body:not(.wasbang-scoped) .navbar-nav {
-                flex: 1 1 auto !important;
+                flex: 1 0 auto !important;
+                min-width: max-content !important;
                 display: flex !important;
                 flex-direction: row !important;
                 justify-content: space-evenly !important;
                 align-items: center !important;
-                gap: 0.15rem !important;
+                gap: 0.12rem !important;
                 margin: 0 0.2rem !important;
-                min-width: 0 !important;
             }
             body:not(.wasbang-scoped) .navbar-nav .nav-link {
                 padding: 4px 5px !important;
-                font-size: 0.66rem !important;
+                font-size: 0.64rem !important;
                 border-radius: 6px !important;
                 white-space: nowrap !important;
                 min-height: auto !important;
@@ -576,10 +576,10 @@
             }
             body:not(.wasbang-scoped) .navbar-nav .nav-link i {
                 margin-right: 2px !important;
-                font-size: 0.68rem !important;
+                font-size: 0.66rem !important;
             }
             body:not(.wasbang-scoped) .navbar-collapse > .d-flex {
-                margin-left: 0.25rem !important;
+                margin-left: 0.2rem !important;
                 gap: 0.3rem !important;
                 flex-direction: row !important;
                 align-items: center !important;
@@ -600,12 +600,19 @@
                 width: auto !important;
                 max-width: none !important;
                 min-height: auto !important;
-                padding: 4px 7px !important;
-                font-size: 0.65rem !important;
+                padding: 5px 8px !important;
+                font-size: 0.66rem !important;
                 line-height: 1.25 !important;
                 border-radius: 6px !important;
                 flex-shrink: 0 !important;
                 white-space: nowrap !important;
+            }
+            body:not(.wasbang-scoped) .btn-user-portal .user-name-text {
+                max-width: 115px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: inline-block;
+                vertical-align: bottom;
             }
         }
 
@@ -614,8 +621,8 @@
                 overflow-x: clip !important;
             }
             body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
-                padding-left: 1rem !important;
-                padding-right: 1.25rem !important;
+                padding-left: 0.9rem !important;
+                padding-right: 1rem !important;
                 max-width: 100% !important;
                 display: flex !important;
                 align-items: center !important;
@@ -630,46 +637,46 @@
                 flex-grow: 1 !important;
             }
             body:not(.wasbang-scoped) .navbar-brand {
-                margin-right: 0.35rem !important;
+                margin-right: 0.3rem !important;
             }
             body:not(.wasbang-scoped) .navbar-brand img {
-                width: 32px !important;
+                width: 30px !important;
             }
             body:not(.wasbang-scoped) .navbar-brand .brand-title {
-                font-size: 0.88rem !important;
+                font-size: 0.86rem !important;
                 letter-spacing: 0.2px !important;
                 word-spacing: 1px !important;
             }
             body:not(.wasbang-scoped) .navbar-brand .brand-sub {
-                font-size: 0.58rem !important;
-                letter-spacing: 0.5px !important;
+                font-size: 0.56rem !important;
+                letter-spacing: 0.45px !important;
             }
             body:not(.wasbang-scoped) .navbar-parpol .btn-outline-secondary.dropdown-toggle {
                 padding: 3px 8px !important;
-                font-size: 0.71rem !important;
+                font-size: 0.72rem !important;
             }
             body:not(.wasbang-scoped) .navbar-nav {
-                flex: 1 1 auto !important;
+                flex: 1 0 auto !important;
+                min-width: max-content !important;
                 display: flex !important;
                 flex-direction: row !important;
                 justify-content: space-evenly !important;
                 align-items: center !important;
-                gap: 0.25rem !important;
-                margin: 0 0.35rem !important;
-                min-width: 0 !important;
+                gap: 0.2rem !important;
+                margin: 0 0.25rem !important;
             }
             body:not(.wasbang-scoped) .navbar-nav .nav-link {
-                padding: 5px 8px !important;
-                font-size: 0.77rem !important;
+                padding: 6px 8px !important;
+                font-size: 0.78rem !important;
                 border-radius: 6px !important;
                 white-space: nowrap !important;
             }
             body:not(.wasbang-scoped) .navbar-nav .nav-link i {
                 margin-right: 4px !important;
-                font-size: 0.78rem !important;
+                font-size: 0.79rem !important;
             }
             body:not(.wasbang-scoped) .navbar-collapse > .d-flex {
-                margin-left: 0.35rem !important;
+                margin-left: 0.25rem !important;
                 gap: 0.4rem !important;
                 flex-direction: row !important;
                 align-items: center !important;
@@ -681,12 +688,15 @@
             body:not(.wasbang-scoped) .btn-parpol,
             body:not(.wasbang-scoped) .btn-login-portal,
             body:not(.wasbang-scoped) .btn-user-portal {
-                padding: 5px 11px !important;
-                font-size: 0.76rem !important;
+                padding: 6px 12px !important;
+                font-size: 0.8rem !important;
                 line-height: 1.25 !important;
-                border-radius: 6px !important;
+                border-radius: 7px !important;
                 flex-shrink: 0 !important;
                 white-space: nowrap !important;
+            }
+            body:not(.wasbang-scoped) .btn-user-portal .user-name-text {
+                max-width: 155px;
             }
         }
 
@@ -696,15 +706,15 @@
             }
             .navbar-parpol .container-fluid {
                 padding-left: 1.25rem !important;
-                padding-right: 1.75rem !important; /* Ruang aman 28px dari tepi kanan/scrollbar */
+                padding-right: 1.5rem !important;
                 max-width: 100% !important;
                 display: flex !important;
                 align-items: center !important;
                 justify-content: space-between !important;
             }
             body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
-                padding-left: 1.5rem !important;
-                padding-right: 1.75rem !important;
+                padding-left: 1.35rem !important;
+                padding-right: 1.5rem !important;
             }
             .navbar-parpol .navbar-collapse {
                 display: flex !important;
@@ -729,16 +739,16 @@
                 word-spacing: 1px !important;
             }
             body:not(.wasbang-scoped) .navbar-brand .brand-title {
-                font-size: 1.06rem !important;
-                letter-spacing: 0.4px !important;
+                font-size: 1.04rem !important;
+                letter-spacing: 0.35px !important;
             }
             .navbar-brand .brand-sub {
                 font-size: 0.63rem !important;
                 letter-spacing: 0.7px !important;
             }
             body:not(.wasbang-scoped) .navbar-parpol .btn-outline-secondary.dropdown-toggle {
-                padding: 5px 11px !important;
-                font-size: 0.81rem !important;
+                padding: 5px 10px !important;
+                font-size: 0.8rem !important;
             }
             .navbar-nav {
                 gap: 0.3rem !important;
@@ -746,10 +756,11 @@
                 align-items: center !important;
             }
             body:not(.wasbang-scoped) .navbar-nav {
-                flex: 1 1 auto !important;
+                flex: 1 0 auto !important;
+                min-width: max-content !important;
                 margin: 0 0.45rem !important;
                 justify-content: space-evenly !important;
-                gap: 0.35rem !important;
+                gap: 0.3rem !important;
             }
             .navbar-nav .nav-link {
                 padding: 6px 9px !important;
@@ -758,8 +769,8 @@
                 white-space: nowrap !important;
             }
             body:not(.wasbang-scoped) .navbar-nav .nav-link {
-                padding: 7px 13px !important;
-                font-size: 0.88rem !important;
+                padding: 7px 11px !important;
+                font-size: 0.86rem !important;
             }
             .navbar-nav .nav-link i {
                 margin-right: 4px !important;
@@ -789,6 +800,10 @@
                 padding: 7px 14px !important;
                 font-size: 0.85rem !important;
                 line-height: 1.25 !important;
+                border-radius: 7px !important;
+            }
+            body:not(.wasbang-scoped) .btn-user-portal .user-name-text {
+                max-width: none;
             }
             .btn-user-portal {
                 padding: 5px 11px !important;
@@ -806,14 +821,14 @@
             }
             body:not(.wasbang-scoped) .top-bar .container-fluid,
             body:not(.wasbang-scoped) .navbar-parpol .container-fluid {
-                max-width: 1360px !important;
+                max-width: 1400px !important;
                 margin-inline: auto !important;
-                padding-left: 2rem !important;
-                padding-right: 2rem !important;
+                padding-left: 1.75rem !important;
+                padding-right: 1.75rem !important;
             }
             .navbar-brand .brand-title {
-                font-size: 1.12rem !important;
-                letter-spacing: 0.6px !important;
+                font-size: 1.1rem !important;
+                letter-spacing: 0.5px !important;
                 word-spacing: 1.5px !important;
             }
             .navbar-brand .brand-sub {
@@ -824,7 +839,8 @@
                 gap: 0.55rem !important;
             }
             body:not(.wasbang-scoped) .navbar-nav {
-                flex: 1 1 auto !important;
+                flex: 1 0 auto !important;
+                min-width: max-content !important;
                 margin: 0 0.6rem !important;
                 justify-content: space-evenly !important;
                 gap: 0.5rem !important;
@@ -856,9 +872,10 @@
             body:not(.wasbang-scoped) .btn-parpol,
             body:not(.wasbang-scoped) .btn-login-portal,
             body:not(.wasbang-scoped) .btn-user-portal {
-                padding: 7px 15px !important;
-                font-size: 0.86rem !important;
+                padding: 8px 16px !important;
+                font-size: 0.87rem !important;
                 line-height: 1.25 !important;
+                border-radius: 7px !important;
             }
         }
 
@@ -1039,6 +1056,110 @@
             padding-left: 5px;
         }
 
+        /* Formatted Visi & Misi (Hanging Indent Responsif PC & Mobile) */
+        .vm-formatted-content {
+            font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+            line-height: 1.75;
+            color: #0f172a;
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        .vm-formatted-content .vm-paragraph {
+            margin-bottom: 0.85rem;
+        }
+
+        .vm-formatted-content .vm-paragraph:last-child {
+            margin-bottom: 0;
+        }
+
+        .vm-formatted-content .vm-lead-heading {
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 1rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .vm-formatted-content .vm-lead-heading:first-child {
+            margin-top: 0;
+        }
+
+        .vm-formatted-content .vm-subheading {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .vm-formatted-content .vm-subheading:first-child {
+            margin-top: 0;
+        }
+
+        .vm-formatted-content .vm-subheading-dot {
+            flex-shrink: 0;
+            color: #334155;
+            line-height: 1.75;
+        }
+
+        .vm-formatted-content .vm-list {
+            list-style: none;
+            margin: 0 0 0.85rem 0;
+            padding: 0;
+        }
+
+        .vm-formatted-content .vm-list:last-child {
+            margin-bottom: 0;
+        }
+
+        .vm-formatted-content .vm-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .vm-formatted-content .vm-list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .vm-formatted-content .vm-marker {
+            flex-shrink: 0;
+            font-weight: 700;
+            color: #1e293b;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+        }
+
+        .vm-formatted-content .vm-marker-num {
+            min-width: 1.55rem;
+        }
+
+        .vm-formatted-content .vm-marker-bullet {
+            min-width: 0.85rem;
+            text-align: center;
+        }
+
+        .vm-formatted-content .vm-item-text {
+            flex: 1 1 0%;
+            min-width: 0;
+        }
+
+        @media (min-width: 768px) {
+            .vm-formatted-content {
+                line-height: 1.8;
+            }
+            .vm-formatted-content .vm-list-item {
+                gap: 0.55rem;
+                margin-bottom: 0.65rem;
+            }
+            .vm-formatted-content .vm-marker-num {
+                min-width: 1.7rem;
+            }
+        }
+
         /* Custom Styling Flatpickr Kalender Indonesia */
         .flatpickr-calendar {
             font-family: 'Plus Jakarta Sans', sans-serif !important;
@@ -1146,26 +1267,6 @@
     @stack('styles')
 </head>
 <body class="{{ request()->routeIs('wasbang.*') ? 'wasbang-scoped' : '' }}">
-
-    <!-- Bar Informasi Wilayah -->
-    <div class="top-bar d-none d-lg-block">
-        <div class="container-fluid px-lg-5 px-3">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <span><i class="bi bi-geo-alt-fill text-danger me-1"></i> Kabupaten Tanah Laut, Kalimantan Selatan</span>
-                    <span class="mx-2 text-muted">|</span>
-                    <a href="{{ route('portal.home') }}" class="text-white text-decoration-none small">
-                        <i class="bi bi-house-door me-1"></i> Portal Utama Bakesbangpol
-                    </a>
-                </div>
-                <div class="col-md-6 text-end">
-                    <a href="{{ route('wasbang.index') }}" class="fw-semibold text-warning text-decoration-none">
-                        <i class="bi bi-flag-fill me-1"></i> Layanan WASBANG
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Navigasi Utama -->
     <nav class="navbar {{ request()->routeIs('wasbang.*') ? 'navbar-expand-xl' : 'navbar-expand-md' }} navbar-parpol shadow-sm sticky-top">
@@ -1484,8 +1585,9 @@
                     <p class="text-secondary small mb-3" style="line-height: 1.7;">
                         Sistem informasi publik yang menyajikan data otentik legalitas surat keputusan kepengurusan, jajaran pengurus (Ketua, Sekretaris, Bendahara), alamat sekretariat, kontak Liaison Officer (LO), serta status kelengkapan dokumen (SK3P3) {{ $globalTotalParpol ?? 20 }} partai politik di Kabupaten Tanah Laut, Kalimantan Selatan.
                     </p>
-                    <div class="small text-muted">
-                        <i class="bi bi-shield-check text-success me-1"></i> Data Terdaftar Resmi Sesuai Rekapitulasi Parpol Tanah Laut 2026.
+                    <div class="small d-flex align-items-start gap-2" style="color: #cbd5e1;">
+                        <i class="bi bi-shield-check text-success flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                        <span>Data Terdaftar Resmi Sesuai Rekapitulasi Parpol Tanah Laut 2026.</span>
                     </div>
                 </div>
 
@@ -1503,17 +1605,19 @@
 
                 <div class="col-lg-4 col-md-6">
                     <h5>Wilayah Administrasi</h5>
-                    <p class="small text-secondary mb-2">
+                    <p class="small mb-3" style="color: #cbd5e1; line-height: 1.65;">
                         <strong class="text-white">Kabupaten Tanah Laut, Kalimantan Selatan</strong><br>
                         Pusat Pemerintahan: Kota Pelaihari 70814<br>
-                        Cakupan Sekretariat: Kel. Angsau, Sarang Halang, Karang Taruna, Pabahanan, Pelaihari, Desa Atu Atu, Desa Panggung & Kec. Batu Ampar.
+                        Cakupan Sekretariat: Kel. Angsau, Sarang Halang, Karang Taruna, Pabahanan, Pelaihari, Desa Atu Atu, Desa Panggung &amp; Kec. Batu Ampar.
                     </p>
-                    <p class="small text-secondary mb-1">
-                        <i class="bi bi-info-circle text-primary me-2"></i> Sumber Data: Lembar Rekapitulasi Partai Politik Kab. Tanah Laut 2026
-                    </p>
-                    <p class="small text-secondary">
-                        <i class="bi bi-check2-all text-success me-2"></i> Rekapitulasi Lengkap {{ $globalTotalParpol ?? 20 }} Partai Politik
-                    </p>
+                    <div class="small d-flex align-items-start gap-2 mb-2" style="color: #cbd5e1; line-height: 1.55;">
+                        <i class="bi bi-info-circle text-primary flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                        <span>Sumber Data: Lembar Rekapitulasi Partai Politik Kab. Tanah Laut 2026</span>
+                    </div>
+                    <div class="small d-flex align-items-start gap-2 mb-0" style="color: #cbd5e1; line-height: 1.55;">
+                        <i class="bi bi-check2-all text-success flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                        <span>Rekapitulasi Lengkap {{ $globalTotalParpol ?? 20 }} Partai Politik</span>
+                    </div>
                 </div>
             </div>
 
@@ -1603,6 +1707,103 @@
                     }
                 }
             };
+
+            // Format Rupiah Real-Time & Indikator Terbilang Singkat
+            function formatCompactRupiah(num) {
+                if (!num || isNaN(num) || num <= 0) return '';
+                const formatDec = function(val) {
+                    const rounded = Math.round(val * 100) / 100;
+                    return rounded.toString().replace('.', ',');
+                };
+                if (num >= 1000000000000) {
+                    return 'Rp ' + formatDec(num / 1000000000000) + ' Triliun';
+                }
+                if (num >= 1000000000) {
+                    return 'Rp ' + formatDec(num / 1000000000) + ' Miliar';
+                }
+                if (num >= 1000000) {
+                    return 'Rp ' + formatDec(num / 1000000) + ' Juta';
+                }
+                if (num >= 1000) {
+                    return 'Rp ' + formatDec(num / 1000) + ' Ribu';
+                }
+                return 'Rp ' + num.toLocaleString('id-ID');
+            }
+
+            function syncRupiahField(group, preserveCaret) {
+                const displayInput = group.querySelector('.rupiah-display-input');
+                const rawInput = group.querySelector('.rupiah-raw-input');
+                const badgeEl = group.querySelector('.rupiah-terbilang-badge');
+                if (!displayInput || !rawInput) return;
+
+                let digitsBeforeCaret = 0;
+                if (preserveCaret && document.activeElement === displayInput && displayInput.selectionStart !== null) {
+                    const rawBefore = displayInput.value.slice(0, displayInput.selectionStart);
+                    digitsBeforeCaret = rawBefore.replace(/\D/g, '').length;
+                }
+
+                const digits = displayInput.value.replace(/\D/g, '');
+                const numValue = digits ? parseInt(digits, 10) : 0;
+
+                rawInput.value = digits;
+                const formatted = digits ? numValue.toLocaleString('id-ID') : '';
+                displayInput.value = formatted;
+
+                if (preserveCaret && document.activeElement === displayInput && displayInput.setSelectionRange) {
+                    let pos = 0;
+                    let seenDigits = 0;
+                    while (pos < formatted.length && seenDigits < digitsBeforeCaret) {
+                        if (/\d/.test(formatted.charAt(pos))) {
+                            seenDigits++;
+                        }
+                        pos++;
+                    }
+                    displayInput.setSelectionRange(pos, pos);
+                }
+
+                if (badgeEl) {
+                    const compact = formatCompactRupiah(numValue);
+                    if (compact) {
+                        badgeEl.textContent = compact;
+                        badgeEl.style.display = 'inline-flex';
+                    } else {
+                        badgeEl.textContent = '';
+                        badgeEl.style.display = 'none';
+                    }
+                }
+            }
+
+            function initRupiahFields() {
+                document.querySelectorAll('.rupiah-field-group').forEach(function(group) {
+                    const displayInput = group.querySelector('.rupiah-display-input');
+                    if (!displayInput) return;
+
+                    if (!displayInput.dataset.rupiahBound) {
+                        displayInput.dataset.rupiahBound = 'true';
+                        displayInput.addEventListener('input', function() {
+                            syncRupiahField(group, true);
+                        });
+                        displayInput.addEventListener('blur', function() {
+                            syncRupiahField(group, false);
+                        });
+
+                        const form = displayInput.closest('form');
+                        if (form && !form.dataset.rupiahSubmitBound) {
+                            form.dataset.rupiahSubmitBound = 'true';
+                            form.addEventListener('submit', function() {
+                                form.querySelectorAll('.rupiah-field-group').forEach(function(g) {
+                                    syncRupiahField(g, false);
+                                });
+                            });
+                        }
+                    }
+
+                    syncRupiahField(group, false);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', initRupiahFields);
+            document.addEventListener('shown.bs.modal', initRupiahFields);
         })();
     </script>
     @stack('scripts')

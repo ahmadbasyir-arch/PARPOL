@@ -4,6 +4,64 @@
 
 @push('styles')
 <style>
+    .btn-aksi-edit,
+    .btn-aksi-hapus {
+        width: 38px;
+        height: 38px;
+        min-height: 38px !important;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-aksi-edit {
+        background-color: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+    }
+
+    .btn-aksi-edit:hover,
+    .btn-aksi-edit:focus-visible {
+        background-color: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-aksi-hapus {
+        background-color: #fff1f2;
+        color: #e11d48;
+        border: 1px solid #fecdd3;
+    }
+
+    .btn-aksi-hapus:hover,
+    .btn-aksi-hapus:focus-visible {
+        background-color: #e11d48;
+        color: #ffffff;
+        border-color: #e11d48;
+        box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-aksi-edit:focus-visible,
+    .btn-aksi-hapus:focus-visible {
+        outline: 2px solid #f59e0b;
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 767.98px) {
+        .btn-aksi-edit,
+        .btn-aksi-hapus {
+            width: 42px;
+            height: 42px;
+            min-height: 42px !important;
+        }
+    }
+
     @media (min-width: 992px) {
         .container-parpol-wide {
             max-width: min(96vw, 1520px) !important;
@@ -165,7 +223,7 @@
                                 </span>
                             </div>
                             @if (!empty($parpol->visi))
-                                <div class="fw-normal" style="white-space: pre-line; font-size: 1.1rem; line-height: 1.8; color: #0f172a; word-break: break-word;">{{ $parpol->visi }}</div>
+                                @include('parpol.partials.formatted-text', ['text' => $parpol->visi])
                             @else
                                 <div class="text-muted fst-italic py-3" style="font-size: 1rem;">
                                     <i class="bi bi-info-circle me-1"></i> Narasi visi belum diisi. Klik tombol "Edit Visi &amp; Misi" di atas untuk melengkapi.
@@ -189,7 +247,7 @@
                                 </span>
                             </div>
                             @if (!empty($parpol->misi))
-                                <div class="fw-normal" style="white-space: pre-line; font-size: 1.1rem; line-height: 1.8; color: #0f172a; word-break: break-word;">{{ $parpol->misi }}</div>
+                                @include('parpol.partials.formatted-text', ['text' => $parpol->misi])
                             @else
                                 <div class="text-muted fst-italic py-3" style="font-size: 1rem;">
                                     <i class="bi bi-info-circle me-1"></i> Narasi misi belum diisi. Klik tombol "Edit Visi &amp; Misi" di atas untuk melengkapi.
@@ -272,12 +330,12 @@
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <div class="btn-group btn-group-sm" role="group">
-                                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditDikpol{{ $keg->id }}" title="Edit Laporan Kegiatan">
-                                            <i class="bi bi-pencil-square"></i>
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-2" style="gap: 0.625rem;">
+                                        <button type="button" class="btn-aksi-edit" data-bs-toggle="modal" data-bs-target="#modalEditDikpol{{ $keg->id }}" title="Edit Laporan Kegiatan" aria-label="Edit Laporan Kegiatan {{ $keg->nama_kegiatan }}">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                         </button>
-                                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalHapusDikpol{{ $keg->id }}" title="Hapus Laporan Kegiatan">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="button" class="btn-aksi-hapus" data-bs-toggle="modal" data-bs-target="#modalHapusDikpol{{ $keg->id }}" title="Hapus Laporan Kegiatan" aria-label="Hapus Laporan Kegiatan {{ $keg->nama_kegiatan }}">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -361,11 +419,18 @@
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" placeholder="Contoh: 15000000" required value="{{ old('jumlah_biaya') }}">
+                            @php $oldTambahBiaya = old('jumlah_biaya'); @endphp
+                            <div class="rupiah-field-group">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldTambahBiaya !== null && $oldTambahBiaya !== '') ? number_format((int) $oldTambahBiaya, 0, ',', '.') : '' }}">
+                                </div>
+                                <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldTambahBiaya }}">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                </div>
                             </div>
-                            <small class="text-muted" style="font-size: 0.75rem;">Masukkan angka bulat tanpa titik (contoh: 15000000 untuk Rp 15.000.000)</small>
                         </div>
 
                         <div class="col-12">
@@ -449,9 +514,17 @@
 
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" required value="{{ old('jumlah_biaya', $keg->jumlah_biaya) }}">
+                                @php $editBiayaVal = old('jumlah_biaya', $keg->jumlah_biaya); @endphp
+                                <div class="rupiah-field-group">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editBiayaVal !== null && $editBiayaVal !== '') ? number_format((int) $editBiayaVal, 0, ',', '.') : '' }}">
+                                    </div>
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editBiayaVal !== null && $editBiayaVal !== '') ? (int) $editBiayaVal : '' }}">
+                                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                    </div>
                                 </div>
                             </div>
 
