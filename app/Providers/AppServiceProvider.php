@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Parpol;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +24,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $host = request()->getHost();
+        if (str_contains($host, 'pinggy.link') || str_contains($host, 'devtunnels.ms')) {
+            URL::forceScheme('https');
+        }
+
         Paginator::useBootstrapFive();
 
         View::composer('*', function ($view) {
