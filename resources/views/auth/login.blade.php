@@ -54,27 +54,28 @@
                         <form action="{{ route('login.post') }}" method="POST">
                             @csrf
 
-                            <!-- Email / Akun -->
+                            <!-- Email atau NIP -->
                             <div class="mb-3">
                                 <label for="email" class="form-label fw-semibold small text-secondary">
-                                    <i class="bi bi-envelope-at me-1 text-primary"></i> Alamat Email Akun Resmi
+                                    <i class="bi bi-person-vcard me-1 text-primary"></i> Email atau NIP Pegawai
                                 </label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-end-0 text-muted">
                                         <i class="bi bi-person-fill"></i>
                                     </span>
-                                    <input type="email" 
-                                           class="form-control border-start-0 ps-0 @error('email') is-invalid @enderror" 
-                                           id="email" 
-                                           name="email" 
-                                           value="{{ old('email') }}" 
-                                           placeholder="nama@tanahlautkab.go.id" 
-                                           required 
+                                    <input type="text"
+                                           autocomplete="username"
+                                           class="form-control border-start-0 ps-0 @error('email') is-invalid @enderror"
+                                           id="email"
+                                           name="email"
+                                           value="{{ old('email') }}"
+                                           placeholder="Masukkan Email resmi atau NIP Anda"
+                                           required
                                            autofocus
                                            style="min-height: 48px; font-size: 16px;">
                                 </div>
                                 <div class="form-text text-muted" style="font-size: 0.78rem;">
-                                    Gunakan email resmi partai atau email administrator Bakesbangpol.
+                                    Masuk menggunakan email resmi partai/instansi atau Nomor Induk Pegawai (NIP) Admin Poldagri.
                                 </div>
                             </div>
 

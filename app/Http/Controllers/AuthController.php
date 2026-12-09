@@ -8,6 +8,7 @@ use App\Models\PendidikanPolitik;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -27,26 +28,50 @@ class AuthController extends Controller
     }
 
     /**
-     * Proses otentikasi login
+     * Proses otentikasi login (mendukung Email atau NIP Pegawai)
      */
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|string|max:255',
             'password' => 'required|string',
         ], [
-            'email.required' => 'Email login wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
+            'email.required' => 'Email atau NIP wajib diisi.',
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        // Sanitasi email & password untuk mencegah kegagalan akibat spasi/kapitalisasi tidak sengaja
-        $credentials['email'] = strtolower(trim($credentials['email']));
-        $credentials['password'] = trim($credentials['password']);
-
+        // Sanitasi input login & password untuk mencegah kegagalan akibat spasi/kapitalisasi tidak sengaja
+        $identifier = trim($credentials['email']);
+        $password = trim($credentials['password']);
         $remember = $request->boolean('remember');
+        $authenticated = false;
 
-        if (Auth::attempt($credentials, $remember)) {
+        if (str_contains($identifier, '@')) {
+            if (filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+                $authenticated = Auth::attempt([
+                    'email' => strtolower($identifier),
+                    'password' => $password,
+                ], $remember);
+            }
+        } else {
+            $normalizedNip = preg_replace('/[\s-]+/', '', $identifier);
+            if ($normalizedNip !== '' && ctype_digit($normalizedNip)) {
+                $candidates = User::whereNotNull('nip')
+                    ->whereRaw("REPLACE(REPLACE(nip, ' ', ''), '-', '') = ?", [$normalizedNip])
+                    ->orderBy('id')
+                    ->get();
+
+                foreach ($candidates as $candidate) {
+                    if (Hash::check($password, $candidate->password)) {
+                        Auth::login($candidate, $remember);
+                        $authenticated = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if ($authenticated) {
             $request->session()->regenerate();
 
             $user = Auth::user();
@@ -69,7 +94,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Email atau kata sandi yang Anda masukkan tidak sesuai.',
+            'email' => 'Email/NIP atau kata sandi yang Anda masukkan tidak sesuai.',
         ])->onlyInput('email');
     }
 
@@ -95,6 +120,7 @@ class AuthController extends Controller
             $parpols = Parpol::with('pendidikanPolitik')->orderBy('nomor_urut')->get();
             $permohonans = Aspirasi::latest()->get();
             $totalSk3p3Ada = Parpol::where('sk3p3', 'Ada')->count();
+            $adminUsers = User::whereIn('role', ['admin', 'kaban', 'superadmin'])->orderBy('id')->get();
 
             return view('dashboard.admin', compact(
                 'user',
@@ -104,7 +130,8 @@ class AuthController extends Controller
                 'totalPeserta',
                 'parpols',
                 'permohonans',
-                'totalSk3p3Ada'
+                'totalSk3p3Ada',
+                'adminUsers'
             ));
         }
 
@@ -125,6 +152,173 @@ class AuthController extends Controller
             'totalBiaya',
             'totalPeserta'
         ));
+    }
+
+    /**
+     * Validasi format & keunikan NIP asli (mengabaikan spasi dan tanda hubung)
+     */
+    private function validateAndNormalizeNip(string $rawNip, ?int $ignoreUserId = null): ?string
+    {
+        $normalizedNip = preg_replace('/[\s-]+/', '', trim($rawNip));
+
+        if ($normalizedNip === '' || !ctype_digit($normalizedNip) || strlen($normalizedNip) < 8 || strlen($normalizedNip) > 25) {
+            return null;
+        }
+
+        $query = User::whereNotNull('nip')
+            ->whereRaw("REPLACE(REPLACE(nip, ' ', ''), '-', '') = ?", [$normalizedNip]);
+
+        if ($ignoreUserId !== null) {
+            $query->where('id', '!=', $ignoreUserId);
+        }
+
+        if ($query->exists()) {
+            return 'DUPLICATE';
+        }
+
+        return $normalizedNip;
+    }
+
+    /**
+     * Daftarkan akun Admin Poldagri / Bakesbangpol baru menggunakan NIP asli
+     */
+    public function storeAdmin(Request $request)
+    {
+        abort_unless(Auth::check() && Auth::user()->isAdmin(), 403);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'nip' => 'required|string|max:50',
+            'jabatan' => 'required|string|max:150',
+            'email' => 'nullable|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
+        ], [
+            'name.required' => 'Nama lengkap pegawai wajib diisi.',
+            'nip.required' => 'Nomor Induk Pegawai (NIP) wajib diisi.',
+            'jabatan.required' => 'Jabatan pegawai wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Alamat email tersebut sudah digunakan oleh akun lain.',
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.min' => 'Kata sandi minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+        ]);
+
+        $rawNip = trim($validated['nip']);
+        $nipResult = $this->validateAndNormalizeNip($rawNip);
+
+        if ($nipResult === null) {
+            return redirect()->to(route('dashboard') . '#tab-admin-users')
+                ->withErrors(['nip' => 'Format NIP tidak valid. Gunakan angka NIP asli (8-25 digit, boleh dengan atau tanpa spasi).'])
+                ->with('open_modal_admin', 'create')
+                ->withInput();
+        }
+
+        if ($nipResult === 'DUPLICATE') {
+            return redirect()->to(route('dashboard') . '#tab-admin-users')
+                ->withErrors(['nip' => "NIP {$rawNip} sudah terdaftar pada akun lain."])
+                ->with('open_modal_admin', 'create')
+                ->withInput();
+        }
+
+        $email = !empty($validated['email'])
+            ? strtolower(trim($validated['email']))
+            : null;
+
+        User::create([
+            'name' => trim($validated['name']),
+            'nip' => $rawNip,
+            'jabatan' => trim($validated['jabatan']),
+            'email' => $email,
+            'password' => Hash::make(trim($validated['password'])),
+            'role' => 'admin',
+            'parpol_id' => null,
+        ]);
+
+        return redirect()->to(route('dashboard') . '#tab-admin-users')
+            ->with('success', "Akun Admin baru atas nama {$validated['name']} (NIP: {$rawNip}) berhasil didaftarkan dan dapat langsung login menggunakan NIP tersebut.");
+    }
+
+    /**
+     * Perbarui data akun Admin (NIP, Nama, Jabatan, Email, dan Password opsional)
+     */
+    public function updateAdmin(Request $request, $id)
+    {
+        abort_unless(Auth::check() && Auth::user()->isAdmin(), 403);
+
+        $adminUser = User::whereIn('role', ['admin', 'kaban', 'superadmin'])->findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'nip' => 'required|string|max:50',
+            'jabatan' => 'required|string|max:150',
+            'email' => 'nullable|email|max:255|unique:users,email,' . $adminUser->id,
+            'password' => 'nullable|string|min:6|confirmed',
+        ], [
+            'name.required' => 'Nama lengkap pegawai wajib diisi.',
+            'nip.required' => 'Nomor Induk Pegawai (NIP) wajib diisi.',
+            'jabatan.required' => 'Jabatan pegawai wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Alamat email tersebut sudah digunakan oleh akun lain.',
+            'password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        $rawNip = trim($validated['nip']);
+        $nipResult = $this->validateAndNormalizeNip($rawNip, $adminUser->id);
+
+        if ($nipResult === null) {
+            return redirect()->to(route('dashboard') . '#tab-admin-users')
+                ->withErrors(['nip' => 'Format NIP tidak valid. Gunakan angka NIP asli (8-25 digit, boleh dengan atau tanpa spasi).'])
+                ->with('open_modal_admin', 'edit_' . $adminUser->id)
+                ->withInput();
+        }
+
+        if ($nipResult === 'DUPLICATE') {
+            return redirect()->to(route('dashboard') . '#tab-admin-users')
+                ->withErrors(['nip' => "NIP {$rawNip} sudah terdaftar pada akun lain."])
+                ->with('open_modal_admin', 'edit_' . $adminUser->id)
+                ->withInput();
+        }
+
+        $email = !empty($validated['email'])
+            ? strtolower(trim($validated['email']))
+            : null;
+
+        $updateData = [
+            'name' => trim($validated['name']),
+            'nip' => $rawNip,
+            'jabatan' => trim($validated['jabatan']),
+            'email' => $email,
+        ];
+
+        if (!empty($validated['password'])) {
+            $updateData['password'] = Hash::make(trim($validated['password']));
+        }
+
+        $adminUser->update($updateData);
+
+        return redirect()->to(route('dashboard') . '#tab-admin-users')
+            ->with('success', "Data akun Admin {$adminUser->name} (NIP: {$rawNip}) berhasil diperbarui.");
+    }
+
+    /**
+     * Hapus akun Admin lain
+     */
+    public function destroyAdmin($id)
+    {
+        abort_unless(Auth::check() && Auth::user()->isAdmin(), 403);
+
+        if ((int) $id === (int) Auth::id()) {
+            return redirect()->to(route('dashboard') . '#tab-admin-users')
+                ->withErrors(['admin_user' => 'Anda tidak dapat menghapus akun yang sedang digunakan untuk login.']);
+        }
+
+        $adminUser = User::whereIn('role', ['admin', 'kaban', 'superadmin'])->findOrFail($id);
+        $nama = $adminUser->name;
+        $adminUser->delete();
+
+        return redirect()->to(route('dashboard') . '#tab-admin-users')
+            ->with('success', "Akun Admin {$nama} berhasil dihapus.");
     }
 
     /**

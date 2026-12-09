@@ -1149,101 +1149,114 @@
 
     <!-- ================= SEBARAN WILAYAH SEKRETARIAT ================= -->
     <section class="py-5" id="sebaran">
-        <div class="container py-4">
-            <div class="text-center mb-5">
-                <span class="section-badge"><i class="bi bi-map me-1"></i> Pemetaan Kantor</span>
+        <div class="container py-3 py-md-4">
+            <div class="text-center mb-4 mb-md-5">
+                <span class="section-badge"><i class="bi bi-map me-1" aria-hidden="true"></i> Pemetaan Kantor</span>
                 <h2 class="section-title">Sebaran Kantor Sekretariat Partai Politik</h2>
                 <p class="section-subtitle">
                     Distribusi letak kantor DPC/DPD partai politik di wilayah Kabupaten Tanah Laut berdasarkan kelurahan dan kecamatan.
                 </p>
             </div>
 
+            @php
+                $sebaranPelaihari = [
+                    [
+                        'wilayah' => 'Kelurahan Angsau',
+                        'alamat' => 'Jl. Boejasin, Jl. KH Mansyur, Jl. Ks Tubun, Jl. Almanar, Puri Anggoro, Jl. Al Jihad Manunggal',
+                        'jumlah' => '7 Parpol',
+                        'partai' => 'PKB, Gerindra, Golkar, NasDem, Demokrat, PSI, Ummat',
+                    ],
+                    [
+                        'wilayah' => 'Kelurahan Pelaihari',
+                        'alamat' => 'Jl. Majakeling No.10, Jl. Norsehat, Jl. Gembira No.29',
+                        'jumlah' => '3 Parpol',
+                        'partai' => 'PBB, Gema Bangsa, Garuda',
+                    ],
+                    [
+                        'wilayah' => 'Kelurahan Sarang Halang',
+                        'alamat' => 'Jl. A. Yani, Jl. A. Syairani',
+                        'jumlah' => '3 Parpol',
+                        'partai' => 'Gelora, PKS, Hanura',
+                    ],
+                    [
+                        'wilayah' => 'Kelurahan Karang Taruna',
+                        'alamat' => 'Jl. Raya Takisung, Komp. Permata Jingga, Komp. Perumahan SATP',
+                        'jumlah' => '3 Parpol',
+                        'partai' => 'PAN, Perindo, PPP',
+                    ],
+                    [
+                        'wilayah' => 'Kelurahan Pabahanan',
+                        'alamat' => 'Jl. A. Yani Rt.04 Rw.02',
+                        'jumlah' => '1 Parpol',
+                        'partai' => 'PDI Perjuangan',
+                    ],
+                    [
+                        'wilayah' => 'Desa Atu Atu',
+                        'alamat' => 'Jl. Kolonel Soepirman Rt.03 Rw.01 No.86',
+                        'jumlah' => '1 Parpol',
+                        'partai' => 'PKN',
+                    ],
+                    [
+                        'wilayah' => 'Desa Panggung',
+                        'alamat' => 'Jl. Pondok Indah III Desa Panggung',
+                        'jumlah' => '1 Parpol',
+                        'partai' => 'Partai Buruh',
+                    ],
+                ];
+            @endphp
+
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="wilayah-box shadow-sm">
-                        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-                            <div>
-                                <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-geo-alt-fill text-primary me-2"></i>Kecamatan Pelaihari</h5>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+                            <div class="min-w-0">
+                                <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2"><i class="bi bi-geo-alt-fill text-primary flex-shrink-0" aria-hidden="true"></i><span>Kecamatan Pelaihari</span></h5>
                                 <span class="small text-muted">Ibu Kota Kabupaten Tanah Laut</span>
                             </div>
-                            <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">{{ $totalPelaihari }} Partai</span>
+                            <span class="badge bg-primary px-3 py-2 rounded-pill flex-shrink-0" style="font-size: 0.85rem;">{{ $totalPelaihari }} Partai</span>
                         </div>
                         <ul class="list-group list-group-flush small">
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Kelurahan Angsau</strong>
-                                    <div class="text-muted">Jl. Boejasin, Jl. KH Mansyur, Jl. Ks Tubun, Jl. Almanar, Puri Anggoro, Jl. Al Jihad Manunggal</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">7 Parpol (PKB, Gerindra, Golkar, NasDem, Demokrat, PSI, Ummat)</span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Kelurahan Pelaihari</strong>
-                                    <div class="text-muted">Jl. Majakeling No.10, Jl. Norsehat, Jl. Gembira No.29</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">3 Parpol (PBB, Gema Bangsa, Garuda)</span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Kelurahan Sarang Halang</strong>
-                                    <div class="text-muted">Jl. A. Yani, Jl. A. Syairani</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">3 Parpol (Gelora, PKS, Hanura)</span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Kelurahan Karang Taruna</strong>
-                                    <div class="text-muted">Jl. Raya Takisung, Komp. Permata Jingga, Komp. Perumahan SATP</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">3 Parpol (PAN, Perindo, PPP)</span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Kelurahan Pabahanan</strong>
-                                    <div class="text-muted">Jl. A. Yani Rt.04 Rw.02</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">1 Parpol (PDI Perjuangan)</span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Desa Atu Atu</strong>
-                                    <div class="text-muted">Jl. Kolonel Soepirman Rt.03 Rw.01 No.86</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">1 Parpol (PKN)</span>
-                            </li>
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Desa Panggung</strong>
-                                    <div class="text-muted">Jl. Pondok Indah III Desa Panggung</div>
-                                </div>
-                                <span class="badge bg-secondary rounded-pill">1 Parpol (Partai Buruh)</span>
-                            </li>
+                            @foreach ($sebaranPelaihari as $row)
+                                <li class="list-group-item px-0 py-3">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                        <strong class="text-dark">{{ $row['wilayah'] }}</strong>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill px-2.5 py-1 flex-shrink-0" style="font-size: 0.72rem;">{{ $row['jumlah'] }}</span>
+                                    </div>
+                                    <div class="text-muted mb-2" style="line-height: 1.5; overflow-wrap: anywhere;">{{ $row['alamat'] }}</div>
+                                    <div class="d-inline-block rounded-2 px-2.5 py-1 bg-light border text-secondary fw-medium" style="font-size: 0.76rem; line-height: 1.45; white-space: normal; max-width: 100%; overflow-wrap: anywhere;">
+                                        {{ $row['partai'] }}
+                                    </div>
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
                     <div class="wilayah-box shadow-sm">
-                        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-                            <div>
-                                <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Kecamatan Batu Ampar</h5>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+                            <div class="min-w-0">
+                                <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2"><i class="bi bi-geo-alt-fill text-danger flex-shrink-0" aria-hidden="true"></i><span>Kecamatan Batu Ampar</span></h5>
                                 <span class="small text-muted">Wilayah Luar Ibu Kota</span>
                             </div>
-                            <span class="badge bg-danger fs-6 px-3 py-2 rounded-pill">1 Partai</span>
+                            <span class="badge bg-danger px-3 py-2 rounded-pill flex-shrink-0" style="font-size: 0.85rem;">{{ $totalBatuAmpar }} Partai</span>
                         </div>
                         <ul class="list-group list-group-flush small">
-                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                                <div>
-                                    <strong>Desa Damit Hulu</strong>
-                                    <div class="text-muted">Jl. Damit Hulu RT. 05 Desa Damit Hulu</div>
+                            <li class="list-group-item px-0 py-3">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                    <strong class="text-dark">Desa Damit Hulu</strong>
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle rounded-pill px-2.5 py-1 flex-shrink-0" style="font-size: 0.72rem;">1 Parpol</span>
                                 </div>
-                                <span class="badge bg-danger rounded-pill">1 Parpol (Partai Gerakan Rakyat)</span>
+                                <div class="text-muted mb-2" style="line-height: 1.5; overflow-wrap: anywhere;">Jl. Damit Hulu RT. 05 Desa Damit Hulu</div>
+                                <div class="d-inline-block rounded-2 px-2.5 py-1 bg-light border text-secondary fw-medium" style="font-size: 0.76rem; line-height: 1.45; white-space: normal; max-width: 100%; overflow-wrap: anywhere;">
+                                    Partai Gerakan Rakyat
+                                </div>
                             </li>
                         </ul>
 
                         <div class="p-3 bg-light rounded-3 mt-4 border">
-                            <h6 class="fw-bold text-dark mb-1"><i class="bi bi-info-circle-fill text-info me-1"></i> Catatan Keterbukaan Publik</h6>
-                            <p class="small text-secondary mb-0">
+                            <h6 class="fw-bold text-dark mb-1"><i class="bi bi-info-circle-fill text-info me-1" aria-hidden="true"></i> Catatan Keterbukaan Publik</h6>
+                            <p class="small text-secondary mb-0" style="line-height: 1.55;">
                                 Seluruh alamat sekretariat di atas tercatat resmi pada dokumen pendataan partai politik Kabupaten Tanah Laut Tahun 2026 dan dapat dikunjungi untuk urusan koordinasi atau kepemiluan.
                             </p>
                         </div>

@@ -100,9 +100,16 @@
                         <div class="flex-grow-1 min-w-0 w-100 text-center text-md-start">
                             <span class="badge bg-warning text-dark text-uppercase px-3 py-1.5 mb-2 fw-bold text-wrap lh-base d-inline-block" style="font-size: 0.75rem; white-space: normal;">Nomor Urut {{ sprintf('%02d', $parpol->nomor_urut) }} &bull; Pengurus DPC/DPD</span>
                             <h3 class="fw-bold mb-1 fs-4 fs-md-3 text-break text-center text-md-start text-white">{{ $parpol->nama_partai }} ({{ $parpol->akronim }})</h3>
-                            <p class="text-white-50 mb-0 small text-break text-center text-md-start">
-                                <i class="bi bi-geo-alt me-1"></i> {{ $parpol->alamat }}, Kec. {{ $parpol->kecamatan }} &bull; Akun: <strong>{{ $user->email }}</strong>
-                            </p>
+                            <div class="d-flex flex-column gap-1 text-white-50 small text-center text-md-start">
+                                <div class="d-flex align-items-start justify-content-center justify-content-md-start gap-2">
+                                    <i class="bi bi-geo-alt flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                                    <span class="text-break">{{ $parpol->alamat }}, Kec. {{ $parpol->kecamatan }}</span>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+                                    <i class="bi bi-envelope flex-shrink-0" aria-hidden="true"></i>
+                                    <span class="text-break">Akun: <strong class="text-white">{{ $user->email }}</strong></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <!-- Tombol Aksi Simetris di Mobile, Kanan di Desktop -->
@@ -306,7 +313,10 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <i class="bi bi-geo-alt text-danger me-1"></i> {{ $keg->tempat_pelaksanaan ?? 'Kabupaten Tanah Laut' }}
+                                    <div class="d-flex align-items-start gap-2">
+                                        <i class="bi bi-geo-alt text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                                        <span>{{ $keg->tempat_pelaksanaan ?? 'Kabupaten Tanah Laut' }}</span>
+                                    </div>
                                 </td>
                                 <td style="min-width: 155px;">
                                     <div class="text-nowrap whitespace-nowrap d-inline-flex inline-flex align-items-center gap-1.5" style="white-space: nowrap; gap: 0.375rem;">
