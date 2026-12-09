@@ -108,6 +108,12 @@
                     Anda berada dalam <strong>Ruang Kerja Pimpinan Bidang</strong>. Halaman ini khusus disediakan bagi Anda untuk meninjau hasil dokumentasi foto kegiatan yang telah diarsipkan oleh staf pelaksana lapangan, memverifikasi kelengkapan bukti fisik, serta mengesahkan dan mencetak lembar Berita Acara resmi kedinasan.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
+                    <a href="#persiapan-berangkat" class="btn btn-success px-3 py-2 fw-bold rounded-3 shadow-sm">
+                        <i class="bi bi-envelope-paper-fill me-1"></i> Tinjau SPPD &amp; Surat Sekolah
+                        @if(($persiapanPendingCount ?? 0) > 0)
+                            <span class="badge bg-warning text-dark ms-1">{{ $persiapanPendingCount }}</span>
+                        @endif
+                    </a>
                     <a href="{{ route('wasbang.cetak') }}" target="_blank" class="btn btn-warning px-4 py-2 fw-bold text-dark rounded-3 shadow-sm">
                         <i class="bi bi-printer-fill me-1"></i> Cetak Rekapitulasi Dinas (A4)
                     </a>
@@ -161,6 +167,14 @@
                         <span class="small text-muted">{{ session('wasbang_success') }}</span>
                     </div>
                 </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if(session('wasbang_error'))
+            <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm p-4 mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-4 text-danger me-2"></i>
+                {{ session('wasbang_error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
@@ -254,6 +268,8 @@
                 </div>
             </div>
         </div>
+
+        @include('wasbang.partials.persiapan-section')
 
         <!-- Tabel Verifikasi dan Lembar Pengesahan Berita Acara -->
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">

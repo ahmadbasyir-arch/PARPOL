@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\WasbangIzinUnduh;
 use App\Models\WasbangKegiatan;
+use App\Models\WasbangSuratPersiapan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -159,6 +160,16 @@ class WasbangController extends Controller
         $daftarIzin = WasbangIzinUnduh::with(['kegiatan', 'approver'])->latest()->get();
         $pendingIzinCount = WasbangIzinUnduh::where('status', 'pending')->count();
 
+        // Data Persiapan Pra-Keberangkatan (SPPD & Surat Pemberitahuan ke Sekolah)
+        $daftarPersiapan = WasbangSuratPersiapan::with(['kegiatan', 'approver', 'creator'])
+            ->orderBy('tanggal_berangkat', 'desc')
+            ->latest()
+            ->get();
+        $persiapanPendingCount = WasbangSuratPersiapan::where('status_persiapan', 'persiapan')->count();
+        $persiapanSiapCount = WasbangSuratPersiapan::where('status_persiapan', 'siap_berangkat')->count();
+        $nextNomorSppd = WasbangSuratPersiapan::generateNomorSppd();
+        $nextNomorPemberitahuan = WasbangSuratPersiapan::generateNomorPemberitahuan();
+
         $viewData = compact(
             'kegiatans',
             'totalKegiatan',
@@ -168,7 +179,12 @@ class WasbangController extends Controller
             'totalBerlangsung',
             'kategoriList',
             'daftarIzin',
-            'pendingIzinCount'
+            'pendingIzinCount',
+            'daftarPersiapan',
+            'persiapanPendingCount',
+            'persiapanSiapCount',
+            'nextNomorSppd',
+            'nextNomorPemberitahuan'
         );
 
         // Jika diminta tampilan publik atau pengguna belum login (Free User / Tamu / Peserta)
@@ -718,5 +734,253 @@ class WasbangController extends Controller
 
         return redirect()->route('wasbang.index', ['#arsip-kegiatan'])
             ->with('wasbang_success', 'Dokumentasi kegiatan "' . $nama . '" berhasil dihapus dari arsip.');
+    }
+
+    /**
+     * =========================================================================
+     * ADMINISTRASI PRA-KEBERANGKATAN (SPPD & SURAT PEMBERITAHUAN KE SEKOLAH)
+     * Khusus persiapan sebelum tim Bakesbangpol berangkat ke sekolah/lapangan
+     * =========================================================================
+     */
+    public function storePersiapan(Request $request)
+    {
+        if (!Auth::check() || !Auth::user()->isWasbang()) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Akses ditolak. Fitur pembuatan SPPD & Surat Pemberitahuan hanya untuk Tim Internal Bidang Wasbang.');
+        }
+
+        $validated = $request->validate([
+            'wasbang_kegiatan_id' => 'nullable|exists:wasbang_kegiatans,id',
+            'jenis_kegiatan' => 'required|string|max:255',
+            'nomor_sppd' => 'required|string|max:120',
+            'nomor_surat_pemberitahuan' => 'required|string|max:120',
+            'tanggal_surat' => 'required|date',
+            'tanggal_berangkat' => 'required|date',
+            'tanggal_kembali' => 'required|date|after_or_equal:tanggal_berangkat',
+            'waktu_kunjungan' => 'nullable|string|max:80',
+            'sekolah_tujuan' => 'required|string|max:255',
+            'alamat_tujuan' => 'nullable|string|max:255',
+            'kepada_yth' => 'nullable|string|max:255',
+            'maksud_perjalanan' => 'required|string|max:3000',
+            'petugas_berangkat' => 'required|string|max:3000',
+            'pejabat_pemberi_perintah' => 'nullable|string|max:255',
+            'alat_angkut' => 'nullable|string|max:150',
+            'tempat_berangkat' => 'nullable|string|max:255',
+            'mata_anggaran' => 'nullable|string|max:255',
+            'perkiraan_peserta' => 'nullable|string|max:255',
+            'catatan_persiapan' => 'nullable|string|max:3000',
+            'file_sppd' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
+            'file_surat_pemberitahuan' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
+        ], [
+            'nomor_sppd.required' => 'Nomor SPPD wajib diisi.',
+            'nomor_surat_pemberitahuan.required' => 'Nomor Surat Pemberitahuan ke sekolah wajib diisi.',
+            'tanggal_berangkat.required' => 'Tanggal berangkat wajib diisi.',
+            'tanggal_kembali.after_or_equal' => 'Tanggal kembali tidak boleh lebih awal dari tanggal berangkat.',
+            'sekolah_tujuan.required' => 'Nama sekolah atau instansi tujuan wajib diisi.',
+            'maksud_perjalanan.required' => 'Maksud perjalanan dinas wajib diisi.',
+            'petugas_berangkat.required' => 'Daftar petugas yang berangkat wajib diisi.',
+        ]);
+
+        $validated['kepada_yth'] = !empty($validated['kepada_yth']) ? $validated['kepada_yth'] : ('Kepala ' . $validated['sekolah_tujuan']);
+        $validated['pejabat_pemberi_perintah'] = !empty($validated['pejabat_pemberi_perintah']) ? $validated['pejabat_pemberi_perintah'] : 'Kepala Badan Kesatuan Bangsa dan Politik Kabupaten Tanah Laut';
+        $validated['alat_angkut'] = !empty($validated['alat_angkut']) ? $validated['alat_angkut'] : 'Kendaraan Dinas Roda Empat';
+        $validated['tempat_berangkat'] = !empty($validated['tempat_berangkat']) ? $validated['tempat_berangkat'] : 'Kantor Bakesbangpol Kab. Tanah Laut (Pelaihari)';
+        $validated['mata_anggaran'] = !empty($validated['mata_anggaran']) ? $validated['mata_anggaran'] : ('DPA Bakesbangpol Kab. Tanah Laut Tahun Anggaran ' . date('Y'));
+        $validated['created_by'] = Auth::id();
+        $validated['status_persiapan'] = (Auth::user()->isKabidWasbang() || Auth::user()->isKaban() || Auth::user()->isAdmin())
+            ? 'siap_berangkat'
+            : 'persiapan';
+
+        if ($validated['status_persiapan'] === 'siap_berangkat') {
+            $validated['disetujui_oleh'] = Auth::id();
+            $validated['disetujui_at'] = Carbon::now();
+        }
+
+        $destPath = public_path('uploads/wasbang/persiapan');
+        if (!File::exists($destPath)) {
+            File::makeDirectory($destPath, 0755, true);
+        }
+
+        if ($request->hasFile('file_sppd')) {
+            $f = $request->file('file_sppd');
+            $name = 'sppd_' . time() . '_' . Str::slug(substr($validated['sekolah_tujuan'], 0, 25)) . '.' . $f->getClientOriginalExtension();
+            $f->move($destPath, $name);
+            $validated['file_sppd'] = 'uploads/wasbang/persiapan/' . $name;
+        }
+
+        if ($request->hasFile('file_surat_pemberitahuan')) {
+            $f = $request->file('file_surat_pemberitahuan');
+            $name = 'pemberitahuan_' . time() . '_' . Str::slug(substr($validated['sekolah_tujuan'], 0, 25)) . '.' . $f->getClientOriginalExtension();
+            $f->move($destPath, $name);
+            $validated['file_surat_pemberitahuan'] = 'uploads/wasbang/persiapan/' . $name;
+        }
+
+        WasbangSuratPersiapan::create($validated);
+
+        return redirect()->route('wasbang.index', ['#persiapan-berangkat'])
+            ->with('wasbang_success', 'Administrasi pra-keberangkatan (SPPD & Surat Pemberitahuan ke ' . $validated['sekolah_tujuan'] . ') berhasil disimpan dan siap dicetak.');
+    }
+
+    public function updatePersiapan(Request $request, $id)
+    {
+        if (!Auth::check() || !Auth::user()->isWasbang()) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Akses ditolak.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::findOrFail($id);
+
+        $validated = $request->validate([
+            'wasbang_kegiatan_id' => 'nullable|exists:wasbang_kegiatans,id',
+            'jenis_kegiatan' => 'required|string|max:255',
+            'nomor_sppd' => 'required|string|max:120',
+            'nomor_surat_pemberitahuan' => 'required|string|max:120',
+            'tanggal_surat' => 'required|date',
+            'tanggal_berangkat' => 'required|date',
+            'tanggal_kembali' => 'required|date|after_or_equal:tanggal_berangkat',
+            'waktu_kunjungan' => 'nullable|string|max:80',
+            'sekolah_tujuan' => 'required|string|max:255',
+            'alamat_tujuan' => 'nullable|string|max:255',
+            'kepada_yth' => 'nullable|string|max:255',
+            'maksud_perjalanan' => 'required|string|max:3000',
+            'petugas_berangkat' => 'required|string|max:3000',
+            'alat_angkut' => 'nullable|string|max:150',
+            'mata_anggaran' => 'nullable|string|max:255',
+            'perkiraan_peserta' => 'nullable|string|max:255',
+            'catatan_persiapan' => 'nullable|string|max:3000',
+            'file_sppd' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
+            'file_surat_pemberitahuan' => 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:10240',
+        ]);
+
+        $destPath = public_path('uploads/wasbang/persiapan');
+        if (!File::exists($destPath)) {
+            File::makeDirectory($destPath, 0755, true);
+        }
+
+        if ($request->hasFile('file_sppd')) {
+            if ($persiapan->file_sppd && File::exists(public_path($persiapan->file_sppd))) {
+                File::delete(public_path($persiapan->file_sppd));
+            }
+            $f = $request->file('file_sppd');
+            $name = 'sppd_' . time() . '_' . Str::slug(substr($validated['sekolah_tujuan'], 0, 25)) . '.' . $f->getClientOriginalExtension();
+            $f->move($destPath, $name);
+            $validated['file_sppd'] = 'uploads/wasbang/persiapan/' . $name;
+        }
+
+        if ($request->hasFile('file_surat_pemberitahuan')) {
+            if ($persiapan->file_surat_pemberitahuan && File::exists(public_path($persiapan->file_surat_pemberitahuan))) {
+                File::delete(public_path($persiapan->file_surat_pemberitahuan));
+            }
+            $f = $request->file('file_surat_pemberitahuan');
+            $name = 'pemberitahuan_' . time() . '_' . Str::slug(substr($validated['sekolah_tujuan'], 0, 25)) . '.' . $f->getClientOriginalExtension();
+            $f->move($destPath, $name);
+            $validated['file_surat_pemberitahuan'] = 'uploads/wasbang/persiapan/' . $name;
+        }
+
+        $persiapan->update($validated);
+
+        return redirect()->route('wasbang.index', ['#persiapan-berangkat'])
+            ->with('wasbang_success', 'Data SPPD & Surat Pemberitahuan ke "' . $persiapan->sekolah_tujuan . '" berhasil diperbarui.');
+    }
+
+    public function setujuiPersiapan($id)
+    {
+        if (!Auth::check() || (!Auth::user()->isKabidWasbang() && !Auth::user()->isKaban() && !Auth::user()->isAdmin())) {
+            return redirect()->back()
+                ->with('wasbang_error', 'Akses ditolak. Persetujuan kesiapan berangkat SPPD hanya dapat disahkan oleh Kepala Bidang Wasbang atau Kepala Badan.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::findOrFail($id);
+        $persiapan->update([
+            'status_persiapan' => 'siap_berangkat',
+            'disetujui_oleh' => Auth::id(),
+            'disetujui_at' => Carbon::now(),
+        ]);
+
+        return redirect()->route('wasbang.index', ['#persiapan-berangkat'])
+            ->with('wasbang_success', 'Persiapan keberangkatan (SPPD & Surat Pemberitahuan ke ' . $persiapan->sekolah_tujuan . ') telah DISAHKAN dan berstatus SIAP BERANGKAT.');
+    }
+
+    public function selesaiPersiapan($id)
+    {
+        if (!Auth::check() || !Auth::user()->isWasbang()) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Akses ditolak.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::findOrFail($id);
+        $persiapan->update([
+            'status_persiapan' => 'selesai',
+        ]);
+
+        return redirect()->route('wasbang.index', ['#persiapan-berangkat'])
+            ->with('wasbang_success', 'Kunjungan dinas luar ke "' . $persiapan->sekolah_tujuan . '" telah ditandai SELESAI DILAKSANAKAN.');
+    }
+
+    public function destroyPersiapan($id)
+    {
+        if (!Auth::check() || (!Auth::user()->isStafWasbang() && !Auth::user()->isAdmin())) {
+            return redirect()->back()
+                ->with('wasbang_error', 'Akses ditolak.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::findOrFail($id);
+        if ($persiapan->file_sppd && File::exists(public_path($persiapan->file_sppd))) {
+            File::delete(public_path($persiapan->file_sppd));
+        }
+        if ($persiapan->file_surat_pemberitahuan && File::exists(public_path($persiapan->file_surat_pemberitahuan))) {
+            File::delete(public_path($persiapan->file_surat_pemberitahuan));
+        }
+
+        $tujuan = $persiapan->sekolah_tujuan;
+        $persiapan->delete();
+
+        return redirect()->route('wasbang.index', ['#persiapan-berangkat'])
+            ->with('wasbang_success', 'Data persiapan SPPD & Surat Pemberitahuan ke "' . $tujuan . '" berhasil dihapus.');
+    }
+
+    public function cetakSppd($id)
+    {
+        if (!Auth::check() || !Auth::user()->isWasbang()) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Silakan masuk dengan akun resmi Wasbang untuk mencetak SPPD.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::with(['approver', 'creator', 'kegiatan'])->findOrFail($id);
+        return view('wasbang.cetak-sppd', compact('persiapan'));
+    }
+
+    public function cetakPemberitahuan($id)
+    {
+        if (!Auth::check() || !Auth::user()->isWasbang()) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Silakan masuk dengan akun resmi Wasbang untuk mencetak Surat Pemberitahuan.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::with(['approver', 'creator', 'kegiatan'])->findOrFail($id);
+        return view('wasbang.cetak-pemberitahuan', compact('persiapan'));
+    }
+
+    public function downloadPersiapan($id, $jenis)
+    {
+        if (!Auth::check() || !Auth::user()->isWasbang()) {
+            return redirect()->route('wasbang.login')
+                ->with('wasbang_error', 'Berkas SPPD & Surat Pemberitahuan bersifat internal kedinasan Bakesbangpol.');
+        }
+
+        $persiapan = WasbangSuratPersiapan::findOrFail($id);
+        $slug = Str::slug($persiapan->sekolah_tujuan);
+
+        if ($jenis === 'sppd' && $persiapan->file_sppd && File::exists(public_path($persiapan->file_sppd))) {
+            $ext = pathinfo($persiapan->file_sppd, PATHINFO_EXTENSION);
+            return response()->download(public_path($persiapan->file_sppd), "SPPD_{$slug}.{$ext}");
+        }
+
+        if ($jenis === 'pemberitahuan' && $persiapan->file_surat_pemberitahuan && File::exists(public_path($persiapan->file_surat_pemberitahuan))) {
+            $ext = pathinfo($persiapan->file_surat_pemberitahuan, PATHINFO_EXTENSION);
+            return response()->download(public_path($persiapan->file_surat_pemberitahuan), "Surat_Pemberitahuan_{$slug}.{$ext}");
+        }
+
+        return redirect()->back()->with('wasbang_error', 'Berkas scan belum diunggah. Gunakan tombol Cetak SPPD / Cetak Surat Pemberitahuan untuk mencetak format resmi otomatis.');
     }
 }

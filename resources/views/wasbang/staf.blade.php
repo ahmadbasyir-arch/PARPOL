@@ -92,6 +92,12 @@
                     Anda memiliki hak akses penuh untuk <strong>mengunggah dokumentasi album foto sepulang dari dinas luar</strong>, menulis kronologi rincian acara, mengunggah video kegiatan &amp; berkas LPJ, serta merawat atau menghapus arsip jika terjadi duplikasi data.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
+                    <a href="#persiapan-berangkat" class="btn btn-primary px-3 py-2 fw-bold rounded-3 shadow-sm position-relative">
+                        <i class="bi bi-envelope-paper-fill me-1"></i> SPPD &amp; Surat Sekolah
+                        @if(isset($persiapanPendingCount) && $persiapanPendingCount > 0)
+                            <span class="badge rounded-pill bg-warning text-dark ms-1">{{ $persiapanPendingCount }} Persiapan</span>
+                        @endif
+                    </a>
                     <a href="#tabel-izin-unduh" class="btn btn-warning px-3 py-2 fw-bold text-dark rounded-3 shadow-sm position-relative">
                         <i class="bi bi-shield-check me-1"></i> Validasi Izin Unduh
                         @if(isset($pendingIzinCount) && $pendingIzinCount > 0)
@@ -168,6 +174,20 @@
             </div>
         @endif
 
+        @if($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm p-4 mb-4" role="alert">
+                <h6 class="fw-bold mb-1"><i class="bi bi-exclamation-circle-fill me-1"></i> Periksa Kembali Isian Formulir:</h6>
+                <ul class="mb-0 small">
+                    @foreach($errors->all() as $err)
+                        <li>{{ $err }}</li>
+                    @endforeach
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @include('wasbang.partials.persiapan-section')
+
         <!-- Formulir Cepat Unggah Dokumentasi Sepulang Dinas Luar -->
         <div class="card card-form-staf mb-5" id="form-pengarsipan">
             <div class="form-header-staf d-flex align-items-center justify-content-between flex-wrap gap-2">
@@ -224,6 +244,7 @@
                             <select name="status" class="form-select rounded-3 @error('status') is-invalid @enderror" required>
                                 <option value="Selesai Dilaksanakan" {{ old('status') == 'Selesai Dilaksanakan' ? 'selected' : '' }}>Selesai Dilaksanakan</option>
                                 <option value="Sedang Dilaksanakan" {{ old('status') == 'Sedang Dilaksanakan' ? 'selected' : '' }}>Sedang Dilaksanakan</option>
+                                <option value="Persiapan / Pra-Keberangkatan" {{ old('status') == 'Persiapan / Pra-Keberangkatan' ? 'selected' : '' }}>Persiapan / Pra-Keberangkatan</option>
                             </select>
                         </div>
 
@@ -766,6 +787,7 @@
                             <select name="status" class="form-select rounded-3" required>
                                 <option value="Selesai Dilaksanakan" {{ old('status', $kegiatan->status) == 'Selesai Dilaksanakan' ? 'selected' : '' }}>Selesai Dilaksanakan</option>
                                 <option value="Sedang Dilaksanakan" {{ old('status', $kegiatan->status) == 'Sedang Dilaksanakan' ? 'selected' : '' }}>Sedang Dilaksanakan</option>
+                                <option value="Persiapan / Pra-Keberangkatan" {{ old('status', $kegiatan->status) == 'Persiapan / Pra-Keberangkatan' ? 'selected' : '' }}>Persiapan / Pra-Keberangkatan</option>
                             </select>
                         </div>
 

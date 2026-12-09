@@ -204,4 +204,12 @@ class WasbangKegiatan extends Model
     {
         return $this->hasMany(WasbangIzinUnduh::class, 'wasbang_kegiatan_id');
     }
+
+    /**
+     * Relasi ke berkas persiapan pra-keberangkatan (SPPD & Surat Pemberitahuan ke Sekolah)
+     */
+    public function suratPersiapans()
+    {
+        return $this->hasMany(WasbangSuratPersiapan::class, 'wasbang_kegiatan_id');
+    }
 }

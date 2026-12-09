@@ -101,6 +101,9 @@
                     Anda berada dalam <strong>Panel Supervisi Eksekutif Kepala Badan</strong>. Anda memiliki kewenangan pengawasan tertinggi terhadap seluruh realisasi program kegiatan Bidang Bina Ideologi, Wasbang dan Karakter Bangsa di Kabupaten Tanah Laut, serta pengesahan dokumen Rekapitulasi Berkas Dinas (<em>Mengetahui Kepala Badan</em>).
                 </p>
                 <div class="d-flex flex-wrap gap-2">
+                    <a href="#persiapan-berangkat" class="btn btn-success px-3 py-2 fw-bold rounded-3 shadow-sm">
+                        <i class="bi bi-envelope-paper-fill me-1"></i> Monitoring SPPD &amp; Surat Sekolah
+                    </a>
                     <a href="{{ route('wasbang.cetak') }}" target="_blank" class="btn btn-primary px-4 py-2 fw-bold rounded-3 shadow-sm">
                         <i class="bi bi-printer-fill me-1"></i> Cetak Rekapitulasi Eksekutif (Kaban &amp; Kabid)
                     </a>
@@ -139,6 +142,22 @@
 <!-- Konten Utama Dashboard Kepala Badan -->
 <section class="py-5 bg-light" style="min-height: 70vh;">
     <div class="container">
+
+        @if(session('wasbang_success'))
+            <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm p-4 mb-4" role="alert">
+                <i class="bi bi-check-circle-fill fs-4 text-success me-2"></i>
+                {{ session('wasbang_success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if(session('wasbang_error'))
+            <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm p-4 mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-4 text-danger me-2"></i>
+                {{ session('wasbang_error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         <!-- Indikator Kinerja Utama (IKU) Bidang Wasbang -->
         <div class="row g-3 mb-4">
@@ -199,6 +218,8 @@
                 </div>
             </div>
         </div>
+
+        @include('wasbang.partials.persiapan-section')
 
         <!-- Tabel Monitoring Program Kebangsaan Tingkat Kabupaten -->
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">

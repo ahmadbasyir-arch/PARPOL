@@ -47,6 +47,16 @@ Route::prefix('wasbang')->name('wasbang.')->group(function () {
     Route::post('/izin-unduh/cek', [WasbangController::class, 'cekStatusIzinUnduh'])->name('izin.cek');
     Route::post('/izin-unduh/{id}/setujui', [WasbangController::class, 'setujuiIzinUnduh'])->name('izin.setujui');
     Route::post('/izin-unduh/{id}/tolak', [WasbangController::class, 'tolakIzinUnduh'])->name('izin.tolak');
+
+    // Alur Pra-Keberangkatan Dinas Luar: SPPD & Surat Pemberitahuan ke Sekolah (Khusus Penjaringan Paskibraka / Wasbang)
+    Route::post('/persiapan', [WasbangController::class, 'storePersiapan'])->name('persiapan.store');
+    Route::put('/persiapan/{id}', [WasbangController::class, 'updatePersiapan'])->name('persiapan.update');
+    Route::post('/persiapan/{id}/setujui', [WasbangController::class, 'setujuiPersiapan'])->name('persiapan.setujui');
+    Route::post('/persiapan/{id}/selesai', [WasbangController::class, 'selesaiPersiapan'])->name('persiapan.selesai');
+    Route::delete('/persiapan/{id}', [WasbangController::class, 'destroyPersiapan'])->name('persiapan.destroy');
+    Route::get('/persiapan/{id}/cetak-sppd', [WasbangController::class, 'cetakSppd'])->name('persiapan.cetak_sppd');
+    Route::get('/persiapan/{id}/cetak-pemberitahuan', [WasbangController::class, 'cetakPemberitahuan'])->name('persiapan.cetak_pemberitahuan');
+    Route::get('/persiapan/{id}/download/{jenis}', [WasbangController::class, 'downloadPersiapan'])->name('persiapan.download');
 });
 
 /*
