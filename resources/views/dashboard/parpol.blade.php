@@ -2,27 +2,118 @@
 
 @section('title', 'Dashboard Pengurus ' . ($parpol->akronim ?? 'Partai') . ' - SIPARPOL')
 
+@push('styles')
+<style>
+    .btn-aksi-edit,
+    .btn-aksi-hapus {
+        width: 38px;
+        height: 38px;
+        min-height: 38px !important;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-aksi-edit {
+        background-color: #eff6ff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+    }
+
+    .btn-aksi-edit:hover,
+    .btn-aksi-edit:focus-visible {
+        background-color: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-aksi-hapus {
+        background-color: #fff1f2;
+        color: #e11d48;
+        border: 1px solid #fecdd3;
+    }
+
+    .btn-aksi-hapus:hover,
+    .btn-aksi-hapus:focus-visible {
+        background-color: #e11d48;
+        color: #ffffff;
+        border-color: #e11d48;
+        box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-aksi-edit:focus-visible,
+    .btn-aksi-hapus:focus-visible {
+        outline: 2px solid #f59e0b;
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 767.98px) {
+        .btn-aksi-edit,
+        .btn-aksi-hapus {
+            width: 42px;
+            height: 42px;
+            min-height: 42px !important;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .container-parpol-wide {
+            max-width: min(96vw, 1520px) !important;
+            width: 100% !important;
+        }
+        .table-responsive {
+            overflow-x: visible !important;
+        }
+        .table-responsive .table {
+            table-layout: auto !important;
+            width: 100% !important;
+        }
+        .table-responsive .table th,
+        .table-responsive .table td {
+            min-width: 0 !important;
+            padding: 10px 8px !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="py-3 py-md-4 bg-light" style="min-height: 85vh;">
-    <div class="container py-1 py-md-2">
+    <div class="container container-parpol-wide py-1 py-md-2">
 
         <!-- Welcome Banner Partai -->
         <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);">
             <div class="card-body p-3 p-sm-4 p-md-5 text-white">
-                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
-                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3 flex-grow-1 min-w-0">
-                        <div class="shadow-sm flex-shrink-0" style="width: 72px; height: 72px; background: #ffffff; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px;">
-                            <img src="{{ asset($parpol->logo) }}?v=16" alt="{{ $parpol->akronim }}" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px;">
+                <div class="d-flex flex-column flex-md-row align-items-center align-items-md-center justify-content-between gap-3 text-center text-md-start">
+                    <div class="d-flex flex-column flex-md-row align-items-center align-items-md-center gap-3 flex-grow-1 min-w-0 w-100">
+                        <!-- Kotak Logo Pas di Tengah (mx-auto di Mobile, mx-md-0 di Desktop) -->
+                        <div class="shadow-sm flex-shrink-0 mx-auto mx-md-0 mb-1 mb-md-0" style="width: 78px; height: 78px; background: #ffffff; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; aspect-ratio: 1/1;">
+                            <img src="{{ asset($parpol->logo) }}?v=16" alt="{{ $parpol->akronim }}" style="width: 100%; height: 100%; object-fit: contain; aspect-ratio: 1/1; border-radius: 10px;">
                         </div>
-                        <div class="flex-grow-1 min-w-0">
-                            <span class="badge bg-warning text-dark text-uppercase px-2.5 py-1 mb-2 fw-bold text-wrap text-start lh-base" style="font-size: 0.75rem; white-space: normal;">Nomor Urut {{ sprintf('%02d', $parpol->nomor_urut) }} &bull; Pengurus DPC/DPD</span>
-                            <h3 class="fw-bold mb-1 fs-4 fs-md-3 text-break">{{ $parpol->nama_partai }} ({{ $parpol->akronim }})</h3>
-                            <p class="text-white-50 mb-0 small text-break">
-                                <i class="bi bi-geo-alt me-1"></i> {{ $parpol->alamat }}, Kec. {{ $parpol->kecamatan }} &bull; Akun: <strong>{{ $user->email }}</strong>
-                            </p>
+                        <!-- Teks Identitas Rata Tengah di Mobile, Rata Kiri di Desktop -->
+                        <div class="flex-grow-1 min-w-0 w-100 text-center text-md-start">
+                            <span class="badge bg-warning text-dark text-uppercase px-3 py-1.5 mb-2 fw-bold text-wrap lh-base d-inline-block" style="font-size: 0.75rem; white-space: normal;">Nomor Urut {{ sprintf('%02d', $parpol->nomor_urut) }} &bull; Pengurus DPC/DPD</span>
+                            <h3 class="fw-bold mb-1 fs-4 fs-md-3 text-break text-center text-md-start text-white">{{ $parpol->nama_partai }} ({{ $parpol->akronim }})</h3>
+                            <div class="d-flex flex-column gap-1 text-white-50 small text-center text-md-start">
+                                <div class="d-flex align-items-start justify-content-center justify-content-md-start gap-2">
+                                    <i class="bi bi-geo-alt flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                                    <span class="text-break">{{ $parpol->alamat }}, Kec. {{ $parpol->kecamatan }}</span>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+                                    <i class="bi bi-envelope flex-shrink-0" aria-hidden="true"></i>
+                                    <span class="text-break">Akun: <strong class="text-white">{{ $user->email }}</strong></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-2 mt-2 mt-md-0 w-100 w-md-auto justify-content-start justify-content-md-end flex-shrink-0">
+                    <!-- Tombol Aksi Simetris di Mobile, Kanan di Desktop -->
+                    <div class="d-flex align-items-center justify-content-center justify-content-md-end gap-2 mt-2 mt-md-0 w-100 w-md-auto flex-shrink-0">
                         <a href="{{ route('parpol.home') }}" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 flex-fill flex-md-grow-0 text-center fw-semibold">
                             <i class="bi bi-eye me-1"></i> Portal Publik
                         </a>
@@ -139,7 +230,7 @@
                                 </span>
                             </div>
                             @if (!empty($parpol->visi))
-                                <div class="fw-normal" style="white-space: pre-line; font-size: 1.1rem; line-height: 1.8; color: #0f172a; word-break: break-word;">{{ $parpol->visi }}</div>
+                                @include('parpol.partials.formatted-text', ['text' => $parpol->visi])
                             @else
                                 <div class="text-muted fst-italic py-3" style="font-size: 1rem;">
                                     <i class="bi bi-info-circle me-1"></i> Narasi visi belum diisi. Klik tombol "Edit Visi &amp; Misi" di atas untuk melengkapi.
@@ -163,7 +254,7 @@
                                 </span>
                             </div>
                             @if (!empty($parpol->misi))
-                                <div class="fw-normal" style="white-space: pre-line; font-size: 1.1rem; line-height: 1.8; color: #0f172a; word-break: break-word;">{{ $parpol->misi }}</div>
+                                @include('parpol.partials.formatted-text', ['text' => $parpol->misi])
                             @else
                                 <div class="text-muted fst-italic py-3" style="font-size: 1rem;">
                                     <i class="bi bi-info-circle me-1"></i> Narasi misi belum diisi. Klik tombol "Edit Visi &amp; Misi" di atas untuk melengkapi.
@@ -200,12 +291,12 @@
                     <thead class="table-light small text-uppercase text-secondary">
                         <tr>
                             <th class="text-center" style="width: 50px;">No</th>
-                            <th>Nama Agenda Dikpol</th>
-                            <th>Tempat Pelaksanaan</th>
-                            <th>Tanggal</th>
-                            <th class="text-center">Peserta</th>
-                            <th class="text-end">Biaya Realisasi</th>
-                            <th class="text-center">Dokumentasi</th>
+                            <th style="min-width: 220px;">Nama Agenda Dikpol</th>
+                            <th style="min-width: 180px;">Tempat Pelaksanaan</th>
+                            <th style="min-width: 155px;">Tanggal</th>
+                            <th class="text-center" style="min-width: 100px;">Peserta</th>
+                            <th class="text-end" style="min-width: 130px;">Biaya Realisasi</th>
+                            <th class="text-center" style="min-width: 110px;">Dokumentasi</th>
                             <th class="text-center" style="width: 140px;">Aksi</th>
                         </tr>
                     </thead>
@@ -222,10 +313,16 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <i class="bi bi-geo-alt text-danger me-1"></i> {{ $keg->tempat_pelaksanaan ?? 'Kabupaten Tanah Laut' }}
+                                    <div class="d-flex align-items-start gap-2">
+                                        <i class="bi bi-geo-alt text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i>
+                                        <span>{{ $keg->tempat_pelaksanaan ?? 'Kabupaten Tanah Laut' }}</span>
+                                    </div>
                                 </td>
-                                <td>
-                                    <i class="bi bi-calendar-event text-primary me-1"></i> {{ $keg->tanggal_pelaksanaan }}
+                                <td style="min-width: 155px;">
+                                    <div class="text-nowrap whitespace-nowrap d-inline-flex inline-flex align-items-center gap-1.5" style="white-space: nowrap; gap: 0.375rem;">
+                                        <i class="bi bi-calendar-event text-primary flex-shrink-0"></i>
+                                        <span>{{ $keg->tanggal_pelaksanaan }}</span>
+                                    </div>
                                 </td>
                                 <td class="text-center">
                                     <span class="badge bg-secondary rounded-pill px-2 py-1">{{ $keg->peserta_jumlah }} Orang</span>
@@ -243,12 +340,12 @@
                                     @endif
                                 </td>
                                 <td class="text-center">
-                                    <div class="btn-group btn-group-sm" role="group">
-                                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditDikpol{{ $keg->id }}" title="Edit Laporan Kegiatan">
-                                            <i class="bi bi-pencil-square"></i>
+                                    <div class="d-inline-flex align-items-center justify-content-center gap-2" style="gap: 0.625rem;">
+                                        <button type="button" class="btn-aksi-edit" data-bs-toggle="modal" data-bs-target="#modalEditDikpol{{ $keg->id }}" title="Edit Laporan Kegiatan" aria-label="Edit Laporan Kegiatan {{ $keg->nama_kegiatan }}">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i>
                                         </button>
-                                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalHapusDikpol{{ $keg->id }}" title="Hapus Laporan Kegiatan">
-                                            <i class="bi bi-trash"></i>
+                                        <button type="button" class="btn-aksi-hapus" data-bs-toggle="modal" data-bs-target="#modalHapusDikpol{{ $keg->id }}" title="Hapus Laporan Kegiatan" aria-label="Hapus Laporan Kegiatan {{ $keg->nama_kegiatan }}">
+                                            <i class="bi bi-trash" aria-hidden="true"></i>
                                         </button>
                                     </div>
                                 </td>
@@ -332,11 +429,18 @@
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" placeholder="Contoh: 15000000" required value="{{ old('jumlah_biaya') }}">
+                            @php $oldTambahBiaya = old('jumlah_biaya'); @endphp
+                            <div class="rupiah-field-group">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldTambahBiaya !== null && $oldTambahBiaya !== '') ? number_format((int) $oldTambahBiaya, 0, ',', '.') : '' }}">
+                                </div>
+                                <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldTambahBiaya }}">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                </div>
                             </div>
-                            <small class="text-muted" style="font-size: 0.75rem;">Masukkan angka bulat tanpa titik (contoh: 15000000 untuk Rp 15.000.000)</small>
                         </div>
 
                         <div class="col-12">
@@ -420,9 +524,17 @@
 
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" required value="{{ old('jumlah_biaya', $keg->jumlah_biaya) }}">
+                                @php $editBiayaVal = old('jumlah_biaya', $keg->jumlah_biaya); @endphp
+                                <div class="rupiah-field-group">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editBiayaVal !== null && $editBiayaVal !== '') ? number_format((int) $editBiayaVal, 0, ',', '.') : '' }}">
+                                    </div>
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editBiayaVal !== null && $editBiayaVal !== '') ? (int) $editBiayaVal : '' }}">
+                                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                    </div>
                                 </div>
                             </div>
 

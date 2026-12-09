@@ -6,15 +6,20 @@
 <div class="py-4 py-md-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%); min-height: 85vh;">
     <div class="container py-2 py-md-4">
         <div class="row justify-content-center align-items-center">
-            <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
+            <div class="col-12 col-sm-10 col-md-9 col-lg-7 col-xl-6 mx-auto" style="max-width: 560px;">
                 
                 <!-- Card Utama Login -->
                 <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
                     
                     <!-- Header Card -->
                     <div class="card-header bg-dark text-white p-3 p-md-4 text-center border-0" style="background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);">
-                        <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-3 mb-2 mb-md-3 shadow p-2" style="width: 60px; height: 60px;">
-                            <img src="{{ asset('images/tanahlaut.png') }}" alt="Lambang Kabupaten Tanah Laut" style="width: 100%; height: 100%; object-fit: contain;">
+                        <div class="d-inline-flex align-items-center justify-content-center gap-2 gap-sm-3 mb-2 mb-md-3">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-3 shadow p-2 flex-shrink-0" style="width: 62px; height: 62px;">
+                                <img src="{{ asset('images/tanahlaut.png') }}" alt="Lambang Kabupaten Tanah Laut" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-3 shadow flex-shrink-0" style="width: 66px; height: 62px; padding: 6px;">
+                                <img src="{{ asset('images/bakesbangpol-tala.png') }}" alt="Logo Bakesbangpol Kabupaten Tanah Laut" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
                         </div>
                         <h4 class="fw-bold mb-1 fs-5 fs-md-4">Masuk ke SIPARPOL</h4>
                         <p class="text-white-50 small mb-0">
@@ -24,7 +29,7 @@
                     </div>
 
                     <!-- Body Card -->
-                    <div class="card-body p-3 p-sm-4 p-md-5 bg-white">
+                    <div class="card-body p-3 p-sm-4 p-md-4 px-md-5 bg-white">
 
                         <!-- Pesan Kesalahan Validasi -->
                         @if ($errors->any())
@@ -49,27 +54,28 @@
                         <form action="{{ route('login.post') }}" method="POST">
                             @csrf
 
-                            <!-- Email / Akun -->
+                            <!-- Email atau NIP -->
                             <div class="mb-3">
                                 <label for="email" class="form-label fw-semibold small text-secondary">
-                                    <i class="bi bi-envelope-at me-1 text-primary"></i> Alamat Email Akun Resmi
+                                    <i class="bi bi-person-vcard me-1 text-primary"></i> Email atau NIP Pegawai
                                 </label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-end-0 text-muted">
                                         <i class="bi bi-person-fill"></i>
                                     </span>
-                                    <input type="email" 
-                                           class="form-control border-start-0 ps-0 @error('email') is-invalid @enderror" 
-                                           id="email" 
-                                           name="email" 
-                                           value="{{ old('email') }}" 
-                                           placeholder="nama@tanahlautkab.go.id" 
-                                           required 
+                                    <input type="text"
+                                           autocomplete="username"
+                                           class="form-control border-start-0 ps-0 @error('email') is-invalid @enderror"
+                                           id="email"
+                                           name="email"
+                                           value="{{ old('email') }}"
+                                           placeholder="Masukkan Email resmi atau NIP Anda"
+                                           required
                                            autofocus
                                            style="min-height: 48px; font-size: 16px;">
                                 </div>
                                 <div class="form-text text-muted" style="font-size: 0.78rem;">
-                                    Gunakan email resmi partai atau email administrator Bakesbangpol.
+                                    Masuk menggunakan email resmi partai/instansi atau Nomor Induk Pegawai (NIP) Admin Poldagri.
                                 </div>
                             </div>
 
@@ -161,9 +167,9 @@
                                         </div>
                                     </div>
 
-                                    <!-- Dropdown 20 Partai Lainnya -->
+                                    <!-- Dropdown Partai Lainnya -->
                                     <div class="mt-2">
-                                        <label class="form-label text-muted small mb-1">Pilih Partai Lainnya (20 Parpol):</label>
+                                        <label class="form-label text-muted small mb-1">Pilih Partai Lainnya ({{ $parpols->count() }} Parpol):</label>
                                         <select class="form-select form-select-sm" onchange="if(this.value) fillLogin(this.value, 'password123')">
                                             <option value="">-- Pilih Partai Politik --</option>
                                             @foreach ($parpols as $p)

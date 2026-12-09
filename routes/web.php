@@ -83,4 +83,16 @@ Route::middleware(['auth'])->group(function () {
 
     // Pembaruan Visi & Misi oleh Pengurus Partai
     Route::put('/parpol/visi-misi', [ParpolController::class, 'updateVisiMisi'])->name('parpol.updateVisiMisi');
+
+    // Manajemen Legalitas & Kepengurusan Parpol oleh Admin Bakesbangpol
+    Route::post('/admin/parpol', [ParpolController::class, 'storeByAdmin'])->name('admin.parpol.store');
+    Route::put('/admin/parpol/{id}', [ParpolController::class, 'updateByAdmin'])->name('admin.parpol.update');
+    Route::delete('/admin/parpol/{id}', [ParpolController::class, 'destroyByAdmin'])->name('admin.parpol.destroy');
+    Route::patch('/admin/aspirasi/{id}/status', [ParpolController::class, 'updateStatusAspirasi'])->name('admin.aspirasi.status');
+    Route::delete('/admin/aspirasi/{id}', [ParpolController::class, 'destroyAspirasi'])->name('admin.aspirasi.destroy');
+
+    // Manajemen Akun Admin Bakesbangpol / Poldagri (Berbasis NIP)
+    Route::post('/admin/users', [AuthController::class, 'storeAdmin'])->name('admin.users.store');
+    Route::put('/admin/users/{id}', [AuthController::class, 'updateAdmin'])->name('admin.users.update');
+    Route::delete('/admin/users/{id}', [AuthController::class, 'destroyAdmin'])->name('admin.users.destroy');
 });

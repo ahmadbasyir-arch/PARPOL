@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Anggota;
 use App\Models\Aspirasi;
 use App\Models\Parpol;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class ParpolController extends Controller
 {
@@ -43,10 +46,15 @@ class ParpolController extends Controller
             $query->where('kecamatan', $request->kecamatan);
         }
 
-        // Pagination (default 10 partai per halaman, opsi 5 atau 10)
-        $perPage = (int) $request->input('per_page', 10);
-        if (!in_array($perPage, [5, 10, 20])) {
-            $perPage = 10;
+        // Pagination (default 9 partai per halaman agar pas dengan grid 3 kolom, opsi 6 | 9 | Semua)
+        $perPageInput = $request->input('per_page', 9);
+        if ($perPageInput === 'all' || (int) $perPageInput >= 20) {
+            $perPage = max(Parpol::count(), 20);
+        } else {
+            $perPage = (int) $perPageInput;
+            if (!in_array($perPage, [6, 9])) {
+                $perPage = 9;
+            }
         }
 
         $parpols = $query->orderBy('nomor_urut')->paginate($perPage)->withQueryString();
@@ -176,5 +184,197 @@ class ParpolController extends Controller
         ]);
 
         return back()->with('success', 'Visi & Misi resmi partai ' . $parpol->akronim . ' berhasil diperbarui dan disinkronkan ke portal publik!');
+    }
+
+    /**
+     * Pastikan hanya Administrator Bakesbangpol yang dapat mengelola data parpol.
+     */
+    private function authorizeAdminParpol(): void
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403, 'Akses ditolak: Hanya Administrator Bakesbangpol yang berhak mengelola data partai politik.');
+        }
+    }
+
+    /**
+     * Validasi field Partai Politik untuk form tambah maupun ubah oleh Admin Bakesbangpol.
+     */
+    private function validateAdminParpol(Request $request): array
+    {
+        $validated = $request->validate([
+            'nomor_urut' => 'required|integer|min:1|max:999',
+            'nama_partai' => 'required|string|max:255',
+            'akronim' => 'required|string|max:50',
+            'warna_primer' => 'nullable|string|max:20',
+            'logo' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp,svg|max:3072',
+            'ketua' => 'required|string|max:255',
+            'no_hp_ketua' => 'nullable|string|max:50',
+            'sekretaris' => 'required|string|max:255',
+            'bendahara' => 'required|string|max:255',
+            'no_sk' => 'required|string|max:255',
+            'tanggal_sk' => 'nullable|string|max:100',
+            'sk3p3' => 'required|string|in:Ada,Dalam Proses,Belum Ada',
+            'lo_nama' => 'nullable|string|max:255',
+            'lo_hp' => 'nullable|string|max:50',
+            'alamat' => 'nullable|string|max:500',
+            'kelurahan_desa' => 'nullable|string|max:150',
+            'kecamatan' => 'nullable|string|max:100',
+            'visi' => 'nullable|string|max:2000',
+            'misi' => 'nullable|string|max:3000',
+        ], [
+            'nomor_urut.required' => 'Nomor urut partai politik wajib diisi.',
+            'nama_partai.required' => 'Nama lengkap partai politik wajib diisi.',
+            'akronim.required' => 'Singkatan/akronim partai politik wajib diisi.',
+            'logo.mimes' => 'Format file logo harus JPG, PNG, GIF, WEBP, atau SVG.',
+            'logo.max' => 'Ukuran file logo maksimal 3 MB.',
+            'ketua.required' => 'Nama Ketua partai politik wajib diisi.',
+            'sekretaris.required' => 'Nama Sekretaris partai politik wajib diisi.',
+            'bendahara.required' => 'Nama Bendahara partai politik wajib diisi.',
+            'no_sk.required' => 'Nomor Surat Keputusan (SK) DPP wajib diisi.',
+            'sk3p3.required' => 'Status verifikasi kelengkapan SK3P3 wajib dipilih.',
+        ]);
+
+        unset($validated['logo']);
+        $validated['warna_primer'] = filled($validated['warna_primer'] ?? null) ? $validated['warna_primer'] : '#b91c1c';
+        $validated['lo_nama'] = filled($validated['lo_nama'] ?? null) ? $validated['lo_nama'] : '-';
+        $validated['alamat'] = filled($validated['alamat'] ?? null) ? $validated['alamat'] : '-';
+        $validated['kecamatan'] = filled($validated['kecamatan'] ?? null) ? $validated['kecamatan'] : 'Pelaihari';
+
+        return $validated;
+    }
+
+    /**
+     * Simpan logo parpol yang diunggah ke public/uploads/parpol dan hapus file lama jika diganti.
+     */
+    private function saveLogoUpload(Request $request, string $akronim, ?string $oldRawLogo = null): ?string
+    {
+        if (!$request->hasFile('logo')) {
+            return null;
+        }
+
+        $uploadDir = public_path('uploads/parpol');
+        if (!File::exists($uploadDir)) {
+            File::makeDirectory($uploadDir, 0755, true);
+        }
+
+        if ($oldRawLogo && str_starts_with($oldRawLogo, 'uploads/parpol/')) {
+            $oldPath = public_path($oldRawLogo);
+            if (File::exists($oldPath)) {
+                File::delete($oldPath);
+            }
+        }
+
+        $file = $request->file('logo');
+        $slug = Str::slug($akronim) ?: 'parpol';
+        $filename = 'logo-' . $slug . '-' . time() . '-' . Str::random(5) . '.' . $file->getClientOriginalExtension();
+        $file->move($uploadDir, $filename);
+
+        return 'uploads/parpol/' . $filename;
+    }
+
+    /**
+     * Penambahan data partai politik baru oleh Admin Bakesbangpol
+     */
+    public function storeByAdmin(Request $request)
+    {
+        $this->authorizeAdminParpol();
+
+        $data = $this->validateAdminParpol($request);
+        $data['kabupaten'] = 'Tanah Laut';
+        $data['provinsi'] = 'Kalimantan Selatan';
+        $data['logo'] = $this->saveLogoUpload($request, $data['akronim']) ?? 'images/logo-parpol.svg';
+
+        $parpol = Parpol::create($data);
+
+        return back()->with('success', 'Partai politik baru "' . $parpol->akronim . ' (' . $parpol->nama_partai . ')" berhasil ditambahkan. Total terdaftar kini ' . Parpol::count() . ' partai.');
+    }
+
+    /**
+     * Pembaruan data pengurus, legalitas SK DPP, status SK3P3, logo, dan kontak LO oleh Admin Bakesbangpol
+     */
+    public function updateByAdmin(Request $request, $id)
+    {
+        $this->authorizeAdminParpol();
+
+        $parpol = Parpol::findOrFail($id);
+        $data = $this->validateAdminParpol($request);
+
+        $uploadedLogo = $this->saveLogoUpload($request, $data['akronim'], $parpol->getRawOriginal('logo'));
+        if ($uploadedLogo !== null) {
+            $data['logo'] = $uploadedLogo;
+        }
+
+        $parpol->update($data);
+
+        return back()->with('success', 'Data lengkap partai politik ' . $parpol->akronim . ' berhasil diperbarui oleh Administrator Bakesbangpol!');
+    }
+
+    /**
+     * Penghapusan data partai politik beserta file unggahan terkait oleh Admin Bakesbangpol
+     */
+    public function destroyByAdmin($id)
+    {
+        $this->authorizeAdminParpol();
+
+        $parpol = Parpol::with('pendidikanPolitik')->findOrFail($id);
+
+        foreach ($parpol->pendidikanPolitik as $dikpol) {
+            if (!empty($dikpol->dokumentasi) && str_starts_with($dikpol->dokumentasi, 'uploads/')) {
+                $docPath = public_path($dikpol->dokumentasi);
+                if (File::exists($docPath)) {
+                    File::delete($docPath);
+                }
+            }
+        }
+
+        User::where('parpol_id', $parpol->id)->update(['parpol_id' => null]);
+
+        $rawLogo = $parpol->getRawOriginal('logo');
+        if ($rawLogo && str_starts_with($rawLogo, 'uploads/parpol/')) {
+            $logoPath = public_path($rawLogo);
+            if (File::exists($logoPath)) {
+                File::delete($logoPath);
+            }
+        }
+
+        $akronim = $parpol->akronim;
+        $namaPartai = $parpol->nama_partai;
+        $parpol->delete();
+
+        return back()->with('success', 'Partai politik "' . $akronim . ' (' . $namaPartai . ')" berhasil dihapus. Total terdaftar kini ' . Parpol::count() . ' partai.');
+    }
+
+    /**
+     * Perbarui status permohonan pembaruan data/aspirasi dari LO partai
+     */
+    public function updateStatusAspirasi(Request $request, $id)
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403);
+        }
+
+        $aspirasi = Aspirasi::findOrFail($id);
+        $status = $request->input('status', 'selesai');
+        $aspirasi->update(['status' => $status]);
+
+        return back()->with('success', 'Status permohonan LO/Aspirasi berhasil diperbarui menjadi: ' . ucfirst($status));
+    }
+
+    /**
+     * Hapus arsip permohonan pembaruan data / aspirasi
+     */
+    public function destroyAspirasi($id)
+    {
+        $user = auth()->user();
+        if (!$user || !$user->isAdmin()) {
+            abort(403);
+        }
+
+        $aspirasi = Aspirasi::findOrFail($id);
+        $aspirasi->delete();
+
+        return back()->with('success', 'Arsip permohonan LO/Aspirasi berhasil dihapus.');
     }
 }
