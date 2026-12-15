@@ -301,6 +301,13 @@
                     @endif
                 </button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold py-2.5 px-3 rounded-3 d-flex align-items-center justify-content-center gap-2" id="tab-admin-users-nav" data-bs-toggle="pill" data-bs-target="#tab-admin-users" type="button" role="tab" aria-controls="tab-admin-users" aria-selected="false">
+                    <i class="bi bi-person-vcard-fill text-info fs-5"></i>
+                    <span>Akun Admin (NIP)</span>
+                    <span class="badge bg-dark text-white ms-1">{{ isset($adminUsers) ? $adminUsers->count() : 0 }}</span>
+                </button>
+            </li>
         </ul>
 
         <!-- ISI KONTEN TAB DASHBOARD -->
@@ -471,77 +478,23 @@
                         </div>
                     </div>
 
-                    <!-- Petunjuk Geser Layar di Ponsel -->
-                    <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
-                        <i class="bi bi-arrow-left-right text-primary fs-6"></i>
-                        <span>Geser tabel ke samping untuk melihat detail LPJ &amp; aksi</span>
-                    </div>
-
                     <div class="table-responsive">
                         <table class="table table-hover table-admin align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th class="text-center" style="width: 45px;">No</th>
-                                    <th style="min-width: 200px;">Partai Politik</th>
-                                    <th style="min-width: 220px;">Nama Kegiatan / Agenda</th>
-                                    <th style="min-width: 190px;">Tempat &amp; Waktu</th>
-                                    <th class="text-end text-nowrap" style="min-width: 140px; white-space: nowrap !important;">Biaya Realisasi</th>
-                                    <th class="text-center" style="min-width: 110px;">Dokumentasi</th>
-                                    <th class="text-center" style="min-width: 120px;">Status</th>
-                                    <th class="text-center" style="min-width: 155px;">Aksi</th>
+                                    <th style="min-width: 180px;">Partai Politik</th>
+                                    <th>Jenis / Nama Kegiatan Dikpol</th>
+                                    <th class="text-end" style="min-width: 180px;">Rincian &amp; Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse ($dikpols as $idx => $item)
+                                @forelse ($dikpols as $item)
                                     <tr>
-                                        <td class="text-center fw-bold">{{ $idx + 1 }}</td>
-                                        <td style="min-width: 200px;">
-                                            <div class="d-flex align-items-center gap-2 gap-sm-3">
-                                                <div class="admin-logo-box">
-                                                    <img src="{{ asset($item->parpol->logo) }}?v=16" alt="{{ $item->parpol->akronim }}">
-                                                </div>
-                                                <div>
-                                                    <span class="fw-bold text-dark d-block text-nowrap" style="font-size: 0.88rem; white-space: nowrap;">{{ $item->parpol->akronim }}</span>
-                                                    <small class="text-muted" style="font-size: 0.72rem;">No. {{ sprintf('%02d', $item->parpol->nomor_urut) }}</small>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="fw-semibold text-dark">{{ $item->nama_kegiatan }}</div>
-                                            <span class="text-muted small"><i class="bi bi-people me-1"></i>{{ $item->peserta_jumlah }} Peserta</span>
-                                        </td>
-                                        <td class="small" style="min-width: 190px;">
-                                            <div class="d-flex align-items-center gap-2 mb-1 text-dark fw-semibold" style="column-gap: 8px !important;">
-                                                <i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="font-size: 0.95rem; margin-right: 3px;"></i>
-                                                <span>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</span>
-                                            </div>
-                                            <div class="text-muted text-nowrap d-flex align-items-center gap-2" style="column-gap: 8px !important;">
-                                                <i class="bi bi-calendar3 flex-shrink-0 text-primary" style="font-size: 0.85rem; margin-right: 3px;"></i>
-                                                <span class="text-nowrap">{{ $item->tanggal_pelaksanaan }}</span>
-                                            </div>
-                                        </td>
-                                        <td class="text-end fw-bold text-success text-nowrap" style="white-space: nowrap !important; min-width: 140px;">
-                                            <span class="text-nowrap" style="white-space: nowrap !important;">Rp {{ number_format($item->jumlah_biaya, 0, ',', '.') }}</span>
-                                        </td>
-                                        <td class="text-center">
-                                            @if ($item->dokumentasi)
-                                                <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#modalFotoAdmin{{ $item->id }}" title="Lihat Foto Dokumentasi">
-                                                    <img src="{{ asset($item->dokumentasi) }}" alt="Foto" class="rounded border shadow-sm" style="width: 44px; height: 32px; object-fit: cover;">
-                                                </a>
-                                            @else
-                                                <span class="badge bg-light text-muted border">Tanpa Foto</span>
-                                            @endif
-                                        </td>
-                                        <td class="text-center">
-                                            <span class="badge bg-success bg-opacity-25 border border-success text-success px-2 py-1 small rounded-pill">
-                                                <i class="bi bi-check-circle-fill me-1"></i> Terverifikasi
-                                            </span>
-                                        </td>
-                                        <td class="text-center text-nowrap" style="min-width: 155px;">
+                                        <td><span class="fw-bold text-dark d-block">{{ $item->parpol->akronim }}</span><small class="text-muted">{{ $item->parpol->nama_partai }}</small></td>
+                                        <td class="fw-semibold text-dark">{{ $item->nama_kegiatan }}</td>
+                                        <td class="text-end text-nowrap">
                                             <div class="d-inline-flex align-items-center justify-content-center gap-2" style="column-gap: 8px !important;">
-                                                <button type="button" class="btn btn-info text-white btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0; background-color: #0891b2; border-color: #0891b2;" data-bs-toggle="modal" data-bs-target="#modalDetailDikpolAdmin{{ $item->id }}" title="Lihat Detail LPJ" aria-label="Lihat Detail LPJ">
-                                                    <i class="bi bi-eye-fill" style="font-size: 0.95rem;"></i>
-                                                </button>
+                                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetailDikpolAdmin{{ $item->id }}">Lihat rincian</button>
                                                 <button type="button" class="btn btn-primary btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0;" data-bs-toggle="modal" data-bs-target="#modalEditDikpolAdmin{{ $item->id }}" title="Edit Laporan Kegiatan" aria-label="Edit Laporan Kegiatan">
                                                     <i class="bi bi-pencil-square" style="font-size: 0.92rem;"></i>
                                                 </button>
@@ -553,7 +506,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center py-5 text-muted">
+                                        <td colspan="3" class="text-center py-5 text-muted">
                                             <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
                                             <p class="mb-2 fw-semibold">Belum ada berkas laporan masuk dari partai politik.</p>
                                             <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
@@ -692,6 +645,90 @@
                 </div>
             </div>
 
+            <!-- ======================================================== -->
+            <!-- TAB 4: KELOLA AKUN ADMIN POLDAGRI / BAKESBANGPOL (NIP)   -->
+            <!-- ======================================================== -->
+            <div class="tab-pane fade" id="tab-admin-users" role="tabpanel" aria-labelledby="tab-admin-users-nav">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                    <div class="card-header bg-white p-3 d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <i class="bi bi-person-vcard-fill text-primary fs-4 flex-shrink-0"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0">Daftar Akun Admin Bakesbangpol / Poldagri</h6>
+                                <small class="text-muted">Daftarkan akun untuk admin lain menggunakan Nomor Induk Pegawai (NIP) asli agar dapat login ke sistem.</small>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2 flex-shrink-0" data-bs-toggle="modal" data-bs-target="#modalTambahAdmin" style="min-height: 40px;">
+                            <i class="bi bi-person-plus-fill"></i>
+                            <span>Daftarkan Admin Baru (NIP)</span>
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 table-admin">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="width: 50px;">NO</th>
+                                    <th>NAMA PEGAWAI</th>
+                                    <th>NIP ASLI</th>
+                                    <th>JABATAN / BIDANG</th>
+                                    <th>EMAIL AKUN</th>
+                                    <th class="text-center" style="width: 110px;">AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse (($adminUsers ?? collect()) as $idx => $adm)
+                                    <tr>
+                                        <td class="text-center fw-bold text-secondary">{{ $idx + 1 }}</td>
+                                        <td>
+                                            <div class="fw-bold text-dark">{{ $adm->name }}</div>
+                                            @if ($adm->id === auth()->id())
+                                                <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle" style="font-size: 0.7rem;">Sedang Login</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if ($adm->nip)
+                                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-2.5 py-1 fw-semibold font-monospace" style="font-size: 0.8rem;">{{ $adm->nip }}</span>
+                                            @else
+                                                <span class="text-muted small fst-italic">Belum diatur</span>
+                                            @endif
+                                        </td>
+                                        <td class="small text-dark">{{ $adm->jabatan ?? 'Administrator Bakesbangpol' }}</td>
+                                        <td class="small text-secondary">
+                                            @if ($adm->email)
+                                                {{ $adm->email }}
+                                            @else
+                                                <span class="text-muted fst-italic">Kosong (Login via NIP)</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-inline-flex align-items-center justify-content-center gap-2">
+                                                <button type="button" class="btn btn-primary btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; padding: 0; flex-shrink: 0;" data-bs-toggle="modal" data-bs-target="#modalEditAdmin{{ $adm->id }}" title="Edit Akun Admin" aria-label="Edit Akun Admin {{ $adm->name }}">
+                                                    <i class="bi bi-pencil-square" style="font-size: 0.92rem;" aria-hidden="true"></i>
+                                                </button>
+                                                @if ($adm->id !== auth()->id())
+                                                    <form action="{{ route('admin.users.destroy', $adm->id) }}" method="POST" class="m-0" onsubmit="return confirm('Yakin ingin menghapus akun admin {{ addslashes($adm->name) }}?');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-danger btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; padding: 0; flex-shrink: 0;" title="Hapus Akun Admin" aria-label="Hapus Akun Admin {{ $adm->name }}">
+                                                            <i class="bi bi-trash-fill" style="font-size: 0.92rem;" aria-hidden="true"></i>
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">Belum ada akun admin terdaftar.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
     </div>
@@ -735,6 +772,11 @@
                             <input type="text" name="nama_kegiatan" class="form-control rounded-3" placeholder="Contoh: Pendidikan Politik dan Kaderisasi Pengurus DPC/DPD Tahun 2026" required value="{{ old('nama_kegiatan') }}">
                         </div>
 
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
+                            <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin kegiatan" value="{{ old('pemimpin_rapat') }}">
+                        </div>
+
                         <div class="col-md-7">
                             <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                             <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" placeholder="Contoh: Aula Hotel Sinar Pelaihari" required value="{{ old('tempat_pelaksanaan') }}">
@@ -769,11 +811,18 @@
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" placeholder="Contoh: 15000000" required value="{{ old('jumlah_biaya') }}">
+                            @php $oldAdminBiaya = old('jumlah_biaya'); @endphp
+                            <div class="rupiah-field-group">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldAdminBiaya !== null && $oldAdminBiaya !== '') ? number_format((int) $oldAdminBiaya, 0, ',', '.') : '' }}">
+                                </div>
+                                <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldAdminBiaya }}">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                </div>
                             </div>
-                            <small class="text-muted" style="font-size: 0.75rem;">Masukkan angka bulat (contoh: 15000000 untuk Rp 15.000.000)</small>
                         </div>
 
                         <div class="col-12">
@@ -925,6 +974,12 @@
                                 </small>
                             </div>
 
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-dark">Berkas SK3P3 bertanda tangan / hasil pindai</label>
+                                <input type="file" name="sk3p3_dokumen" class="form-control rounded-3" accept=".pdf,.jpg,.jpeg,.png,.webp">
+                                <small class="text-muted">PDF atau foto hasil pindai, maksimal 10 MB. @if ($p->sk3p3_dokumen)<a href="{{ asset($p->sk3p3_dokumen) }}" target="_blank" rel="noopener">Lihat berkas saat ini</a>@endif</small>
+                            </div>
+
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Kecamatan Domisili Kantor</label>
                                 <select name="kecamatan" class="form-select rounded-3">
@@ -1063,6 +1118,10 @@
                                 <td>{{ $item->tanggal_pelaksanaan }}</td>
                             </tr>
                             <tr>
+                                <th class="text-secondary">Pemimpin Rapat</th>
+                                <td>{{ $item->pemimpin_rapat ?: 'Belum dicantumkan' }}</td>
+                            </tr>
+                            <tr>
                                 <th class="text-secondary">Peserta</th>
                                 <td><strong>{{ $item->peserta_jumlah }} Orang</strong> (Kader &amp; Masyarakat)</td>
                             </tr>
@@ -1123,6 +1182,11 @@
                                 <input type="text" name="nama_kegiatan" class="form-control rounded-3" required value="{{ old('nama_kegiatan', $item->nama_kegiatan) }}">
                             </div>
 
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
+                                <input type="text" name="pemimpin_rapat" class="form-control rounded-3" value="{{ old('pemimpin_rapat', $item->pemimpin_rapat) }}">
+                            </div>
+
                             <div class="col-md-7">
                                 <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                                 <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" required value="{{ old('tempat_pelaksanaan', $item->tempat_pelaksanaan) }}">
@@ -1157,9 +1221,17 @@
 
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="number" name="jumlah_biaya" class="form-control" min="0" step="1000" required value="{{ old('jumlah_biaya', $item->jumlah_biaya) }}">
+                                @php $editAdminBiayaVal = old('jumlah_biaya', $item->jumlah_biaya); @endphp
+                                <div class="rupiah-field-group">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light fw-bold text-success">Rp</span>
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? number_format((int) $editAdminBiayaVal, 0, ',', '.') : '' }}">
+                                    </div>
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? (int) $editAdminBiayaVal : '' }}">
+                                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
+                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
+                                    </div>
                                 </div>
                             </div>
 
@@ -1359,6 +1431,12 @@
                             </select>
                         </div>
 
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-dark">Berkas SK3P3 bertanda tangan / hasil pindai</label>
+                            <input type="file" name="sk3p3_dokumen" class="form-control rounded-3" accept=".pdf,.jpg,.jpeg,.png,.webp">
+                            <small class="text-muted">PDF atau foto hasil pindai, maksimal 10 MB.</small>
+                        </div>
+
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Kecamatan Domisili Kantor</label>
                             <select name="kecamatan" class="form-select rounded-3">
@@ -1418,4 +1496,202 @@
     </div>
 </div>
 
+<!-- ======================================================== -->
+<!-- MODAL: DAFTARKAN AKUN ADMIN BARU MENGGUNAKAN NIP         -->
+<!-- ======================================================== -->
+<div class="modal fade" id="modalTambahAdmin" tabindex="-1" aria-labelledby="modalTambahAdminLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header bg-dark text-white p-3 px-4">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0 d-flex align-items-center gap-2" id="modalTambahAdminLabel">
+                        <i class="bi bi-person-plus-fill text-warning"></i> Daftarkan Akun Admin Baru (NIP)
+                    </h5>
+                    <small class="text-white-50">Admin baru dapat langsung login ke SIPARPOL menggunakan NIP asli dan kata sandi ini.</small>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <form action="{{ route('admin.users.store') }}" method="POST" autocomplete="off">
+                @csrf
+                <div class="modal-body p-4 bg-light">
+                    @if ($errors->hasAny(['name', 'nip', 'jabatan', 'email', 'password']))
+                        <div class="alert alert-danger small mb-3 rounded-3" role="alert">
+                            <strong>Periksa kembali isian formulir:</strong>
+                            <ul class="mb-0 mt-1 ps-3">
+                                @foreach ($errors->all() as $err)
+                                    <li>{{ $err }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="adminNip" class="form-label fw-bold small text-dark">Nomor Induk Pegawai (NIP Asli) <span class="text-danger">*</span></label>
+                            <input type="text" id="adminNip" name="nip" class="form-control rounded-3" placeholder="Contoh: 19850615 201001 1 004" required value="{{ old('nip') }}" style="min-height: 44px;">
+                            <small class="text-muted" style="font-size: 0.74rem;">Boleh memakai spasi atau tanpa spasi (minimal 8 digit).</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="adminName" class="form-label fw-bold small text-dark">Nama Lengkap &amp; Gelar <span class="text-danger">*</span></label>
+                            <input type="text" id="adminName" name="name" class="form-control rounded-3" placeholder="Nama lengkap pegawai" required value="{{ old('name') }}" style="min-height: 44px;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="adminJabatan" class="form-label fw-bold small text-dark">Jabatan / Bidang <span class="text-danger">*</span></label>
+                            <input type="text" id="adminJabatan" name="jabatan" class="form-control rounded-3" placeholder="Contoh: Admin Bidang Poldagri" required value="{{ old('jabatan', 'Admin Bidang Poldagri Bakesbangpol') }}" style="min-height: 44px;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="adminEmail" class="form-label fw-bold small text-dark">Email Dinas <small class="text-muted fw-normal">(Opsional)</small></label>
+                            <input type="email" id="adminEmail" name="email" autocomplete="off" class="form-control rounded-3" placeholder="Kosongkan jika hanya login pakai NIP" value="{{ old('email') }}" style="min-height: 44px;">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="adminPassword" class="form-label fw-bold small text-dark">Kata Sandi <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" id="adminPassword" name="password" autocomplete="new-password" class="form-control border-end-0 rounded-start-3" placeholder="Minimal 6 karakter" required minlength="6" style="min-height: 44px;">
+                                <button type="button" class="btn btn-white bg-white border border-start-0 text-secondary px-3 rounded-end-3" onclick="toggleAdminPassword('adminPassword', this)" aria-label="Tampilkan atau sembunyikan kata sandi" aria-pressed="false" style="min-height: 44px;">
+                                    <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="adminPasswordConfirmation" class="form-label fw-bold small text-dark">Konfirmasi Kata Sandi <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" id="adminPasswordConfirmation" name="password_confirmation" autocomplete="new-password" class="form-control border-end-0 rounded-start-3" placeholder="Ulangi kata sandi" required minlength="6" style="min-height: 44px;">
+                                <button type="button" class="btn btn-white bg-white border border-start-0 text-secondary px-3 rounded-end-3" onclick="toggleAdminPassword('adminPasswordConfirmation', this)" aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi" aria-pressed="false" style="min-height: 44px;">
+                                    <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-white p-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">
+                        <i class="bi bi-check2-circle me-1"></i> Daftarkan Akun Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- MODAL: EDIT AKUN ADMIN (NIP)                             -->
+<!-- ======================================================== -->
+@foreach (($adminUsers ?? collect()) as $adm)
+    <div class="modal fade" id="modalEditAdmin{{ $adm->id }}" tabindex="-1" aria-labelledby="modalEditAdminLabel{{ $adm->id }}" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-primary text-white p-3 px-4">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0 d-flex align-items-center gap-2" id="modalEditAdminLabel{{ $adm->id }}">
+                            <i class="bi bi-pencil-square"></i> Edit Akun Admin: {{ $adm->name }}
+                        </h5>
+                        <small class="text-white-50">Perbarui NIP asli, identitas pegawai, atau reset kata sandi jika diperlukan.</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form action="{{ route('admin.users.update', $adm->id) }}" method="POST" autocomplete="off">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-body p-4 bg-light">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="editAdminNip{{ $adm->id }}" class="form-label fw-bold small text-dark">Nomor Induk Pegawai (NIP Asli) <span class="text-danger">*</span></label>
+                                <input type="text" id="editAdminNip{{ $adm->id }}" name="nip" class="form-control rounded-3" placeholder="Contoh: 19850615 201001 1 004" required value="{{ $adm->nip }}" style="min-height: 44px;">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="editAdminName{{ $adm->id }}" class="form-label fw-bold small text-dark">Nama Lengkap &amp; Gelar <span class="text-danger">*</span></label>
+                                <input type="text" id="editAdminName{{ $adm->id }}" name="name" class="form-control rounded-3" required value="{{ $adm->name }}" style="min-height: 44px;">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="editAdminJabatan{{ $adm->id }}" class="form-label fw-bold small text-dark">Jabatan / Bidang <span class="text-danger">*</span></label>
+                                <input type="text" id="editAdminJabatan{{ $adm->id }}" name="jabatan" class="form-control rounded-3" required value="{{ $adm->jabatan ?? 'Administrator Bakesbangpol' }}" style="min-height: 44px;">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="editAdminEmail{{ $adm->id }}" class="form-label fw-bold small text-dark">Email Dinas <small class="text-muted fw-normal">(Opsional)</small></label>
+                                <input type="email" id="editAdminEmail{{ $adm->id }}" name="email" autocomplete="off" class="form-control rounded-3" placeholder="Kosongkan jika hanya login pakai NIP" value="{{ $adm->email }}" style="min-height: 44px;">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="editAdminPassword{{ $adm->id }}" class="form-label fw-bold small text-dark">Kata Sandi Baru <small class="text-muted fw-normal">(Opsional)</small></label>
+                                <div class="input-group">
+                                    <input type="password" id="editAdminPassword{{ $adm->id }}" name="password" autocomplete="new-password" class="form-control border-end-0 rounded-start-3" placeholder="Kosongkan jika tidak diganti" minlength="6" style="min-height: 44px;">
+                                    <button type="button" class="btn btn-white bg-white border border-start-0 text-secondary px-3 rounded-end-3" onclick="toggleAdminPassword('editAdminPassword{{ $adm->id }}', this)" aria-label="Tampilkan atau sembunyikan kata sandi baru" aria-pressed="false" style="min-height: 44px;">
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="editAdminPasswordConf{{ $adm->id }}" class="form-label fw-bold small text-dark">Konfirmasi Kata Sandi Baru</label>
+                                <div class="input-group">
+                                    <input type="password" id="editAdminPasswordConf{{ $adm->id }}" name="password_confirmation" autocomplete="new-password" class="form-control border-end-0 rounded-start-3" placeholder="Ulangi kata sandi baru" minlength="6" style="min-height: 44px;">
+                                    <button type="button" class="btn btn-white bg-white border border-start-0 text-secondary px-3 rounded-end-3" onclick="toggleAdminPassword('editAdminPasswordConf{{ $adm->id }}', this)" aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi baru" aria-pressed="false" style="min-height: 44px;">
+                                        <i class="bi bi-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-white p-3">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">
+                            <i class="bi bi-check2-circle me-1"></i> Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+@endforeach
+
 @endsection
+
+@push('scripts')
+<script>
+    function toggleAdminPassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const icon = btn.querySelector('i');
+        const show = input.getAttribute('type') === 'password';
+        input.setAttribute('type', show ? 'text' : 'password');
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+        if (icon) {
+            icon.classList.toggle('bi-eye', show);
+            icon.classList.toggle('bi-eye-slash', !show);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.location.hash === '#tab-admin-users') {
+            const tabTrigger = document.getElementById('tab-admin-users-nav');
+            if (tabTrigger && typeof bootstrap !== 'undefined') {
+                bootstrap.Tab.getOrCreateInstance(tabTrigger).show();
+            }
+        }
+
+        @if ($errors->hasAny(['nip', 'password', 'email', 'name', 'jabatan']))
+            const tabTriggerErr = document.getElementById('tab-admin-users-nav');
+            if (tabTriggerErr && typeof bootstrap !== 'undefined') {
+                bootstrap.Tab.getOrCreateInstance(tabTriggerErr).show();
+            }
+            const openModalKey = @json(session('open_modal_admin', 'create'));
+            const modalTargetId = openModalKey.startsWith('edit_')
+                ? 'modalEditAdmin' + openModalKey.replace('edit_', '')
+                : 'modalTambahAdmin';
+            const modalAdminEl = document.getElementById(modalTargetId);
+            if (modalAdminEl && typeof bootstrap !== 'undefined') {
+                bootstrap.Modal.getOrCreateInstance(modalAdminEl).show();
+            }
+        @endif
+    });
+</script>
+@endpush
