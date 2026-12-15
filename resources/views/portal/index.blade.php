@@ -339,23 +339,25 @@
                         </a>
                     </div>
 
-                    <!-- Kartu 3: KETAHANAN EKOSOSBUD & ORMAS (Integrasi Berikutnya) -->
-                    <div class="col-12 col-md-4">
-                        <div class="service-card disabled">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="icon-box icon-disabled">
-                                    <i class="bi bi-plus-circle"></i>
-                                </div>
-                                <div>
-                                    <h6 class="fw-bold text-secondary mb-1">Modul 3 (Ormas)</h6>
-                                    <p class="text-muted small mb-0" style="font-size: 0.78rem;">
-                                        Tahap Integrasi Sistem
-                                    </p>
-                                </div>
-                            </div>
-                            <span class="badge bg-secondary-subtle text-secondary border small">Segera</span>
+            <!-- Kartu 3: UMPEG -->
+            <div class="col-12 col-md-4">
+                <a href="{{ route('umpeg.dashboard') }}" class="service-card umpeg shadow-sm">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box icon-umpeg shadow-sm">
+                            <i class="bi bi-building-gear"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold text-dark mb-1">UMPEG</h6>
+                            <p class="text-muted small mb-0" style="font-size: 0.78rem;">
+                                Peminjaman &bull; Pemeliharaan E-BMD
+                            </p>
                         </div>
                     </div>
+                    <div class="text-success fs-5 ms-2">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
 
                 </div>
 

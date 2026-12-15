@@ -5,6 +5,7 @@ use App\Http\Controllers\ParpolController;
 use App\Http\Controllers\PendidikanPolitikController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\WasbangController;
+use App\Http\Controllers\UmpegController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,6 +42,38 @@ Route::prefix('wasbang')->name('wasbang.')->group(function () {
     Route::get('/cetak/{id}', [WasbangController::class, 'cetakDetail'])->name('cetak.detail');
     Route::get('/download/{id}/{type}', [WasbangController::class, 'downloadMedia'])->name('download');
     Route::delete('/hapus/{id}', [WasbangController::class, 'destroy'])->name('destroy');
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| Modul UMPEG (Peminjaman & Pemeliharaan EBMD)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('umpeg')->name('umpeg.')->group(function () {
+
+    // Dashboard utama UMPEG
+    Route::get('/', [UmpegController::class, 'index'])
+        ->name('dashboard');
+
+    // Landing page Peminjaman EBMD
+    Route::get('/peminjaman-ebmd', [UmpegController::class, 'peminjaman'])
+        ->name('peminjaman');
+
+    // Halaman Login Peminjaman EBMD
+    Route::get('/peminjaman-ebmd/login', [UmpegController::class, 'login'])
+        ->name('peminjaman.login');
+
+    // Landing page Pemeliharaan EBMD
+    Route::get('/pemeliharaan-ebmd', [UmpegController::class, 'pemeliharaan'])
+        ->name('pemeliharaan');
+        
+        Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
+    ->name('admin.dashboard');
+
+Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
+    ->name('super-admin.dashboard');
+
 });
 
 /*
