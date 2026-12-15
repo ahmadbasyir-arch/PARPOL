@@ -1160,6 +1160,83 @@
             }
         }
 
+        /* Kartu Rincian Dikpol Terpisah Per Partai (Beranda & Admin) */
+        .dikpol-party-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            margin-bottom: 16px;
+        }
+
+        .dikpol-party-header {
+            padding: 16px 18px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 992px) {
+            .dikpol-party-header {
+                padding: 18px 22px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .dikpol-party-stats {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dikpol-stat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        .btn-toggle-rincian {
+            min-height: 42px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-toggle-rincian[aria-expanded="true"] .label-show {
+            display: none;
+        }
+
+        .btn-toggle-rincian[aria-expanded="false"] .label-hide,
+        .btn-toggle-rincian:not([aria-expanded="true"]) .label-hide {
+            display: none;
+        }
+
+        .dikpol-party-summary {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 18px;
+        }
+
         /* Custom Styling Flatpickr Kalender Indonesia */
         .flatpickr-calendar {
             font-family: 'Plus Jakarta Sans', sans-serif !important;

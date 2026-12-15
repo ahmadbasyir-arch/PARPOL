@@ -115,6 +115,10 @@ class AuthController extends Controller
         if ($user->isAdmin()) {
             $totalParpol = Parpol::count();
             $dikpols = PendidikanPolitik::with('parpol')->latest()->get();
+            $dikpolByParpol = $dikpols
+                ->filter(fn ($d) => $d->parpol !== null)
+                ->sortBy(fn ($d) => $d->parpol->nomor_urut)
+                ->groupBy('parpol_id');
             $totalBiaya = $dikpols->sum('jumlah_biaya');
             $totalPeserta = $dikpols->sum('peserta_jumlah');
             $parpols = Parpol::with('pendidikanPolitik')->orderBy('nomor_urut')->get();
@@ -126,6 +130,7 @@ class AuthController extends Controller
                 'user',
                 'totalParpol',
                 'dikpols',
+                'dikpolByParpol',
                 'totalBiaya',
                 'totalPeserta',
                 'parpols',

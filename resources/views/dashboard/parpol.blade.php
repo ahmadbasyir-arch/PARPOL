@@ -395,6 +395,11 @@
                             <input type="text" name="nama_kegiatan" class="form-control rounded-3" placeholder="Contoh: Pendidikan Politik dan Kaderisasi Pengurus DPC/DPD Tahun 2026" required value="{{ old('nama_kegiatan') }}">
                         </div>
 
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
+                            <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin kegiatan" value="{{ old('pemimpin_rapat') }}">
+                        </div>
+
                         <div class="col-md-7">
                             <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                             <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" placeholder="Contoh: Aula Hotel Sinar Pelaihari / Gedung Sekretariat DPC" required value="{{ old('tempat_pelaksanaan') }}">
@@ -488,6 +493,11 @@
                             <div class="col-12">
                                 <label class="form-label fw-bold small text-dark">Nama Agenda Kegiatan <span class="text-danger">*</span></label>
                                 <input type="text" name="nama_kegiatan" class="form-control rounded-3" required value="{{ old('nama_kegiatan', $keg->nama_kegiatan) }}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
+                                <input type="text" name="pemimpin_rapat" class="form-control rounded-3" value="{{ old('pemimpin_rapat', $keg->pemimpin_rapat) }}">
                             </div>
 
                             <div class="col-md-7">
