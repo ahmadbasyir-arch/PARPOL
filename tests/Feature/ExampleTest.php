@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Aspirasi;
 use App\Models\Parpol;
 use Database\Seeders\ParpolSeeder;
+use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -20,9 +21,10 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Pilih Layanan Bidang');
+        $response->assertSee('Layanan Bidang Terpadu');
         $response->assertSee('SIPARPOL');
         $response->assertSee('WASBANG');
+        $response->assertSee('UMPEG');
     }
 
     /**
@@ -107,7 +109,7 @@ class ExampleTest extends TestCase
      */
     public function test_parpol_can_login(): void
     {
-        $this->seed([\Database\Seeders\ParpolSeeder::class, \Database\Seeders\UserSeeder::class]);
+        $this->seed([ParpolSeeder::class, UserSeeder::class]);
 
         $response = $this->post(route('login.post'), [
             'email' => 'pks@tanahlautkab.go.id',
@@ -123,7 +125,7 @@ class ExampleTest extends TestCase
      */
     public function test_admin_bakesbangpol_can_login(): void
     {
-        $this->seed([\Database\Seeders\ParpolSeeder::class, \Database\Seeders\UserSeeder::class]);
+        $this->seed([ParpolSeeder::class, UserSeeder::class]);
 
         $response = $this->post(route('login.post'), [
             'email' => 'bakesbangpol@tanahlautkab.go.id',

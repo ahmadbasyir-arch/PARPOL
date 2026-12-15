@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\EbmdAsset;
+use App\Models\EbmdDocument;
+use App\Models\EbmdEmployee;
+use App\Models\EbmdLoan;
 use App\Models\EbmdMaintenance;
+use App\Models\EbmdRoom;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -261,11 +265,24 @@ class UmpegController extends Controller
 
     public function adminDashboard()
     {
-        return view('umpeg.peminjaman-ebmd.admin.dashboard');
+        return view('umpeg.peminjaman-ebmd.management.dashboard', $this->peminjamanDashboardData());
     }
 
     public function superAdminDashboard()
     {
-        return view('umpeg.peminjaman-ebmd.super-admin.dashboard');
+        return view('umpeg.peminjaman-ebmd.management.dashboard', $this->peminjamanDashboardData());
+    }
+
+    private function peminjamanDashboardData(): array
+    {
+        return [
+            'assetCount' => EbmdAsset::count(),
+            'activeAssetCount' => EbmdAsset::where('is_active', true)->count(),
+            'employeeCount' => EbmdEmployee::count(),
+            'roomCount' => EbmdRoom::count(),
+            'activeLoanCount' => EbmdLoan::where('status', 'dipinjam')->count(),
+            'loanCount' => EbmdLoan::count(),
+            'documentCount' => EbmdDocument::count(),
+        ];
     }
 }

@@ -12,7 +12,7 @@ class EnsureUmpegRole
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             return redirect()->guest(route('umpeg.peminjaman.login'));
         }
 

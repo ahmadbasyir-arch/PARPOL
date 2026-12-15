@@ -60,6 +60,31 @@ Akses website di browser:
 👉 **http://127.0.0.1:8000**
 👉 Format Cetak: **http://127.0.0.1:8000/cetak-data**
 
+### UMPEG — Peminjaman E-BMD
+
+Admin dan Super Admin mengelola inventaris, pegawai, ruangan, transaksi
+peminjaman, dokumen, serta laporan cetak dari halaman dashboard E-BMD.
+Data barang KIB-B tahun 2025 tersedia di `database/data/kib-b-2025.csv`.
+
+Setelah migrasi diterapkan, impor atau perbarui inventaris dengan:
+
+```powershell
+php artisan migrate
+php artisan umpeg:import-kib-b
+```
+
+Jika akun Admin dan Super Admin belum dibuat, jalankan perintah berikut dan
+masukkan password saat diminta. Input password tidak ditampilkan di terminal.
+
+```powershell
+php artisan umpeg:setup-accounts
+```
+
+Login melalui `/umpeg/peminjaman-ebmd/login`. Setelah berhasil, Admin dan
+Super Admin dapat membuka menu Data Barang, Data Pegawai, Data Ruangan,
+Peminjaman, Dokumen, dan Laporan dari dashboard. Pegawai dan ruangan perlu
+ditambahkan melalui menu masing-masing; workbook KIB-B hanya berisi data aset.
+
 ### Pemeliharaan EBMD
 
 Halaman publik Pemeliharaan EBMD tersedia di `/umpeg/pemeliharaan-ebmd` dan dapat
@@ -79,19 +104,7 @@ kata sandi contoh atau membagikan kredensial admin di repositori.
 
 ## 🧪 Pengujian Otomatis (Testing)
 
-Semua pengujian unit dan fitur telah lulus 100%:
+Jalankan pengujian unit dan fitur dengan:
 ```powershell
 php artisan test
-```
-```text
-PASS  Tests\Unit\ExampleTest
-✓ that true is true
-
-PASS  Tests\Feature\ExampleTest
-✓ the application returns a successful response
-✓ cetak page returns successful response
-✓ can submit aspirasi
-✓ can submit perubahan data
-
-Tests: 5 passed (17 assertions)
 ```

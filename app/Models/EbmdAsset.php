@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EbmdAsset extends Model
@@ -13,17 +14,65 @@ class EbmdAsset extends Model
         'category',
         'location',
         'tax_due_date',
+        'room_id',
+        'inventory_number',
+        'account_code',
+        'register_number',
+        'brand',
+        'size',
+        'material',
+        'purchase_year',
+        'factory_number',
+        'chassis_number',
+        'engine_number',
+        'plate_number',
+        'bpkb_number',
+        'origin',
+        'acquisition_value',
+        'notes',
+        'location_code',
+        'pemda_id',
+        'condition_status',
+        'balance_status',
+        'asset_type_code',
+        'unit_name',
+        'sub_unit_name',
+        'combined_id',
+        'balance_value',
+        'type_id',
+        'room_code',
+        'acquisition_date',
+        'is_active',
     ];
 
     protected function casts(): array
     {
         return [
             'tax_due_date' => 'date',
+            'acquisition_date' => 'date',
+            'acquisition_value' => 'decimal:2',
+            'balance_value' => 'decimal:2',
+            'is_active' => 'boolean',
         ];
     }
 
     public function maintenances(): HasMany
     {
         return $this->hasMany(EbmdMaintenance::class, 'asset_id');
+    }
+
+    public function room(): BelongsTo
+    {
+        return $this->belongsTo(EbmdRoom::class, 'room_id');
+    }
+
+    public function loans(): HasMany
+    {
+        return $this->hasMany(EbmdLoan::class, 'asset_id');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(EbmdDocument::class, 'asset_id');
     }
 }
