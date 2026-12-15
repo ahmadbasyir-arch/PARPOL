@@ -316,7 +316,13 @@
                     Silakan masuk ke akun Anda untuk melanjutkan.
                 </p>
 
-                <form method="POST" action="#">
+                @if ($errors->any())
+                    <div class="alert alert-danger py-2 small" role="alert">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('umpeg.peminjaman.login.submit') }}">
                     @csrf
 
                     <div class="mb-3">
@@ -329,7 +335,9 @@
                                 type="email"
                                 name="email"
                                 class="form-control"
+                                value="{{ old('email') }}"
                                 placeholder="Masukkan email terdaftar"
+                                autocomplete="username"
                                 required
                             >
                         </div>
@@ -347,6 +355,7 @@
                                 id="password"
                                 class="form-control"
                                 placeholder="Masukkan password"
+                                autocomplete="current-password"
                                 required
                             >
                             <button

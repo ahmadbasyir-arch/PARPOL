@@ -77,7 +77,11 @@ class AuthController extends Controller
             $user = Auth::user();
             $namaPengguna = $user->name;
 
-            if ($user->isKabidWasbang()) {
+            if ($user->isUmpegSuperAdmin()) {
+                return redirect()->route('umpeg.super-admin.dashboard');
+            } elseif ($user->isUmpegAdmin()) {
+                return redirect()->route('umpeg.admin.dashboard');
+            } elseif ($user->isKabidWasbang()) {
                 return redirect()->intended(route('wasbang.index'))
                     ->with('wasbang_success', "Selamat datang, Ibu {$namaPengguna}! Anda berhasil masuk sebagai Kepala Bidang Wasbang Bakesbangpol Kab. Tanah Laut.");
             } elseif ($user->isStafWasbang()) {
@@ -104,6 +108,14 @@ class AuthController extends Controller
     public function dashboard()
     {
         $user = Auth::user();
+
+        if ($user->isUmpegSuperAdmin()) {
+            return redirect()->route('umpeg.super-admin.dashboard');
+        }
+
+        if ($user->isUmpegAdmin()) {
+            return redirect()->route('umpeg.admin.dashboard');
+        }
 
         // 1. Pengguna Khusus Bidang Wasbang (Kabid Wasbang & Staf Wasbang)
         if ($user->isKabidWasbang() || $user->isStafWasbang()) {

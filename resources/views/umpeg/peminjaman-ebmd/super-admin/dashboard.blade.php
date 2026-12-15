@@ -53,6 +53,12 @@
     <a href="{{ route('umpeg.peminjaman') }}">
         <i class="bi bi-box-arrow-left me-2"></i> Kembali
     </a>
+    <form action="{{ route('umpeg.peminjaman.logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="btn btn-outline-light w-100 mt-2">
+            <i class="bi bi-box-arrow-right me-2"></i> Keluar
+        </button>
+    </form>
 </aside>
 
 <main class="main">
@@ -62,7 +68,7 @@
             <span class="muted">Pusat monitoring dan pengelolaan sistem E-BMD</span>
         </div>
         <div class="text-end">
-            <strong>Super Administrator</strong>
+            <strong>{{ auth()->user()->name }}</strong>
             <div class="muted">Super Admin EBMD</div>
         </div>
     </div>

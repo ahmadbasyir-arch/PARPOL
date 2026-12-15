@@ -87,6 +87,21 @@ class User extends Authenticatable
         return $this->role === 'parpol';
     }
 
+    public function isUmpegAdmin(): bool
+    {
+        return $this->role === 'umpeg_admin';
+    }
+
+    public function isUmpegSuperAdmin(): bool
+    {
+        return $this->role === 'umpeg_super_admin';
+    }
+
+    public function isUmpeg(): bool
+    {
+        return $this->isUmpegAdmin() || $this->isUmpegSuperAdmin();
+    }
+
     /**
      * Label peran pengguna untuk tampilan UI
      */
@@ -102,6 +117,8 @@ class User extends Authenticatable
             'kabid_wasbang' => 'Kepala Bidang Wasbang',
             'staf_wasbang' => 'Staf Pelaksana Wasbang',
             'parpol' => 'Operator / Pengurus Partai',
+            'umpeg_admin' => 'Admin UMPEG',
+            'umpeg_super_admin' => 'Super Admin UMPEG',
             default => 'Pengguna Bakesbangpol',
         };
     }

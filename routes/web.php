@@ -63,16 +63,24 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
     // Halaman Login Peminjaman EBMD
     Route::get('/peminjaman-ebmd/login', [UmpegController::class, 'login'])
         ->name('peminjaman.login');
+    Route::post('/peminjaman-ebmd/login', [UmpegController::class, 'authenticate'])
+        ->middleware('throttle:5,1')
+        ->name('peminjaman.login.submit');
+    Route::post('/peminjaman-ebmd/logout', [UmpegController::class, 'logout'])
+        ->middleware('umpeg.role:umpeg_admin,umpeg_super_admin')
+        ->name('peminjaman.logout');
 
     // Landing page Pemeliharaan EBMD
     Route::get('/pemeliharaan-ebmd', [UmpegController::class, 'pemeliharaan'])
         ->name('pemeliharaan');
         
-        Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
-    ->name('admin.dashboard');
+    Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
+        ->middleware('umpeg.role:umpeg_admin,umpeg_super_admin')
+        ->name('admin.dashboard');
 
-Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
-    ->name('super-admin.dashboard');
+    Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
+        ->middleware('umpeg.role:umpeg_super_admin')
+        ->name('super-admin.dashboard');
 
 });
 
