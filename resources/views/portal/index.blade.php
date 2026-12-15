@@ -513,14 +513,6 @@
                 0 18px 34px -10px rgba(12, 27, 54, 0.18);
         }
 
-        /* Kartu Non-Aktif / Segera Hadir (Modul 3 Ormas) */
-        .service-card--disabled {
-            background-color: var(--tala-surface);
-            border: 1.5px dashed #cbd5e1;
-            box-shadow: none;
-            cursor: not-allowed;
-        }
-
         .service-card-head {
             display: flex;
             align-items: flex-start;
@@ -562,12 +554,6 @@
             border: 1px solid #fde68a;
         }
 
-        .service-icon--disabled {
-            background-color: #e2e8f0;
-            color: var(--tala-muted);
-            border: 1px solid #cbd5e1;
-        }
-
         .service-domain-tag {
             display: inline-block;
             font-size: 0.72rem;
@@ -580,28 +566,12 @@
             margin-bottom: 10px;
         }
 
-        .status-tag-soon {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #92400e;
-            background-color: #fef3c7;
-            border: 1px solid #fde68a;
-            border-radius: 6px;
-            padding: 3px 9px;
-            margin-bottom: 10px;
-        }
-
         .service-card-title {
             font-size: 1.18rem;
             font-weight: 700;
             color: var(--tala-ink);
             margin-bottom: 0;
             letter-spacing: -0.01em;
-        }
-
-        .service-card--disabled .service-card-title {
-            color: var(--tala-ink-soft);
         }
 
         .service-card-text {
@@ -636,14 +606,6 @@
 
         .service-card:hover .service-card-action i {
             transform: translateX(4px);
-        }
-
-        .service-card-note {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--tala-muted);
-            padding-top: 14px;
-            border-top: 1px dashed var(--tala-border);
         }
 
         /* Metric Bar Statistik Terstruktur (Angka di Kiri, Ikon Seimbang di Kanan) */
@@ -960,29 +922,6 @@
                             </a>
                         </div>
 
-                        <!-- Kartu 3: Modul 3 (Ormas) - Non-Aktif / Segera Hadir -->
-                        <!-- TODO: Ubah menjadi tautan aktif setelah modul Ormas selesai diintegrasikan -->
-                        <div class="col-12 col-md-12 col-lg-4">
-                            <div class="service-card service-card--disabled" aria-disabled="true">
-                                <div>
-                                    <div class="service-card-head">
-                                        <div class="service-card-meta">
-                                            <span class="status-tag-soon">Segera Hadir</span>
-                                            <h3 class="service-card-title">Modul 3 (Ormas)</h3>
-                                        </div>
-                                        <div class="service-icon-box service-icon--disabled" aria-hidden="true">
-                                            <i class="bi bi-people-fill"></i>
-                                        </div>
-                                    </div>
-                                    <p class="service-card-text">
-                                        Layanan pendataan organisasi kemasyarakatan serta ketahanan ekonomi, sosial, dan budaya daerah.
-                                    </p>
-                                </div>
-                                <div class="service-card-note">
-                                    Dalam tahap integrasi sistem
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     <!-- Bagian Statistik Bawah: Metric Bar Terstruktur -->
