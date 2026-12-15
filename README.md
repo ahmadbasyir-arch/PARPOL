@@ -60,6 +60,21 @@ Akses website di browser:
 👉 **http://127.0.0.1:8000**
 👉 Format Cetak: **http://127.0.0.1:8000/cetak-data**
 
+### Pemeliharaan EBMD
+
+Halaman publik Pemeliharaan EBMD tersedia di `/umpeg/pemeliharaan-ebmd` dan dapat
+digunakan untuk mengirim laporan tanpa akun. Untuk membuat akun admin terpisah,
+isi `UMPEG_ADMIN_NAME`, `UMPEG_ADMIN_EMAIL`, dan `UMPEG_ADMIN_PASSWORD` (minimal
+12 karakter) di `.env`, lalu jalankan:
+
+```powershell
+php artisan migrate
+php artisan db:seed --class=EbmdAdminSeeder
+```
+
+Admin masuk melalui `/umpeg/pemeliharaan-ebmd/admin/login`. Jangan menggunakan
+kata sandi contoh atau membagikan kredensial admin di repositori.
+
 ---
 
 ## 🧪 Pengujian Otomatis (Testing)

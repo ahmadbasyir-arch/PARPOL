@@ -67,13 +67,31 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
     // Landing page Pemeliharaan EBMD
     Route::get('/pemeliharaan-ebmd', [UmpegController::class, 'pemeliharaan'])
         ->name('pemeliharaan');
-        
-        Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
-    ->name('admin.dashboard');
 
-Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
-    ->name('super-admin.dashboard');
+    Route::post('/pemeliharaan-ebmd/laporan', [UmpegController::class, 'submitMaintenance'])
+        ->middleware('throttle:10,1')
+        ->name('pemeliharaan.report');
 
+    Route::get('/pemeliharaan-ebmd/admin/login', [UmpegController::class, 'pemeliharaanAdminLogin'])
+        ->name('pemeliharaan.admin.login');
+    Route::post('/pemeliharaan-ebmd/admin/login', [UmpegController::class, 'pemeliharaanAdminAuthenticate'])
+        ->middleware('throttle:5,1')
+        ->name('pemeliharaan.admin.authenticate');
+
+    Route::middleware('umpeg.admin')->prefix('/pemeliharaan-ebmd/admin')->name('pemeliharaan.admin.')->group(function () {
+        Route::get('/', [UmpegController::class, 'pemeliharaanAdminDashboard'])->name('dashboard');
+        Route::post('/logout', [UmpegController::class, 'pemeliharaanAdminLogout'])->name('logout');
+        Route::post('/aset', [UmpegController::class, 'storePemeliharaanAsset'])->name('assets.store');
+        Route::put('/aset/{asset}', [UmpegController::class, 'updatePemeliharaanAsset'])->name('assets.update');
+        Route::post('/riwayat', [UmpegController::class, 'storePemeliharaanAdminRecord'])->name('records.store');
+        Route::put('/riwayat/{maintenance}', [UmpegController::class, 'updatePemeliharaanRecord'])->name('records.update');
+    });
+
+    // Dashboard Peminjaman EBMD (legacy)
+    Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
+        ->name('admin.dashboard');
+    Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
+        ->name('super-admin.dashboard');
 });
 
 /*

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Admin Pemeliharaan EBMD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root { --navy:#102B46; --blue:#1E3A5F; --gold:#D6A84B; --bg:#F3F5F8; --muted:#758396; }
+        body { background:var(--bg); color:#263445; font-family:Arial,sans-serif; }
+        .sidebar { width:250px; position:fixed; inset:0 auto 0 0; background:var(--navy); color:#fff; padding:24px 18px; z-index:5; }
+        .brand { color:var(--gold); font-weight:800; font-size:20px; }
+        .sidebar small { color:#c8d3dd; }
+        .sidebar a { display:block; color:#e2e8f0; text-decoration:none; padding:11px 12px; border-radius:8px; margin-top:7px; font-size:13px; }
+        .sidebar a:hover { background:var(--blue); color:white; }
+        .main { margin-left:250px; padding:28px; max-width:1600px; }
+        .topbar,.panel,.stat-card { background:#fff; border:1px solid #e8edf2; border-radius:13px; box-shadow:0 4px 16px rgba(16,43,70,.04); }
+        .topbar,.panel { padding:22px; }
+        .stat-card { padding:17px; height:100%; }
+        .stat-icon { color:var(--blue); font-size:22px; }
+        .stat-label,.muted { color:var(--muted); font-size:12px; }
+        .stat-value { color:var(--navy); font-size:20px; font-weight:800; }
+        .panel-title { color:var(--navy); font-weight:800; font-size:17px; }
+        .form-label { color:#37475a; font-size:12px; font-weight:700; }
+        .form-control,.form-select { font-size:13px; }
+        .table { font-size:12px; }
+        .table th { white-space:nowrap; color:#526174; font-size:11px; }
+        .asset-edit { min-width:260px; }
+        .record-card { border:1px solid #e7ebf0; border-radius:10px; padding:16px; }
+        .btn-primary { background:var(--navy); border-color:var(--navy); }
+        .btn-primary:hover { background:var(--blue); border-color:var(--blue); }
+        @media(max-width:900px) { .sidebar { width:100%; height:auto; position:relative; padding:15px; } .sidebar nav { display:flex; flex-wrap:wrap; gap:4px; } .sidebar a { margin:0; } .main { margin:0; padding:16px; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">UMPEG <span class="text-white">/ EBMD</span></div>
+        <small class="d-block mb-3">Panel Admin Pemeliharaan</small>
+        <nav>
+            <a href="#ringkasan"><i class="bi bi-grid me-2"></i>Ringkasan</a>
+            <a href="#aset"><i class="bi bi-box-seam me-2"></i>Data Aset</a>
+            <a href="#riwayat"><i class="bi bi-tools me-2"></i>Pemeliharaan</a>
+            <a href="#pajak"><i class="bi bi-calendar-check me-2"></i>Pajak Kendaraan</a>
+            <a href="{{ route('umpeg.pemeliharaan') }}" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Halaman Publik</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h4 fw-bold mb-1" style="color:var(--navy)">Dashboard Pemeliharaan EBMD</h1>
+                <div class="muted">Selamat datang, {{ $admin->name }} · {{ now()->translatedFormat('l, d F Y') }}</div>
+            </div>
+            <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.logout') }}">
+                @csrf
+                <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
+            </form>
+        </header>
+
+        @if (session('success'))
+            <div class="alert alert-success" role="status">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="alert alert-danger" role="alert">
+                <strong>Perubahan belum tersimpan.</strong>
+                <ul class="mb-0 mt-1">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+            </div>
+        @endif
+
+        <section id="ringkasan" class="row g-3 mb-4">
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-car-front stat-icon"></i><div class="stat-label mt-2">Kendaraan dinas</div><div class="stat-value">{{ number_format($vehicleCount) }}</div></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-pc-display stat-icon"></i><div class="stat-label mt-2">Barang elektronik</div><div class="stat-value">{{ number_format($electronicsCount) }}</div></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-tools stat-icon"></i><div class="stat-label mt-2">Jumlah pemeliharaan</div><div class="stat-value">{{ number_format($maintenanceCount) }}</div></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-wallet2 stat-icon"></i><div class="stat-label mt-2">Total biaya</div><div class="stat-value">Rp {{ number_format((float) $totalCost, 0, ',', '.') }}</div></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-check-circle text-success stat-icon"></i><div class="stat-label mt-2">Pembayaran sudah dilakukan</div><div class="stat-value">Rp {{ number_format((float) $paidTotal, 0, ',', '.') }}</div></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-hourglass-split text-danger stat-icon"></i><div class="stat-label mt-2">Pembayaran belum dilakukan</div><div class="stat-value">Rp {{ number_format((float) $unpaidTotal, 0, ',', '.') }}</div></div></div>
+        </section>
+
+        <section id="aset" class="panel mb-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                <div><h2 class="panel-title mb-1">Data Aset</h2><p class="muted mb-0">Tambah kendaraan dinas, barang elektronik, dan aset lainnya.</p></div>
+            </div>
+            <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.assets.store') }}" class="row g-2 align-items-end mb-4">
+                @csrf
+                <div class="col-md-3"><label class="form-label" for="asset_name">Nama aset</label><input id="asset_name" name="name" class="form-control" value="{{ old('name') }}" required maxlength="150"></div>
+                <div class="col-md-2"><label class="form-label" for="asset_code">Kode aset</label><input id="asset_code" name="asset_code" class="form-control" value="{{ old('asset_code') }}" maxlength="80"></div>
+                <div class="col-md-2"><label class="form-label" for="asset_category">Kategori</label><select id="asset_category" name="category" class="form-select" required><option value="kendaraan">Kendaraan</option><option value="elektronik">Elektronik</option><option value="lainnya">Lainnya</option></select></div>
+                <div class="col-md-2"><label class="form-label" for="asset_location">Lokasi</label><input id="asset_location" name="location" class="form-control" value="{{ old('location') }}" maxlength="150"></div>
+                <div class="col-md-2"><label class="form-label" for="asset_tax_due">Jatuh tempo pajak</label><input id="asset_tax_due" name="tax_due_date" type="date" class="form-control"></div>
+                <div class="col-md-1"><button class="btn btn-primary w-100" type="submit" title="Simpan aset"><i class="bi bi-plus-lg"></i></button></div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>Aset</th><th>Kategori</th><th>Kode</th><th>Lokasi</th><th>Pajak</th><th>Perbarui data</th></tr></thead>
+                    <tbody>
+                    @forelse ($assets as $asset)
+                        <tr>
+                            <td class="fw-semibold">{{ $asset->name }}</td>
+                            <td>{{ ucfirst($asset->category) }}</td>
+                            <td>{{ $asset->asset_code ?: '—' }}</td>
+                            <td>{{ $asset->location ?: '—' }}</td>
+                            <td>{{ $asset->tax_due_date?->format('d-m-Y') ?: '—' }}</td>
+                            <td>
+                                <details class="asset-edit">
+                                    <summary class="text-primary">Edit aset</summary>
+                                    <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.assets.update', $asset) }}" class="pt-2">
+                                        @csrf @method('PUT')
+                                        <input name="name" class="form-control form-control-sm mb-2" value="{{ $asset->name }}" required aria-label="Nama aset">
+                                        <input name="asset_code" class="form-control form-control-sm mb-2" value="{{ $asset->asset_code }}" placeholder="Kode aset">
+                                        <select name="category" class="form-select form-select-sm mb-2" required>
+                                            <option value="kendaraan" @selected($asset->category === 'kendaraan')>Kendaraan</option>
+                                            <option value="elektronik" @selected($asset->category === 'elektronik')>Elektronik</option>
+                                            <option value="lainnya" @selected($asset->category === 'lainnya')>Lainnya</option>
+                                        </select>
+                                        <input name="location" class="form-control form-control-sm mb-2" value="{{ $asset->location }}" placeholder="Lokasi">
+                                        <label class="form-label">Jatuh tempo pajak</label>
+                                        <input name="tax_due_date" type="date" class="form-control form-control-sm mb-2" value="{{ $asset->tax_due_date?->format('Y-m-d') }}">
+                                        <button class="btn btn-sm btn-primary" type="submit">Simpan perubahan</button>
+                                    </form>
+                                </details>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="6" class="text-center muted py-4">Belum ada data aset. Tambahkan aset menggunakan formulir di atas.</td></tr>
+                    @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="pajak" class="panel mb-4">
+            <h2 class="panel-title mb-1">Pajak Kendaraan Mendekati Jatuh Tempo</h2>
+            <p class="muted">Kendaraan dengan pajak jatuh tempo dalam 30 hari ke depan.</p>
+            @forelse ($taxDueAssets as $asset)
+                <div class="d-flex justify-content-between border-top py-2 gap-3">
+                    <span>{{ $asset->name }} <small class="muted">{{ $asset->asset_code }}</small></span>
+                    <strong class="text-danger text-nowrap">{{ $asset->tax_due_date->format('d-m-Y') }}</strong>
+                </div>
+            @empty
+                <div class="muted py-2">Tidak ada pajak kendaraan yang jatuh tempo dalam 30 hari ke depan.</div>
+            @endforelse
+        </section>
+
+        <section id="riwayat" class="panel">
+            <div class="mb-3">
+                <h2 class="panel-title mb-1">Riwayat & Laporan Pemeliharaan</h2>
+                <p class="muted mb-0">Catat pemeliharaan baru atau tindak lanjuti laporan dari pengguna umum.</p>
+            </div>
+            <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.records.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4">
+                @csrf
+                <div class="col-md-3">
+                    <label class="form-label" for="maintenance_asset_id">Aset</label>
+                    <select id="maintenance_asset_id" name="asset_id" class="form-select">
+                        <option value="">Pilih aset atau isi nama barang</option>
+                        @foreach ($assets as $asset)<option value="{{ $asset->id }}">{{ $asset->name }}</option>@endforeach
+                    </select>
+                </div>
+                <div class="col-md-3"><label class="form-label" for="maintenance_item_name">Nama barang jika tidak terdaftar</label><input id="maintenance_item_name" name="item_name" class="form-control" maxlength="150"></div>
+                <div class="col-md-3"><label class="form-label" for="maintenance_description">Rincian pemeliharaan</label><input id="maintenance_description" name="description" class="form-control" maxlength="3000" required></div>
+                <div class="col-md-3"><label class="form-label" for="maintenance_reported_at">Tanggal</label><input id="maintenance_reported_at" name="reported_at" type="date" class="form-control" value="{{ today()->format('Y-m-d') }}" required></div>
+                <div class="col-md-3"><label class="form-label" for="maintenance_status">Status</label><select id="maintenance_status" name="status" class="form-select"><option value="menunggu">Menunggu</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option><option value="ditolak">Ditolak</option></select></div>
+                <div class="col-md-3"><label class="form-label" for="maintenance_cost">Biaya (Rp)</label><input id="maintenance_cost" name="cost" type="number" min="0" step="1000" class="form-control" value="0" required></div>
+                <div class="col-md-3"><label class="form-label" for="maintenance_payment">Pembayaran</label><select id="maintenance_payment" name="payment_status" class="form-select"><option value="belum_dibayar">Belum dibayar</option><option value="lunas">Lunas</option></select></div>
+                <div class="col-md-3"><button class="btn btn-primary w-100" type="submit"><i class="bi bi-plus-lg me-1"></i>Catat Pemeliharaan</button></div>
+            </form>
+
+            <div class="d-grid gap-3">
+                @forelse ($maintenances as $maintenance)
+                    <article class="record-card">
+                        <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+                            <div>
+                                <div class="fw-bold" style="color:var(--navy)">{{ $maintenance->asset_name }}</div>
+                                <div class="muted">{{ $maintenance->reported_at->format('d-m-Y') }} · Pelapor: {{ $maintenance->reporter_name ?: 'Admin' }} {{ $maintenance->reporter_phone ? '· '.$maintenance->reporter_phone : '' }}</div>
+                            </div>
+                            <span class="badge text-bg-light border">{{ ucfirst($maintenance->status) }} · {{ $maintenance->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</span>
+                        </div>
+                        <p class="small mb-3">{{ $maintenance->description }}</p>
+                        <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.records.update', $maintenance) }}" class="row g-2 align-items-end">
+                            @csrf @method('PUT')
+                            <div class="col-md-3"><label class="form-label">Tanggal</label><input name="reported_at" type="date" class="form-control form-control-sm" value="{{ $maintenance->reported_at->format('Y-m-d') }}" required></div>
+                            <div class="col-md-3"><label class="form-label">Status</label><select name="status" class="form-select form-select-sm" required>
+                                <option value="menunggu" @selected($maintenance->status === 'menunggu')>Menunggu</option>
+                                <option value="diproses" @selected($maintenance->status === 'diproses')>Diproses</option>
+                                <option value="selesai" @selected($maintenance->status === 'selesai')>Selesai</option>
+                                <option value="ditolak" @selected($maintenance->status === 'ditolak')>Ditolak</option>
+                            </select></div>
+                            <div class="col-md-2"><label class="form-label">Biaya (Rp)</label><input name="cost" type="number" min="0" step="1000" class="form-control form-control-sm" value="{{ $maintenance->cost }}" required></div>
+                            <div class="col-md-2"><label class="form-label">Pembayaran</label><select name="payment_status" class="form-select form-select-sm" required>
+                                <option value="belum_dibayar" @selected($maintenance->payment_status === 'belum_dibayar')>Belum dibayar</option>
+                                <option value="lunas" @selected($maintenance->payment_status === 'lunas')>Lunas</option>
+                            </select></div>
+                            <div class="col-md-2"><button class="btn btn-sm btn-outline-primary w-100" type="submit">Simpan</button></div>
+                            <div class="col-12"><label class="form-label">Deskripsi</label><textarea name="description" rows="2" maxlength="3000" class="form-control form-control-sm" required>{{ $maintenance->description }}</textarea></div>
+                        </form>
+                    </article>
+                @empty
+                    <div class="text-center muted py-5"><i class="bi bi-inbox fs-2"></i><p class="mb-0 mt-2">Belum ada riwayat atau laporan pemeliharaan.</p></div>
+                @endforelse
+            </div>
+        </section>
+    </main>
+</body>
+</html>
