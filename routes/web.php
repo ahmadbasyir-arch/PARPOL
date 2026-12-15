@@ -63,6 +63,12 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
     // Halaman Login Peminjaman EBMD
     Route::get('/peminjaman-ebmd/login', [UmpegController::class, 'login'])
         ->name('peminjaman.login');
+    Route::post('/peminjaman-ebmd/login', [UmpegController::class, 'authenticate'])
+        ->middleware('throttle:5,1')
+        ->name('peminjaman.login.submit');
+    Route::post('/peminjaman-ebmd/logout', [UmpegController::class, 'logout'])
+        ->middleware('umpeg.role:umpeg_admin,umpeg_super_admin')
+        ->name('peminjaman.logout');
 
     // Landing page Pemeliharaan EBMD
     Route::get('/pemeliharaan-ebmd', [UmpegController::class, 'pemeliharaan'])
@@ -71,6 +77,14 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
     Route::post('/pemeliharaan-ebmd/laporan', [UmpegController::class, 'submitMaintenance'])
         ->middleware('throttle:10,1')
         ->name('pemeliharaan.report');
+
+    Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
+        ->middleware('umpeg.role:umpeg_admin,umpeg_super_admin')
+        ->name('admin.dashboard');
+
+    Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
+        ->middleware('umpeg.role:umpeg_super_admin')
+        ->name('super-admin.dashboard');
 
     Route::get('/pemeliharaan-ebmd/admin/login', [UmpegController::class, 'pemeliharaanAdminLogin'])
         ->name('pemeliharaan.admin.login');
@@ -87,11 +101,6 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
         Route::put('/riwayat/{maintenance}', [UmpegController::class, 'updatePemeliharaanRecord'])->name('records.update');
     });
 
-    // Dashboard Peminjaman EBMD (legacy)
-    Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
-        ->name('admin.dashboard');
-    Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
-        ->name('super-admin.dashboard');
 });
 
 /*

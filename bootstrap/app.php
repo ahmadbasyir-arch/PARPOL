@@ -1,9 +1,11 @@
 <?php
 
+use App\Console\Commands\SetupUmpegAccounts;
+use App\Http\Middleware\EnsureUmpegAdmin;
+use App\Http\Middleware\EnsureUmpegRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\EnsureUmpegAdmin;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,10 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    ->withCommands([
+        SetupUmpegAccounts::class,
+    ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
         $middleware->alias([
             'umpeg.admin' => EnsureUmpegAdmin::class,
+            'umpeg.role' => EnsureUmpegRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
