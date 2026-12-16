@@ -1137,12 +1137,37 @@
                                                         <div class="small text-primary fw-medium mt-0.5"><i class="bi bi-person-badge me-1" aria-hidden="true"></i>Pemimpin Rapat: <strong>{{ $d->pemimpin_rapat }}</strong></div>
                                                     @endif
                                                     @if ($d->keterangan)
-                                                        <div class="small text-muted mt-1">{{ $d->keterangan }}</div>
+                                                        @php
+                                                            $ketRaw = trim($d->keterangan);
+                                                            $ketParts = preg_split('/(?=(?:^|\s)\d+\.\s)/u', $ketRaw, -1, PREG_SPLIT_NO_EMPTY);
+                                                            $ketParts = array_values(array_filter(array_map('trim', $ketParts)));
+                                                            $isNumberedList = count($ketParts) > 1 && preg_match('/^\d+\.\s/', $ketParts[0]);
+                                                        @endphp
+                                                        @if ($isNumberedList)
+                                                            <div class="small text-muted mt-1 d-flex flex-column gap-1">
+                                                                @foreach ($ketParts as $part)
+                                                                    @php preg_match('/^(\d+\.)\s*(.*)$/s', $part, $m); @endphp
+                                                                    @if (!empty($m))
+                                                                        <div class="d-flex align-items-start gap-1">
+                                                                            <span class="fw-semibold text-secondary flex-shrink-0">{{ $m[1] }}</span>
+                                                                            <span class="flex-grow-1">{{ $m[2] }}</span>
+                                                                        </div>
+                                                                    @else
+                                                                        <div>{{ $part }}</div>
+                                                                    @endif
+                                                                @endforeach
+                                                            </div>
+                                                        @else
+                                                            <div class="small text-muted mt-1">{!! nl2br(e($ketRaw)) !!}</div>
+                                                        @endif
                                                     @endif
                                                 </td>
                                                 <td class="small">
-                                                    <div class="text-dark fw-medium"><i class="bi bi-geo-alt-fill text-danger me-1" aria-hidden="true"></i>{{ $d->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</div>
+                                                    <div class="text-dark fw-medium d-flex align-items-start gap-1"><i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i><span>{{ $d->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</span></div>
                                                     <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-calendar-event text-primary me-1" aria-hidden="true"></i>{{ $d->tanggal_pelaksanaan }}</div>
+                                                    @if ($d->waktu_rentang)
+                                                        <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-clock text-secondary me-1" aria-hidden="true"></i>{{ $d->waktu_rentang }}</div>
+                                                    @endif
                                                 </td>
                                                 <td class="text-center">
                                                     <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-2 py-1 fw-bold text-nowrap">{{ number_format($d->peserta_jumlah, 0, ',', '.') }} Orang</span>
@@ -1197,6 +1222,7 @@
                 <div class="modal-header bg-dark text-white"><div><small class="text-white-50">{{ $d->parpol->akronim ?? '' }}</small><h5 class="modal-title" id="modalRincianLabel{{ $d->id }}">{{ $d->nama_kegiatan }}</h5></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
                 <div class="modal-body"><dl class="row mb-0">
                     <dt class="col-sm-4">Tanggal</dt><dd class="col-sm-8">{{ $d->tanggal_pelaksanaan }}</dd>
+                    @if ($d->waktu_rentang)<dt class="col-sm-4">Waktu</dt><dd class="col-sm-8">{{ $d->waktu_rentang }}</dd>@endif
                     <dt class="col-sm-4">Tempat</dt><dd class="col-sm-8">{{ $d->tempat_pelaksanaan }}</dd>
                     <dt class="col-sm-4">Jenis Kegiatan</dt><dd class="col-sm-8">{{ $d->jenis_kegiatan ?: 'Pendidikan Politik' }}</dd>
                     <dt class="col-sm-4">Pemimpin / Ketua Rapat</dt><dd class="col-sm-8">{{ $d->pemimpin_rapat ?: 'Belum dicantumkan' }}</dd>
@@ -1204,7 +1230,19 @@
                     <dt class="col-sm-4">Biaya kegiatan</dt><dd class="col-sm-8">Rp {{ number_format($d->jumlah_biaya, 0, ',', '.') }}</dd>
                     @if ($d->keterangan)<dt class="col-sm-4">Keterangan</dt><dd class="col-sm-8">{{ $d->keterangan }}</dd>@endif
                 </dl>
-                @if ($d->dokumentasi)<div class="mt-3"><img src="{{ asset($d->dokumentasi) }}" alt="Dokumentasi {{ $d->nama_kegiatan }}" class="img-fluid rounded" style="max-height: 420px; object-fit: contain;"></div>@else<div class="mt-3 text-muted">Dokumentasi foto belum diunggah.</div>@endif
+                @if (!empty($d->all_dokumentasi))
+                    <div class="row g-2 mt-3">
+                        @foreach ($d->all_dokumentasi as $foto)
+                            <div class="{{ count($d->all_dokumentasi) > 1 ? 'col-6' : 'col-12' }}">
+                                <a href="{{ asset($foto) }}" target="_blank" rel="noopener noreferrer" class="d-block border rounded overflow-hidden bg-black text-center">
+                                    <img src="{{ asset($foto) }}" alt="Dokumentasi {{ $d->nama_kegiatan }}" class="img-fluid" style="max-height: 280px; width: 100%; object-fit: cover;">
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="mt-3 text-muted">Dokumentasi foto belum diunggah.</div>
+                @endif
                 </div>
             </div></div>
         </div>

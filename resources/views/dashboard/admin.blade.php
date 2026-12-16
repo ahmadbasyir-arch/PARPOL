@@ -614,12 +614,37 @@
                                                                     <small class="text-primary d-block mt-0.5 fw-medium"><i class="bi bi-person-badge me-1" aria-hidden="true"></i>Pemimpin Rapat: <strong>{{ $item->pemimpin_rapat }}</strong></small>
                                                                 @endif
                                                                 @if ($item->keterangan)
-                                                                    <small class="text-muted d-block mt-0.5">{{ $item->keterangan }}</small>
+                                                                    @php
+                                                                        $ketRaw = trim($item->keterangan);
+                                                                        $ketParts = preg_split('/(?=(?:^|\s)\d+\.\s)/u', $ketRaw, -1, PREG_SPLIT_NO_EMPTY);
+                                                                        $ketParts = array_values(array_filter(array_map('trim', $ketParts)));
+                                                                        $isNumberedList = count($ketParts) > 1 && preg_match('/^\d+\.\s/', $ketParts[0]);
+                                                                    @endphp
+                                                                    @if ($isNumberedList)
+                                                                        <div class="small text-muted mt-1 d-flex flex-column gap-1">
+                                                                            @foreach ($ketParts as $part)
+                                                                                @php preg_match('/^(\d+\.)\s*(.*)$/s', $part, $m); @endphp
+                                                                                @if (!empty($m))
+                                                                                    <div class="d-flex align-items-start gap-1">
+                                                                                        <span class="fw-semibold text-secondary flex-shrink-0">{{ $m[1] }}</span>
+                                                                                        <span class="flex-grow-1">{{ $m[2] }}</span>
+                                                                                    </div>
+                                                                                @else
+                                                                                    <div>{{ $part }}</div>
+                                                                                @endif
+                                                                            @endforeach
+                                                                        </div>
+                                                                    @else
+                                                                        <small class="text-muted d-block mt-0.5">{!! nl2br(e($ketRaw)) !!}</small>
+                                                                    @endif
                                                                 @endif
                                                             </td>
                                                             <td class="small">
-                                                                <div class="text-dark fw-medium"><i class="bi bi-geo-alt-fill text-danger me-1" aria-hidden="true"></i>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</div>
+                                                                <div class="text-dark fw-medium d-flex align-items-start gap-1"><i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i><span>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</span></div>
                                                                 <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-calendar3 text-primary me-1" aria-hidden="true"></i>{{ $item->tanggal_pelaksanaan }}</div>
+                                                                @if ($item->waktu_rentang)
+                                                                    <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-clock text-secondary me-1" aria-hidden="true"></i>{{ $item->waktu_rentang }}</div>
+                                                                @endif
                                                             </td>
                                                             <td class="text-center">
                                                                 <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-2 py-1 fw-bold text-nowrap">{{ number_format($item->peserta_jumlah, 0, ',', '.') }} Orang</span>
@@ -934,12 +959,12 @@
                             <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin rapat / kegiatan" value="{{ old('pemimpin_rapat') }}">
                         </div>
 
-                        <div class="col-md-7">
+                        <div class="col-12">
                             <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                             <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" placeholder="Contoh: Aula Hotel Sinar Pelaihari" required value="{{ old('tempat_pelaksanaan') }}">
                         </div>
 
-                        <div class="col-md-5">
+                        <div class="col-12 col-md-6">
                             <label class="form-label fw-bold small text-dark">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-primary" style="cursor: pointer;" onclick="openIndoDatePicker(this)" title="Buka Kalender Bahasa Indonesia">
@@ -957,6 +982,16 @@
                             </small>
                         </div>
 
+                        <div class="col-6 col-md-3">
+                            <label class="form-label fw-bold small text-dark">Waktu Mulai</label>
+                            <input type="time" name="waktu_mulai" class="form-control rounded-3" value="{{ old('waktu_mulai') }}">
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <label class="form-label fw-bold small text-dark">Waktu Selesai</label>
+                            <input type="time" name="waktu_selesai" class="form-control rounded-3" value="{{ old('waktu_selesai') }}">
+                        </div>
+
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Jumlah Peserta (Orang) <span class="text-danger">*</span></label>
                             <div class="input-group">
@@ -967,25 +1002,25 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <small class="text-muted fw-normal">(Opsional)</small></label>
                             @php $oldAdminBiaya = old('jumlah_biaya'); @endphp
                             <div class="rupiah-field-group">
                                 <div class="input-group">
                                     <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldAdminBiaya !== null && $oldAdminBiaya !== '') ? number_format((int) $oldAdminBiaya, 0, ',', '.') : '' }}">
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Kosongkan jika tidak ada biaya" value="{{ ($oldAdminBiaya !== null && $oldAdminBiaya !== '') ? number_format((int) $oldAdminBiaya, 0, ',', '.') : '' }}">
                                 </div>
                                 <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldAdminBiaya }}">
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
-                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Boleh dikosongkan jika kegiatan tanpa biaya</small>
                                     <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-bold small text-dark">Foto Dokumentasi Kegiatan (Opsional)</label>
-                            <input type="file" name="dokumentasi" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp">
-                            <small class="text-muted" style="font-size: 0.75rem;">Format file: JPG, PNG, WEBP (maksimal 5 MB).</small>
+                            <label class="form-label fw-bold small text-dark">Foto Dokumentasi Kegiatan <small class="text-muted fw-normal">(Opsional, bisa pilih lebih dari 1 foto)</small></label>
+                            <input type="file" name="dokumentasi_files[]" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp" multiple>
+                            <small class="text-muted" style="font-size: 0.75rem;">Format: JPG, PNG, WEBP (maks 5 MB/foto). Tahan Ctrl/Shift untuk memilih banyak foto sekaligus.</small>
                         </div>
 
                         <div class="col-12">
@@ -1317,8 +1352,13 @@
                                 <td>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</td>
                             </tr>
                             <tr>
-                                <th class="text-secondary">Waktu/Tanggal</th>
-                                <td>{{ $item->tanggal_pelaksanaan }}</td>
+                                <th class="text-secondary">Tanggal &amp; Waktu</th>
+                                <td>
+                                    {{ $item->tanggal_pelaksanaan }}
+                                    @if ($item->waktu_rentang)
+                                        <span class="badge bg-secondary bg-opacity-10 text-dark border ms-1">{{ $item->waktu_rentang }}</span>
+                                    @endif
+                                </td>
                             </tr>
                             <tr>
                                 <th class="text-secondary">Pemimpin Rapat</th>
@@ -1335,15 +1375,47 @@
                             @if ($item->keterangan)
                                 <tr>
                                     <th class="text-secondary">Catatan/Keterangan</th>
-                                    <td>{{ $item->keterangan }}</td>
+                                    <td>
+                                        @php
+                                            $ketRaw = trim($item->keterangan);
+                                            $ketParts = preg_split('/(?=(?:^|\s)\d+\.\s)/u', $ketRaw, -1, PREG_SPLIT_NO_EMPTY);
+                                            $ketParts = array_values(array_filter(array_map('trim', $ketParts)));
+                                            $isNumberedList = count($ketParts) > 1 && preg_match('/^\d+\.\s/', $ketParts[0]);
+                                        @endphp
+                                        @if ($isNumberedList)
+                                            <div class="d-flex flex-column gap-1">
+                                                @foreach ($ketParts as $part)
+                                                    @php
+                                                        preg_match('/^(\d+\.)\s*(.*)$/s', $part, $m);
+                                                    @endphp
+                                                    @if (!empty($m))
+                                                        <div class="d-flex align-items-start gap-2">
+                                                            <span class="fw-semibold text-secondary flex-shrink-0">{{ $m[1] }}</span>
+                                                            <span class="flex-grow-1">{{ $m[2] }}</span>
+                                                        </div>
+                                                    @else
+                                                        <div>{{ $part }}</div>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            {!! nl2br(e($ketRaw)) !!}
+                                        @endif
+                                    </td>
                                 </tr>
                             @endif
                         </tbody>
                     </table>
 
-                    @if ($item->dokumentasi)
-                        <div class="border rounded-3 overflow-hidden text-center bg-black">
-                            <img src="{{ asset($item->dokumentasi) }}" alt="Dokumentasi" class="img-fluid" style="max-height: 220px; object-fit: contain;">
+                    @if (!empty($item->all_dokumentasi))
+                        <div class="row g-2">
+                            @foreach ($item->all_dokumentasi as $foto)
+                                <div class="{{ count($item->all_dokumentasi) > 1 ? 'col-6' : 'col-12' }}">
+                                    <a href="{{ asset($foto) }}" target="_blank" rel="noopener noreferrer" class="d-block border rounded-3 overflow-hidden bg-black text-center">
+                                        <img src="{{ asset($foto) }}" alt="Dokumentasi {{ $item->nama_kegiatan }}" class="img-fluid" style="max-height: 200px; width: 100%; object-fit: cover;">
+                                    </a>
+                                </div>
+                            @endforeach
                         </div>
                     @endif
                 </div>
@@ -1399,12 +1471,12 @@
                                 <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin rapat / kegiatan" value="{{ old('pemimpin_rapat', $item->pemimpin_rapat) }}">
                             </div>
 
-                            <div class="col-md-7">
+                            <div class="col-12">
                                 <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                                 <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" required value="{{ old('tempat_pelaksanaan', $item->tempat_pelaksanaan) }}">
                             </div>
 
-                            <div class="col-md-5">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label fw-bold small text-dark">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-primary" style="cursor: pointer;" onclick="openIndoDatePicker(this)" title="Buka Kalender Bahasa Indonesia">
@@ -1422,6 +1494,16 @@
                                 </small>
                             </div>
 
+                            <div class="col-6 col-md-3">
+                                <label class="form-label fw-bold small text-dark">Waktu Mulai</label>
+                                <input type="time" name="waktu_mulai" class="form-control rounded-3" value="{{ old('waktu_mulai', $item->waktu_mulai) }}">
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label class="form-label fw-bold small text-dark">Waktu Selesai</label>
+                                <input type="time" name="waktu_selesai" class="form-control rounded-3" value="{{ old('waktu_selesai', $item->waktu_selesai) }}">
+                            </div>
+
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Jumlah Peserta (Orang) <span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -1432,31 +1514,37 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <small class="text-muted fw-normal">(Opsional)</small></label>
                                 @php $editAdminBiayaVal = old('jumlah_biaya', $item->jumlah_biaya); @endphp
                                 <div class="rupiah-field-group">
                                     <div class="input-group">
                                         <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? number_format((int) $editAdminBiayaVal, 0, ',', '.') : '' }}">
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Kosongkan jika tidak ada biaya" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '' && (int)$editAdminBiayaVal > 0) ? number_format((int) $editAdminBiayaVal, 0, ',', '.') : '' }}">
                                     </div>
-                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? (int) $editAdminBiayaVal : '' }}">
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '' && (int)$editAdminBiayaVal > 0) ? (int) $editAdminBiayaVal : '' }}">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
-                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <small class="text-muted" style="font-size: 0.75rem;">Boleh dikosongkan jika kegiatan tanpa biaya</small>
                                         <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label fw-bold small text-dark">Ganti Foto Dokumentasi (Opsional)</label>
-                                @if ($item->dokumentasi)
-                                    <div class="d-flex align-items-center gap-3 mb-2 p-2 bg-light rounded-3 border">
-                                        <img src="{{ asset($item->dokumentasi) }}" alt="Foto saat ini" class="rounded border" style="width: 60px; height: 45px; object-fit: cover;">
-                                        <span class="small text-muted">Foto saat ini tersimpan. Unggah berkas baru hanya jika ingin memperbaruinya.</span>
+                                <label class="form-label fw-bold small text-dark">Tambah / Ganti Foto Dokumentasi <small class="text-muted fw-normal">(Opsional, bisa pilih lebih dari 1 foto)</small></label>
+                                @if (!empty($item->all_dokumentasi))
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2 p-2 bg-light rounded-3 border">
+                                        @foreach ($item->all_dokumentasi as $foto)
+                                            <img src="{{ asset($foto) }}" alt="Foto saat ini" class="rounded border" style="width: 56px; height: 42px; object-fit: cover;">
+                                        @endforeach
+                                        <span class="small text-muted ms-1">{{ count($item->all_dokumentasi) }} foto tersimpan.</span>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="replace_dokumentasi" value="1" id="replaceDokAdmin{{ $item->id }}">
+                                        <label class="form-check-label small text-secondary" for="replaceDokAdmin{{ $item->id }}">Ganti semua foto lama dengan foto yang baru diunggah</label>
                                     </div>
                                 @endif
-                                <input type="file" name="dokumentasi" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp">
-                                <small class="text-muted" style="font-size: 0.75rem;">Maksimal 5 MB (JPG, PNG, WEBP).</small>
+                                <input type="file" name="dokumentasi_files[]" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp" multiple>
+                                <small class="text-muted" style="font-size: 0.75rem;">Maksimal 5 MB/foto (JPG, PNG, WEBP).</small>
                             </div>
 
                             <div class="col-12">
