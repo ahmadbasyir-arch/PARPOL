@@ -13,6 +13,15 @@ class EbmdAsset extends Model
         'category',
         'location',
         'tax_due_date',
+        'vehicle_type',
+        'plate_number',
+        'brand',
+        'model',
+        'asset_year',
+        'chassis_number',
+        'engine_number',
+        'responsible_person',
+        'condition_status',
     ];
 
     protected function casts(): array
@@ -25,5 +34,15 @@ class EbmdAsset extends Model
     public function maintenances(): HasMany
     {
         return $this->hasMany(EbmdMaintenance::class, 'asset_id');
+    }
+
+    public function fuelLogs(): HasMany
+    {
+        return $this->hasMany(EbmdFuelLog::class, 'asset_id');
+    }
+
+    public function vehicleTaxes(): HasMany
+    {
+        return $this->hasMany(EbmdVehicleTax::class, 'asset_id');
     }
 }

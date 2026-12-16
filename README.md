@@ -75,6 +75,13 @@ php artisan db:seed --class=EbmdAdminSeeder
 Admin masuk melalui `/umpeg/pemeliharaan-ebmd/admin/login`. Jangan menggunakan
 kata sandi contoh atau membagikan kredensial admin di repositori.
 
+Panel admin mengelola aset kendaraan (Kaban/operasional) dan elektronik,
+riwayat service, BBM, pajak kendaraan, pembayaran, serta transaksi BKU dan
+kwitansi. Laporan dapat difilter berdasarkan jenis, tanggal, bulan, tahun,
+kategori, dan status pembayaran. Unduhan CSV dapat dibuka di Excel; laporan
+juga dapat dicetak atau disimpan sebagai PDF dari browser. Lampiran kwitansi
+disimpan privat dan hanya dapat diunduh oleh admin yang sudah masuk.
+
 ---
 
 ## 🧪 Pengujian Otomatis (Testing)

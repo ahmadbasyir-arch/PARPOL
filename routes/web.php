@@ -99,6 +99,15 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
         Route::put('/aset/{asset}', [UmpegController::class, 'updatePemeliharaanAsset'])->name('assets.update');
         Route::post('/riwayat', [UmpegController::class, 'storePemeliharaanAdminRecord'])->name('records.store');
         Route::put('/riwayat/{maintenance}', [UmpegController::class, 'updatePemeliharaanRecord'])->name('records.update');
+        Route::post('/bbm', [UmpegController::class, 'storePemeliharaanFuel'])->name('fuel.store');
+        Route::put('/bbm/{fuelLog}', [UmpegController::class, 'updatePemeliharaanFuel'])->name('fuel.update');
+        Route::post('/pajak', [UmpegController::class, 'storePemeliharaanTax'])->name('taxes.store');
+        Route::put('/pajak/{vehicleTax}', [UmpegController::class, 'updatePemeliharaanTax'])->name('taxes.update');
+        Route::post('/bku', [UmpegController::class, 'storePemeliharaanBku'])->name('bku.store');
+        Route::put('/bku/{transaction}', [UmpegController::class, 'updatePemeliharaanBku'])->name('bku.update');
+        Route::get('/laporan', [UmpegController::class, 'pemeliharaanReports'])->name('reports');
+        Route::get('/laporan/export', [UmpegController::class, 'exportPemeliharaanReports'])->name('reports.export');
+        Route::get('/lampiran/{type}/{id}', [UmpegController::class, 'downloadPemeliharaanReceipt'])->name('receipts.download');
     });
 
 });

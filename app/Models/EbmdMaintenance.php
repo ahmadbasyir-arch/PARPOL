@@ -18,6 +18,13 @@ class EbmdMaintenance extends Model
         'cost',
         'payment_status',
         'paid_at',
+        'service_type',
+        'complaint',
+        'action_taken',
+        'technician',
+        'bku_number',
+        'receipt_number',
+        'receipt_path',
     ];
 
     protected function casts(): array

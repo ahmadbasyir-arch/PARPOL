@@ -3,11 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\EbmdAsset;
+use App\Models\EbmdBkuTransaction;
+use App\Models\EbmdFuelLog;
 use App\Models\EbmdMaintenance;
+use App\Models\EbmdVehicleTax;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class UmpegController extends Controller
@@ -91,9 +95,9 @@ class UmpegController extends Controller
             'vehicleCount' => EbmdAsset::where('category', 'kendaraan')->count(),
             'electronicsCount' => EbmdAsset::where('category', 'elektronik')->count(),
             'maintenanceCount' => EbmdMaintenance::count(),
-            'totalCost' => EbmdMaintenance::sum('cost'),
-            'paidTotal' => EbmdMaintenance::where('payment_status', 'lunas')->sum('cost'),
-            'unpaidTotal' => EbmdMaintenance::where('payment_status', 'belum_dibayar')->sum('cost'),
+            'totalCost' => $this->expenseTotal(),
+            'paidTotal' => $this->expenseTotal('lunas'),
+            'unpaidTotal' => $this->expenseTotal('belum_dibayar'),
             'taxDueAssets' => $taxDueAssets,
             'assets' => EbmdAsset::orderBy('name')->get(['id', 'name', 'category']),
         ]);
@@ -117,6 +121,7 @@ class UmpegController extends Controller
             'status' => 'menunggu',
             'payment_status' => 'belum_dibayar',
             'cost' => 0,
+            'complaint' => $validated['description'],
         ]);
 
         return redirect()->route('umpeg.pemeliharaan')
@@ -163,59 +168,45 @@ class UmpegController extends Controller
     public function pemeliharaanAdminDashboard()
     {
         $today = now()->startOfDay();
+        $taxDueAssets = EbmdVehicleTax::with('asset')
+            ->where('payment_status', 'belum_dibayar')
+            ->whereBetween('due_date', [$today, $today->copy()->addDays(30)])
+            ->orderBy('due_date')
+            ->get();
 
         return view('umpeg.pemeliharaan-ebmd.admin.dashboard', [
             'admin' => Auth::guard('umpeg_admin')->user(),
             'vehicleCount' => EbmdAsset::where('category', 'kendaraan')->count(),
             'electronicsCount' => EbmdAsset::where('category', 'elektronik')->count(),
             'maintenanceCount' => EbmdMaintenance::count(),
-            'totalCost' => EbmdMaintenance::sum('cost'),
-            'paidTotal' => EbmdMaintenance::where('payment_status', 'lunas')->sum('cost'),
-            'unpaidTotal' => EbmdMaintenance::where('payment_status', 'belum_dibayar')->sum('cost'),
-            'taxDueAssets' => EbmdAsset::where('category', 'kendaraan')
+            'totalCost' => $this->expenseTotal(),
+            'paidTotal' => $this->expenseTotal('lunas'),
+            'unpaidTotal' => $this->expenseTotal('belum_dibayar'),
+            'taxDueAssets' => $taxDueAssets,
+            'legacyTaxDueAssets' => EbmdAsset::where('category', 'kendaraan')
                 ->whereNotNull('tax_due_date')
                 ->whereBetween('tax_due_date', [$today, $today->copy()->addDays(30)])
+                ->whereDoesntHave('vehicleTaxes')
                 ->orderBy('tax_due_date')
                 ->get(),
             'assets' => EbmdAsset::orderBy('name')->get(),
             'maintenances' => EbmdMaintenance::with('asset')->latest('reported_at')->latest()->get(),
+            'fuelLogs' => EbmdFuelLog::with('asset')->latest('filled_at')->latest()->get(),
+            'vehicleTaxes' => EbmdVehicleTax::with('asset')->latest('due_date')->latest()->get(),
+            'bkuTransactions' => EbmdBkuTransaction::with('asset')->latest('transaction_date')->latest()->get(),
         ]);
     }
 
     public function storePemeliharaanAsset(Request $request)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'asset_code' => ['nullable', 'string', 'max:80', 'unique:ebmd_assets,asset_code'],
-            'category' => ['required', Rule::in(['kendaraan', 'elektronik', 'lainnya'])],
-            'location' => ['nullable', 'string', 'max:150'],
-            'tax_due_date' => ['nullable', 'date', 'required_if:category,kendaraan'],
-        ]);
-
-        if ($validated['category'] !== 'kendaraan') {
-            $validated['tax_due_date'] = null;
-        }
-
-        EbmdAsset::create($validated);
+        EbmdAsset::create($this->validateAsset($request));
 
         return back()->with('success', 'Data aset berhasil ditambahkan.');
     }
 
     public function updatePemeliharaanAsset(Request $request, EbmdAsset $asset)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'asset_code' => ['nullable', 'string', 'max:80', Rule::unique('ebmd_assets', 'asset_code')->ignore($asset->id)],
-            'category' => ['required', Rule::in(['kendaraan', 'elektronik', 'lainnya'])],
-            'location' => ['nullable', 'string', 'max:150'],
-            'tax_due_date' => ['nullable', 'date', 'required_if:category,kendaraan'],
-        ]);
-
-        if ($validated['category'] !== 'kendaraan') {
-            $validated['tax_due_date'] = null;
-        }
-
-        $asset->update($validated);
+        $asset->update($this->validateAsset($request, $asset));
 
         return back()->with('success', 'Data aset berhasil diperbarui.');
     }
@@ -230,14 +221,27 @@ class UmpegController extends Controller
             'status' => ['required', Rule::in(['menunggu', 'diproses', 'selesai', 'ditolak'])],
             'cost' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
             'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+            'service_type' => ['nullable', 'string', 'max:100'],
+            'complaint' => ['nullable', 'string', 'max:3000'],
+            'action_taken' => ['nullable', 'string', 'max:3000'],
+            'technician' => ['nullable', 'string', 'max:150'],
+            'bku_number' => ['nullable', 'string', 'max:80'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ], [
             'item_name.required_without' => 'Pilih aset atau isi nama barang.',
         ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
 
         EbmdMaintenance::create([
             ...$validated,
             'payment_status' => $validated['payment_status'],
             'paid_at' => $validated['payment_status'] === 'lunas' ? today() : null,
+            'complaint' => $validated['complaint'] ?? $validated['description'],
         ]);
 
         return back()->with('success', 'Riwayat pemeliharaan berhasil dicatat.');
@@ -251,12 +255,339 @@ class UmpegController extends Controller
             'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
             'reported_at' => ['required', 'date'],
             'description' => ['required', 'string', 'max:3000'],
+            'service_type' => ['nullable', 'string', 'max:100'],
+            'complaint' => ['nullable', 'string', 'max:3000'],
+            'action_taken' => ['nullable', 'string', 'max:3000'],
+            'technician' => ['nullable', 'string', 'max:150'],
+            'bku_number' => ['nullable', 'string', 'max:80'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ]);
 
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['complaint'] = $validated['complaint'] ?? $validated['description'];
         $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? ($maintenance->paid_at ?? today()) : null;
         $maintenance->update($validated);
 
         return back()->with('success', 'Data pemeliharaan berhasil diperbarui.');
+    }
+
+    public function storePemeliharaanFuel(Request $request)
+    {
+        $validated = $request->validate([
+            'asset_id' => ['required', 'integer', Rule::exists('ebmd_assets', 'id')->where('category', 'kendaraan')],
+            'filled_at' => ['required', 'date'],
+            'fuel_type' => ['required', 'string', 'max:60'],
+            'liters' => ['required', 'numeric', 'gt:0', 'max:99999999.99'],
+            'cost' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
+            'bku_number' => ['nullable', 'string', 'max:80'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+            'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? today() : null;
+        EbmdFuelLog::create($validated);
+
+        return back()->with('success', 'Penggunaan BBM berhasil dicatat.');
+    }
+
+    public function updatePemeliharaanFuel(Request $request, EbmdFuelLog $fuelLog)
+    {
+        $validated = $request->validate([
+            'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+            'bku_number' => ['nullable', 'string', 'max:80'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? ($fuelLog->paid_at ?? today()) : null;
+        $fuelLog->update($validated);
+
+        return back()->with('success', 'Data pembayaran BBM berhasil diperbarui.');
+    }
+
+    public function storePemeliharaanTax(Request $request)
+    {
+        $validated = $request->validate([
+            'asset_id' => ['required', 'integer', Rule::exists('ebmd_assets', 'id')->where('category', 'kendaraan')],
+            'tax_type' => ['required', 'string', 'max:60'],
+            'due_date' => ['required', 'date'],
+            'paid_at' => ['nullable', 'date'],
+            'amount' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
+            'bku_number' => ['nullable', 'string', 'max:80'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+            'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? ($validated['paid_at'] ?? today()) : null;
+        EbmdVehicleTax::create($validated);
+        EbmdAsset::whereKey($validated['asset_id'])->update(['tax_due_date' => $validated['due_date']]);
+
+        return back()->with('success', 'Data pajak kendaraan berhasil dicatat.');
+    }
+
+    public function updatePemeliharaanTax(Request $request, EbmdVehicleTax $vehicleTax)
+    {
+        $validated = $request->validate([
+            'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+            'paid_at' => ['nullable', 'date'],
+            'bku_number' => ['nullable', 'string', 'max:80'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? ($validated['paid_at'] ?? $vehicleTax->paid_at ?? today()) : null;
+        $vehicleTax->update($validated);
+
+        return back()->with('success', 'Status pembayaran pajak berhasil diperbarui.');
+    }
+
+    public function storePemeliharaanBku(Request $request)
+    {
+        $validated = $request->validate([
+            'bku_number' => ['required', 'string', 'max:80', 'unique:ebmd_bku_transactions,bku_number'],
+            'transaction_date' => ['required', 'date'],
+            'description' => ['required', 'string', 'max:3000'],
+            'expense_category' => ['required', Rule::in(['pemeliharaan', 'bbm', 'pajak', 'lainnya'])],
+            'asset_id' => ['nullable', 'integer', 'exists:ebmd_assets,id'],
+            'amount' => ['required', 'numeric', 'min:0', 'max:999999999999.99'],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+            'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? today() : null;
+        EbmdBkuTransaction::create($validated);
+
+        return back()->with('success', 'Transaksi BKU dan kwitansi berhasil dicatat.');
+    }
+
+    public function updatePemeliharaanBku(Request $request, EbmdBkuTransaction $transaction)
+    {
+        $validated = $request->validate([
+            'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
+            'receipt_number' => ['nullable', 'string', 'max:80'],
+            'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
+        ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('ebmd/receipts', 'local');
+            unset($validated['receipt']);
+        }
+
+        $validated['paid_at'] = $validated['payment_status'] === 'lunas' ? ($transaction->paid_at ?? today()) : null;
+        $transaction->update($validated);
+
+        return back()->with('success', 'Data transaksi BKU berhasil diperbarui.');
+    }
+
+    public function downloadPemeliharaanReceipt(string $type, int $id)
+    {
+        $path = match ($type) {
+            'maintenance' => EbmdMaintenance::findOrFail($id)->receipt_path,
+            'fuel' => EbmdFuelLog::findOrFail($id)->receipt_path,
+            'tax' => EbmdVehicleTax::findOrFail($id)->receipt_path,
+            'bku' => EbmdBkuTransaction::findOrFail($id)->receipt_path,
+            default => abort(404),
+        };
+
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->download($path);
+    }
+
+    public function pemeliharaanReports(Request $request)
+    {
+        $filters = $this->validateReportFilters($request);
+
+        return view('umpeg.pemeliharaan-ebmd.admin.reports', [
+            'admin' => Auth::guard('umpeg_admin')->user(),
+            'filters' => $filters,
+            'rows' => $this->reportRows($filters),
+            'types' => $this->reportTypes(),
+        ]);
+    }
+
+    public function exportPemeliharaanReports(Request $request)
+    {
+        $filters = $this->validateReportFilters($request);
+        $rows = $this->reportRows($filters);
+
+        return response()->streamDownload(function () use ($rows) {
+            $output = fopen('php://output', 'w');
+            fwrite($output, "\xEF\xBB\xBF");
+            fputcsv($output, ['Tanggal', 'Jenis', 'Aset/Kendaraan', 'Uraian', 'Jumlah', 'Status Pembayaran', 'Nomor BKU', 'Nomor Kwitansi']);
+            foreach ($rows as $row) {
+                fputcsv($output, $row);
+            }
+            fclose($output);
+        }, 'laporan-pemeliharaan-ebmd.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    private function validateAsset(Request $request, ?EbmdAsset $asset = null): array
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'asset_code' => ['nullable', 'string', 'max:80', Rule::unique('ebmd_assets', 'asset_code')->ignore($asset?->id)],
+            'category' => ['required', Rule::in(['kendaraan', 'elektronik', 'lainnya'])],
+            'vehicle_type' => ['nullable', 'required_if:category,kendaraan', Rule::in(['kaban', 'operasional'])],
+            'plate_number' => ['nullable', 'string', 'max:20'],
+            'brand' => ['nullable', 'string', 'max:100'],
+            'model' => ['nullable', 'string', 'max:100'],
+            'asset_year' => ['nullable', 'integer', 'min:1900', 'max:2100'],
+            'chassis_number' => ['nullable', 'string', 'max:100'],
+            'engine_number' => ['nullable', 'string', 'max:100'],
+            'location' => ['nullable', 'string', 'max:150'],
+            'responsible_person' => ['nullable', 'string', 'max:150'],
+            'condition_status' => ['nullable', Rule::in(['baik', 'rusak_ringan', 'rusak_berat'])],
+            'tax_due_date' => ['nullable', 'date', 'required_if:category,kendaraan'],
+        ]);
+
+        if ($validated['category'] !== 'kendaraan') {
+            $validated['vehicle_type'] = null;
+            $validated['plate_number'] = null;
+            $validated['chassis_number'] = null;
+            $validated['engine_number'] = null;
+            $validated['tax_due_date'] = null;
+        }
+
+        return $validated;
+    }
+
+    private function expenseTotal(?string $paymentStatus = null): float
+    {
+        $maintenance = EbmdMaintenance::when($paymentStatus, fn ($query) => $query->where('payment_status', $paymentStatus))->sum('cost');
+        $fuel = EbmdFuelLog::when($paymentStatus, fn ($query) => $query->where('payment_status', $paymentStatus))->sum('cost');
+        $tax = EbmdVehicleTax::when($paymentStatus, fn ($query) => $query->where('payment_status', $paymentStatus))->sum('amount');
+
+        return (float) $maintenance + (float) $fuel + (float) $tax;
+    }
+
+    private function reportTypes(): array
+    {
+        return [
+            'all' => 'Semua transaksi',
+            'kendaraan_kaban' => 'Kendaraan dinas Kaban',
+            'kendaraan_operasional' => 'Kendaraan operasional',
+            'elektronik' => 'Barang elektronik',
+            'pemeliharaan' => 'Pemeliharaan dan service',
+            'bbm' => 'Penggunaan BBM',
+            'pajak' => 'Pembayaran pajak',
+            'bku' => 'BKU dan kwitansi',
+            'pengeluaran' => 'Pengeluaran keseluruhan',
+        ];
+    }
+
+    private function validateReportFilters(Request $request): array
+    {
+        return $request->validate([
+            'type' => ['nullable', Rule::in(array_keys($this->reportTypes()))],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+            'month' => ['nullable', 'integer', 'between:1,12'],
+            'year' => ['nullable', 'integer', 'between:1900,2100'],
+            'category' => ['nullable', Rule::in(['kendaraan', 'elektronik', 'pemeliharaan', 'bbm', 'pajak', 'lainnya'])],
+            'payment_status' => ['nullable', Rule::in(['belum_dibayar', 'lunas'])],
+        ]) + ['type' => $request->input('type', 'all')];
+    }
+
+    private function reportRows(array $filters): array
+    {
+        $type = $filters['type'] ?? 'all';
+        $rows = [];
+        $dateFilter = function ($query, string $column) use ($filters) {
+            if (! empty($filters['from'])) $query->whereDate($column, '>=', $filters['from']);
+            if (! empty($filters['to'])) $query->whereDate($column, '<=', $filters['to']);
+            if (! empty($filters['month'])) $query->whereMonth($column, $filters['month']);
+            if (! empty($filters['year'])) $query->whereYear($column, $filters['year']);
+            return $query;
+        };
+        $paymentFilter = function ($query) use ($filters) {
+            if (! empty($filters['payment_status'])) $query->where('payment_status', $filters['payment_status']);
+            return $query;
+        };
+
+        if (in_array($type, ['all', 'kendaraan_kaban', 'kendaraan_operasional', 'elektronik'], true)
+            && (! isset($filters['category']) || in_array($filters['category'], ['kendaraan', 'elektronik', 'lainnya'], true))) {
+            $assets = $dateFilter(EbmdAsset::query(), 'created_at')
+                ->when($type === 'kendaraan_kaban', fn ($query) => $query->where('category', 'kendaraan')->where('vehicle_type', 'kaban'))
+                ->when($type === 'kendaraan_operasional', fn ($query) => $query->where('category', 'kendaraan')->where('vehicle_type', 'operasional'))
+                ->when($type === 'elektronik', fn ($query) => $query->where('category', 'elektronik'))
+                ->when($type === 'all' && ($filters['category'] ?? null) === 'kendaraan', fn ($query) => $query->where('category', 'kendaraan'))
+                ->when($type === 'all' && ($filters['category'] ?? null) === 'elektronik', fn ($query) => $query->where('category', 'elektronik'))
+                ->when($type === 'all' && ($filters['category'] ?? null) === 'lainnya', fn ($query) => $query->where('category', 'lainnya'))
+                ->get();
+            foreach ($assets as $asset) {
+                $rows[] = [$asset->created_at->format('Y-m-d'), ucfirst($asset->category), $asset->name, trim(($asset->plate_number ?? '').' '.($asset->brand ?? '').' '.($asset->model ?? '')), '', '', '', ''];
+            }
+        }
+
+        if (in_array($type, ['all', 'pengeluaran', 'pemeliharaan'], true) && (! isset($filters['category']) || in_array($filters['category'], ['pemeliharaan', 'kendaraan', 'elektronik'], true))) {
+            $records = $paymentFilter($dateFilter(EbmdMaintenance::with('asset'), 'reported_at'))
+                ->when(isset($filters['category']) && in_array($filters['category'], ['kendaraan', 'elektronik'], true), fn ($query) => $query->whereHas('asset', fn ($assetQuery) => $assetQuery->where('category', $filters['category'])))
+                ->get();
+            foreach ($records as $record) {
+                $rows[] = [$record->reported_at->format('Y-m-d'), 'Pemeliharaan', $record->asset_name, $record->service_type ?: $record->description, (float) $record->cost, $record->payment_status, $record->bku_number, $record->receipt_number];
+            }
+        }
+
+        if (in_array($type, ['all', 'pengeluaran', 'bbm'], true) && (! isset($filters['category']) || in_array($filters['category'], ['bbm', 'kendaraan'], true))) {
+            $records = $paymentFilter($dateFilter(EbmdFuelLog::with('asset'), 'filled_at'))->get();
+            foreach ($records as $record) {
+                $rows[] = [$record->filled_at->format('Y-m-d'), 'BBM', $record->asset->name, $record->fuel_type.' · '.$record->liters.' liter', (float) $record->cost, $record->payment_status, $record->bku_number, $record->receipt_number];
+            }
+        }
+
+        if (in_array($type, ['all', 'pengeluaran', 'pajak'], true) && (! isset($filters['category']) || in_array($filters['category'], ['pajak', 'kendaraan'], true))) {
+            $records = $paymentFilter($dateFilter(EbmdVehicleTax::with('asset'), 'due_date'))->get();
+            foreach ($records as $record) {
+                $rows[] = [$record->due_date->format('Y-m-d'), 'Pajak', $record->asset->name, $record->tax_type, (float) $record->amount, $record->payment_status, $record->bku_number, $record->receipt_number];
+            }
+        }
+
+        if (in_array($type, ['all', 'bku'], true) && (! isset($filters['category']) || in_array($filters['category'], ['lainnya', 'pemeliharaan', 'bbm', 'pajak'], true))) {
+            $records = $paymentFilter($dateFilter(EbmdBkuTransaction::with('asset'), 'transaction_date'))
+                ->when(isset($filters['category']) && in_array($filters['category'], ['pemeliharaan', 'bbm', 'pajak'], true), fn ($query) => $query->where('expense_category', $filters['category']))
+                ->get();
+            foreach ($records as $record) {
+                $rows[] = [$record->transaction_date->format('Y-m-d'), 'BKU '.$record->expense_category, $record->asset?->name ?? '—', $record->description, (float) $record->amount, $record->payment_status, $record->bku_number, $record->receipt_number];
+            }
+        }
+
+        usort($rows, fn (array $a, array $b) => strcmp($b[0], $a[0]));
+
+        return $rows;
     }
 
     public function adminDashboard()
