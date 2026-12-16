@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ParpolController;
 use App\Http\Controllers\PendidikanPolitikController;
 use App\Http\Controllers\PortalController;
+use App\Http\Controllers\UmpegController;
+use App\Http\Controllers\UmpegManagementController;
 use App\Http\Controllers\WasbangController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +59,92 @@ Route::prefix('wasbang')->name('wasbang.')->group(function () {
     Route::get('/persiapan/{id}/cetak-sppd', [WasbangController::class, 'cetakSppd'])->name('persiapan.cetak_sppd');
     Route::get('/persiapan/{id}/cetak-pemberitahuan', [WasbangController::class, 'cetakPemberitahuan'])->name('persiapan.cetak_pemberitahuan');
     Route::get('/persiapan/{id}/download/{jenis}', [WasbangController::class, 'downloadPersiapan'])->name('persiapan.download');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Modul UMPEG (Peminjaman & Pemeliharaan EBMD)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('umpeg')->name('umpeg.')->group(function () {
+
+    // Dashboard utama UMPEG
+    Route::get('/', [UmpegController::class, 'index'])
+        ->name('dashboard');
+
+    // Landing page Peminjaman EBMD
+    Route::get('/peminjaman-ebmd', [UmpegController::class, 'peminjaman'])
+        ->name('peminjaman');
+
+    // Halaman Login Peminjaman EBMD
+    Route::get('/peminjaman-ebmd/login', [UmpegController::class, 'login'])
+        ->name('peminjaman.login');
+    Route::post('/peminjaman-ebmd/login', [UmpegController::class, 'authenticate'])
+        ->middleware('throttle:5,1')
+        ->name('peminjaman.login.submit');
+    Route::post('/peminjaman-ebmd/logout', [UmpegController::class, 'logout'])
+        ->middleware('umpeg.role:umpeg_admin,umpeg_super_admin')
+        ->name('peminjaman.logout');
+
+    // Landing page Pemeliharaan EBMD
+    Route::get('/pemeliharaan-ebmd', [UmpegController::class, 'pemeliharaan'])
+        ->name('pemeliharaan');
+
+    Route::post('/pemeliharaan-ebmd/laporan', [UmpegController::class, 'submitMaintenance'])
+        ->middleware('throttle:10,1')
+        ->name('pemeliharaan.report');
+
+    Route::get('/admin/dashboard', [UmpegController::class, 'adminDashboard'])
+        ->middleware('umpeg.role:umpeg_admin,umpeg_super_admin')
+        ->name('admin.dashboard');
+
+    Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
+        ->middleware('umpeg.role:umpeg_super_admin')
+        ->name('super-admin.dashboard');
+
+    Route::middleware('umpeg.role:umpeg_admin,umpeg_super_admin')->prefix('/admin')->name('management.')->group(function () {
+        Route::get('/barang', [UmpegManagementController::class, 'assets'])->name('assets');
+        Route::post('/barang', [UmpegManagementController::class, 'storeAsset'])->name('assets.store');
+        Route::put('/barang/{asset}', [UmpegManagementController::class, 'updateAsset'])->name('assets.update');
+        Route::delete('/barang/{asset}', [UmpegManagementController::class, 'destroyAsset'])->name('assets.destroy');
+
+        Route::get('/pegawai', [UmpegManagementController::class, 'employees'])->name('employees');
+        Route::post('/pegawai', [UmpegManagementController::class, 'storeEmployee'])->name('employees.store');
+        Route::put('/pegawai/{employee}', [UmpegManagementController::class, 'updateEmployee'])->name('employees.update');
+        Route::delete('/pegawai/{employee}', [UmpegManagementController::class, 'destroyEmployee'])->name('employees.destroy');
+
+        Route::get('/ruangan', [UmpegManagementController::class, 'rooms'])->name('rooms');
+        Route::post('/ruangan', [UmpegManagementController::class, 'storeRoom'])->name('rooms.store');
+        Route::put('/ruangan/{room}', [UmpegManagementController::class, 'updateRoom'])->name('rooms.update');
+        Route::delete('/ruangan/{room}', [UmpegManagementController::class, 'destroyRoom'])->name('rooms.destroy');
+
+        Route::get('/peminjaman', [UmpegManagementController::class, 'loans'])->name('loans');
+        Route::post('/peminjaman', [UmpegManagementController::class, 'storeLoan'])->name('loans.store');
+        Route::patch('/peminjaman/{loan}/kembali', [UmpegManagementController::class, 'returnLoan'])->name('loans.return');
+
+        Route::get('/dokumen', [UmpegManagementController::class, 'documents'])->name('documents');
+        Route::post('/dokumen', [UmpegManagementController::class, 'storeDocument'])->name('documents.store');
+        Route::get('/dokumen/{document}/unduh', [UmpegManagementController::class, 'downloadDocument'])->name('documents.download');
+        Route::delete('/dokumen/{document}', [UmpegManagementController::class, 'destroyDocument'])->name('documents.destroy');
+
+        Route::get('/laporan', [UmpegManagementController::class, 'reports'])->name('reports');
+    });
+
+    Route::get('/pemeliharaan-ebmd/admin/login', [UmpegController::class, 'pemeliharaanAdminLogin'])
+        ->name('pemeliharaan.admin.login');
+    Route::post('/pemeliharaan-ebmd/admin/login', [UmpegController::class, 'pemeliharaanAdminAuthenticate'])
+        ->middleware('throttle:5,1')
+        ->name('pemeliharaan.admin.authenticate');
+
+    Route::middleware('umpeg.admin')->prefix('/pemeliharaan-ebmd/admin')->name('pemeliharaan.admin.')->group(function () {
+        Route::get('/', [UmpegController::class, 'pemeliharaanAdminDashboard'])->name('dashboard');
+        Route::post('/logout', [UmpegController::class, 'pemeliharaanAdminLogout'])->name('logout');
+        Route::post('/aset', [UmpegController::class, 'storePemeliharaanAsset'])->name('assets.store');
+        Route::put('/aset/{asset}', [UmpegController::class, 'updatePemeliharaanAsset'])->name('assets.update');
+        Route::post('/riwayat', [UmpegController::class, 'storePemeliharaanAdminRecord'])->name('records.store');
+        Route::put('/riwayat/{maintenance}', [UmpegController::class, 'updatePemeliharaanRecord'])->name('records.update');
+    });
+
 });
 
 /*

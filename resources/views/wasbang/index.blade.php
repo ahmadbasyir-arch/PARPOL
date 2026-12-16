@@ -103,6 +103,7 @@
     }
 
     .card-kegiatan:hover {
+        background-color: #ffffff;
         transform: translateY(-5px);
         box-shadow: 0 18px 36px -4px rgba(185, 28, 28, 0.12);
         border-color: #fca5a5;

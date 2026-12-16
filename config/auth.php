@@ -42,6 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'umpeg_admin' => [
+            'driver' => 'session',
+            'provider' => 'umpeg_admins',
+        ],
     ],
 
     /*
@@ -65,6 +69,10 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+        'umpeg_admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\EbmdAdmin::class,
         ],
 
         // 'users' => [

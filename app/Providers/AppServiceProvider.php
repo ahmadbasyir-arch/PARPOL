@@ -24,8 +24,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $host = request()->getHost();
-        if (str_contains($host, 'pinggy.link') || str_contains($host, 'devtunnels.ms')) {
+        $request = request();
+        $host = $request->getHost();
+        $forwardedProto = strtolower(trim(explode(',', (string) $request->header('X-Forwarded-Proto'))[0]));
+
+        if (
+            str_contains($host, 'devtunnels.ms')
+            || str_contains($host, 'pinggy.link')
+            || str_contains($host, 'lhr.life')
+            || $forwardedProto === 'https'
+        ) {
             URL::forceScheme('https');
         }
 

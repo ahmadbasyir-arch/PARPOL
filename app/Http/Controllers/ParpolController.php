@@ -70,6 +70,10 @@ class ParpolController extends Controller
 
         // Data Realisasi Pendidikan Politik (Banpol)
         $dikpols = \App\Models\PendidikanPolitik::with('parpol')->get();
+        $dikpolByParpol = $dikpols
+            ->filter(fn ($d) => $d->parpol !== null)
+            ->sortBy(fn ($d) => $d->parpol->nomor_urut)
+            ->groupBy('parpol_id');
         $totalDikpol = $dikpols->count();
         $totalBiayaDikpol = $dikpols->sum('jumlah_biaya');
         $totalPesertaDikpol = $dikpols->sum('peserta_jumlah');
@@ -88,6 +92,7 @@ class ParpolController extends Controller
             'totalSkBlm',
             'aspirasiTerbaru',
             'dikpols',
+            'dikpolByParpol',
             'totalDikpol',
             'totalBiayaDikpol',
             'totalPesertaDikpol',
@@ -215,6 +220,8 @@ class ParpolController extends Controller
             'no_sk' => 'required|string|max:255',
             'tanggal_sk' => 'nullable|string|max:100',
             'sk3p3' => 'required|string|in:Ada,Dalam Proses,Belum Ada',
+            'sk3p3_dokumen' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp|max:10240',
+            'sk3p3_ttd_foto' => 'nullable|file|mimes:pdf,jpg,jpeg,png,webp|max:10240',
             'lo_nama' => 'nullable|string|max:255',
             'lo_hp' => 'nullable|string|max:50',
             'alamat' => 'nullable|string|max:500',
@@ -236,6 +243,8 @@ class ParpolController extends Controller
         ]);
 
         unset($validated['logo']);
+        unset($validated['sk3p3_dokumen']);
+        unset($validated['sk3p3_ttd_foto']);
         $validated['warna_primer'] = filled($validated['warna_primer'] ?? null) ? $validated['warna_primer'] : '#b91c1c';
         $validated['lo_nama'] = filled($validated['lo_nama'] ?? null) ? $validated['lo_nama'] : '-';
         $validated['alamat'] = filled($validated['alamat'] ?? null) ? $validated['alamat'] : '-';
@@ -284,6 +293,8 @@ class ParpolController extends Controller
         $data['kabupaten'] = 'Tanah Laut';
         $data['provinsi'] = 'Kalimantan Selatan';
         $data['logo'] = $this->saveLogoUpload($request, $data['akronim']) ?? 'images/logo-parpol.svg';
+        $data['sk3p3_dokumen'] = $this->saveSk3p3File($request, 'sk3p3_dokumen', 'sk3p3', $data['akronim']);
+        $data['sk3p3_ttd_foto'] = $this->saveSk3p3File($request, 'sk3p3_ttd_foto', 'ttd-surat', $data['akronim']);
 
         $parpol = Parpol::create($data);
 
@@ -303,6 +314,14 @@ class ParpolController extends Controller
         $uploadedLogo = $this->saveLogoUpload($request, $data['akronim'], $parpol->getRawOriginal('logo'));
         if ($uploadedLogo !== null) {
             $data['logo'] = $uploadedLogo;
+        }
+        $uploadedSk3p3 = $this->saveSk3p3File($request, 'sk3p3_dokumen', 'sk3p3', $data['akronim'], $parpol->sk3p3_dokumen);
+        if ($uploadedSk3p3 !== null) {
+            $data['sk3p3_dokumen'] = $uploadedSk3p3;
+        }
+        $uploadedTtdFoto = $this->saveSk3p3File($request, 'sk3p3_ttd_foto', 'ttd-surat', $data['akronim'], $parpol->sk3p3_ttd_foto);
+        if ($uploadedTtdFoto !== null) {
+            $data['sk3p3_ttd_foto'] = $uploadedTtdFoto;
         }
 
         $parpol->update($data);
@@ -338,11 +357,48 @@ class ParpolController extends Controller
             }
         }
 
+        foreach ([$parpol->sk3p3_dokumen, $parpol->sk3p3_ttd_foto] as $docFile) {
+            if ($docFile && str_starts_with($docFile, 'uploads/sk3p3/')) {
+                $documentPath = public_path($docFile);
+                if (File::exists($documentPath)) {
+                    File::delete($documentPath);
+                }
+            }
+        }
+
         $akronim = $parpol->akronim;
         $namaPartai = $parpol->nama_partai;
         $parpol->delete();
 
         return back()->with('success', 'Partai politik "' . $akronim . ' (' . $namaPartai . ')" berhasil dihapus. Total terdaftar kini ' . Parpol::count() . ' partai.');
+    }
+
+    /**
+     * Simpan berkas hasil pindai SK3P3 atau foto/tanda tangan surat ke public/uploads/sk3p3.
+     */
+    private function saveSk3p3File(Request $request, string $fieldName, string $prefix, string $akronim, ?string $oldDocument = null): ?string
+    {
+        if (!$request->hasFile($fieldName)) {
+            return null;
+        }
+
+        if ($oldDocument && str_starts_with($oldDocument, 'uploads/sk3p3/')) {
+            $oldPath = public_path($oldDocument);
+            if (File::exists($oldPath)) {
+                File::delete($oldPath);
+            }
+        }
+
+        $directory = public_path('uploads/sk3p3');
+        if (!File::exists($directory)) {
+            File::makeDirectory($directory, 0755, true);
+        }
+
+        $file = $request->file($fieldName);
+        $filename = $prefix . '-' . Str::slug($akronim) . '-' . time() . '-' . Str::random(5) . '.' . $file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return 'uploads/sk3p3/' . $filename;
     }
 
     /**

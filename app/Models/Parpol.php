@@ -27,6 +27,8 @@ class Parpol extends Model
         'kabupaten',
         'provinsi',
         'sk3p3',
+        'sk3p3_dokumen',
+        'sk3p3_ttd_foto',
         'visi',
         'misi',
     ];

@@ -21,6 +21,8 @@ class PendidikanPolitikController extends Controller
         // Validasi input
         $rules = [
             'nama_kegiatan' => 'required|string|max:255',
+            'jenis_kegiatan' => 'nullable|string|max:100',
+            'pemimpin_rapat' => 'nullable|string|max:255',
             'tanggal_pelaksanaan' => 'required|string|max:100',
             'tempat_pelaksanaan' => 'required|string|max:255',
             'peserta_jumlah' => 'required|integer|min:1',
@@ -74,6 +76,8 @@ class PendidikanPolitikController extends Controller
         PendidikanPolitik::create([
             'parpol_id' => $parpolId,
             'nama_kegiatan' => $validated['nama_kegiatan'],
+            'jenis_kegiatan' => $validated['jenis_kegiatan'] ?? 'Pendidikan Politik',
+            'pemimpin_rapat' => $validated['pemimpin_rapat'] ?? null,
             'tanggal_pelaksanaan' => PendidikanPolitik::formatIndonesia($validated['tanggal_pelaksanaan']),
             'tempat_pelaksanaan' => $validated['tempat_pelaksanaan'],
             'peserta_jumlah' => $totalPeserta,
@@ -104,6 +108,8 @@ class PendidikanPolitikController extends Controller
 
         $rules = [
             'nama_kegiatan' => 'required|string|max:255',
+            'jenis_kegiatan' => 'nullable|string|max:100',
+            'pemimpin_rapat' => 'nullable|string|max:255',
             'tanggal_pelaksanaan' => 'required|string|max:100',
             'tempat_pelaksanaan' => 'required|string|max:255',
             'peserta_jumlah' => 'required|integer|min:1',
@@ -142,6 +148,8 @@ class PendidikanPolitikController extends Controller
         }
 
         $kegiatan->nama_kegiatan = $validated['nama_kegiatan'];
+        $kegiatan->jenis_kegiatan = $validated['jenis_kegiatan'] ?? ($kegiatan->jenis_kegiatan ?: 'Pendidikan Politik');
+        $kegiatan->pemimpin_rapat = $validated['pemimpin_rapat'] ?? null;
         $kegiatan->tanggal_pelaksanaan = PendidikanPolitik::formatIndonesia($validated['tanggal_pelaksanaan']);
         $kegiatan->tempat_pelaksanaan = $validated['tempat_pelaksanaan'];
         $kegiatan->peserta_jumlah = (int) $validated['peserta_jumlah'];

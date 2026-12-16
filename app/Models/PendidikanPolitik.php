@@ -10,6 +10,8 @@ class PendidikanPolitik extends Model
     protected $fillable = [
         'parpol_id',
         'nama_kegiatan',
+        'jenis_kegiatan',
+        'pemimpin_rapat',
         'tanggal_pelaksanaan',
         'tempat_pelaksanaan',
         'peserta_jumlah',
