@@ -48,10 +48,12 @@
             <a href="{{ route('umpeg.admin.dashboard') }}"><i class="bi bi-grid me-2"></i>Dashboard</a>
             <a href="{{ route('umpeg.management.assets') }}" class="{{ request()->routeIs('umpeg.management.assets*') ? 'active' : '' }}"><i class="bi bi-box-seam me-2"></i>Data Barang</a>
             <a href="{{ route('umpeg.management.employees') }}" class="{{ request()->routeIs('umpeg.management.employees*') ? 'active' : '' }}"><i class="bi bi-people me-2"></i>Data Pegawai</a>
+            <a href="{{ route('umpeg.management.integrity-pacts') }}" class="{{ request()->routeIs('umpeg.management.integrity-pacts*') ? 'active' : '' }}"><i class="bi bi-pen me-2"></i>Pakta Integritas ASN</a>
             <a href="{{ route('umpeg.management.rooms') }}" class="{{ request()->routeIs('umpeg.management.rooms*') ? 'active' : '' }}"><i class="bi bi-building me-2"></i>Data Ruangan</a>
-            <a href="{{ route('umpeg.management.loans') }}" class="{{ request()->routeIs('umpeg.management.loans*') ? 'active' : '' }}"><i class="bi bi-arrow-left-right me-2"></i>Peminjaman</a>
-            <a href="{{ route('umpeg.management.documents') }}" class="{{ request()->routeIs('umpeg.management.documents*') ? 'active' : '' }}"><i class="bi bi-file-earmark-text me-2"></i>Dokumen</a>
+            <a href="{{ route('umpeg.management.kir') }}" class="{{ request()->routeIs('umpeg.management.kir*') ? 'active' : '' }}"><i class="bi bi-clipboard2-check me-2"></i>KIR / Cek Ruangan</a>
+            <a href="{{ route('umpeg.management.placements') }}" class="{{ request()->routeIs('umpeg.management.placements*') ? 'active' : '' }}"><i class="bi bi-person-check me-2"></i>Penempatan Barang</a>
             <a href="{{ route('umpeg.management.reports') }}" class="{{ request()->routeIs('umpeg.management.reports*') ? 'active' : '' }}"><i class="bi bi-file-bar-graph me-2"></i>Laporan</a>
+            <a href="{{ route('umpeg.management.activities') }}" class="{{ request()->routeIs('umpeg.management.activities') ? 'active' : '' }}"><i class="bi bi-clock-history me-2"></i>Riwayat Aktivitas</a>
             <hr>
             <a href="{{ route('umpeg.peminjaman') }}"><i class="bi bi-box-arrow-left me-2"></i>Kembali ke E-BMD</a>
             <form action="{{ route('umpeg.peminjaman.logout') }}" method="POST" class="mt-2">

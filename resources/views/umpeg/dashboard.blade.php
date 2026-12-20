@@ -264,16 +264,16 @@
                             <i class="bi bi-arrow-left-right"></i>
                         </div>
 
-                        <h5>Peminjaman EBMD</h5>
+                        <h5>Pengelolaan E-BMD</h5>
 
                         <p>
-                            Pengelolaan data barang, pencatatan
-                            transaksi peminjaman, pengembalian,
-                            dan administrasi dokumen.
+                            Pengelolaan data barang, pegawai, ruangan,
+                            penanggung jawab ASN, Pakta Integritas,
+                            KIR, dan laporan inventaris.
                         </p>
 
                         <div class="service-action">
-                            <span>Buka Layanan Peminjaman</span>
+                            <span>Buka Pengelolaan E-BMD</span>
                             <i class="bi bi-arrow-right"></i>
                         </div>
 

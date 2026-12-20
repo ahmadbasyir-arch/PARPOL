@@ -21,7 +21,6 @@
             <div class="col-md-3"><label class="form-label" for="asset_brand">Merk / tipe</label><input id="asset_brand" name="brand" class="form-control" maxlength="255"></div>
             <div class="col-md-3"><label class="form-label" for="asset_year">Tahun pembelian</label><input id="asset_year" name="purchase_year" type="number" min="1900" max="2200" class="form-control"></div>
             <div class="col-md-3"><label class="form-label" for="asset_condition">Kondisi</label><input id="asset_condition" name="condition_status" class="form-control" maxlength="100"></div>
-            <div class="col-md-4"><label class="form-label" for="asset_room">Ruangan</label><select id="asset_room" name="room_id" class="form-select"><option value="">Pilih ruangan</option>@foreach ($rooms as $room)<option value="{{ $room->id }}">{{ $room->code }} — {{ $room->name }}</option>@endforeach</select></div>
             <div class="col-md-4"><label class="form-label" for="asset_location">Lokasi / unit</label><input id="asset_location" name="location" class="form-control" maxlength="255"></div>
             <div class="col-md-4"><label class="form-label" for="asset_value">Nilai perolehan (Rp)</label><input id="asset_value" name="acquisition_value" type="number" min="0" step="0.01" class="form-control"></div>
             <div class="col-12"><button class="btn btn-primary" type="submit"><i class="bi bi-plus-lg me-1"></i>Tambah Barang</button></div>
@@ -39,7 +38,7 @@
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle">
-                <thead><tr><th>Nama / kode</th><th>Kategori</th><th>Register</th><th>Merk / tahun</th><th>Nilai</th><th>Kondisi</th><th>Ruangan / unit</th><th>Status</th><th>Aksi</th></tr></thead>
+                <thead><tr><th>Nama / kode</th><th>Kategori</th><th>Register</th><th>Merk / tahun</th><th>Nilai</th><th>Kondisi</th><th>Penanggung jawab / ruangan</th><th>Status</th><th>Aksi</th></tr></thead>
                 <tbody>
                 @forelse ($assets as $asset)
                     <tr>
@@ -71,7 +70,7 @@
                         <td>{{ $asset->brand ?: '—' }}<div class="small text-muted">{{ $asset->purchase_year ?: 'Tahun tidak tercatat' }}</div></td>
                         <td>{{ $asset->acquisition_value !== null ? 'Rp '.number_format((float) $asset->acquisition_value, 0, ',', '.') : '—' }}</td>
                         <td>{{ $asset->condition_status ?: '—' }}</td>
-                        <td>{{ $asset->room?->name ?: ($asset->location ?: $asset->sub_unit_name ?: '—') }}</td>
+                        <td>{{ $asset->responsibility?->employee?->name ?: 'Belum ditetapkan' }}<div class="small text-muted">{{ $asset->room?->name ?: ($asset->location ?: $asset->sub_unit_name ?: 'Ruangan belum ditentukan') }}</div></td>
                         <td><span class="badge {{ $asset->is_active ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $asset->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                         <td>
                             <details>
@@ -86,9 +85,7 @@
                                     <div class="col-6"><label class="form-label">Tahun</label><input name="purchase_year" type="number" min="1900" max="2200" class="form-control form-control-sm" value="{{ $asset->purchase_year }}"></div>
                                     <div class="col-6"><label class="form-label">Kondisi</label><input name="condition_status" class="form-control form-control-sm" value="{{ $asset->condition_status }}"></div>
                                     <div class="col-12"><label class="form-label">Lokasi / unit</label><input name="location" class="form-control form-control-sm" value="{{ $asset->location }}"></div>
-                                    <div class="col-12"><label class="form-label">Ruangan</label><select name="room_id" class="form-select form-select-sm"><option value="">Tidak ditentukan</option>@foreach ($rooms as $room)<option value="{{ $room->id }}" @selected($asset->room_id === $room->id)>{{ $room->code }} — {{ $room->name }}</option>@endforeach</select></div>
                                     <div class="col-6"><label class="form-label">Nilai (Rp)</label><input name="acquisition_value" type="number" min="0" step="0.01" class="form-control form-control-sm" value="{{ $asset->acquisition_value }}"></div>
-                                    <div class="col-6"><label class="form-label">Pajak</label><input name="tax_due_date" type="date" class="form-control form-control-sm" value="{{ $asset->tax_due_date?->format('Y-m-d') }}"></div>
                                     <div class="col-12"><label class="form-label">Status</label><select name="is_active" class="form-select form-select-sm"><option value="1" @selected($asset->is_active)>Aktif</option><option value="0" @selected(!$asset->is_active)>Nonaktif</option></select></div>
                                     <div class="col-12"><button class="btn btn-sm btn-primary" type="submit">Simpan</button></div>
                                 </form>

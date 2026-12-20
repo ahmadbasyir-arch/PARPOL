@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\EbmdAsset;
-use App\Models\EbmdDocument;
+use App\Models\EbmdActivity;
+use App\Models\EbmdAssetResponsibility;
 use App\Models\EbmdEmployee;
-use App\Models\EbmdLoan;
 use App\Models\EbmdMaintenance;
 use App\Models\EbmdRoom;
 use App\Models\User;
@@ -280,9 +280,8 @@ class UmpegController extends Controller
             'activeAssetCount' => EbmdAsset::where('is_active', true)->count(),
             'employeeCount' => EbmdEmployee::count(),
             'roomCount' => EbmdRoom::count(),
-            'activeLoanCount' => EbmdLoan::where('status', 'dipinjam')->count(),
-            'loanCount' => EbmdLoan::count(),
-            'documentCount' => EbmdDocument::count(),
+            'placementCount' => EbmdAssetResponsibility::count(),
+            'latestActivities' => EbmdActivity::with('user')->latest()->limit(8)->get(),
         ];
     }
 }

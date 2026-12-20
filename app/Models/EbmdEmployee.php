@@ -34,4 +34,9 @@ class EbmdEmployee extends Model
     {
         return $this->hasMany(EbmdLoan::class, 'employee_id');
     }
+
+    public function assetResponsibilities(): HasMany
+    {
+        return $this->hasMany(EbmdAssetResponsibility::class, 'employee_id');
+    }
 }

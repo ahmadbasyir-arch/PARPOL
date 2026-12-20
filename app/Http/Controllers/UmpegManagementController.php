@@ -3,21 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\EbmdAsset;
-use App\Models\EbmdDocument;
+use App\Models\EbmdAssetResponsibility;
+use App\Models\EbmdActivity;
 use App\Models\EbmdEmployee;
-use App\Models\EbmdLoan;
+use App\Models\EbmdKirInspection;
 use App\Models\EbmdRoom;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use RuntimeException;
+use App\Services\EbmdActivityLogger;
 
 class UmpegManagementController extends Controller
 {
+    public function __construct(private readonly EbmdActivityLogger $activityLogger) {}
+
     public function assets(Request $request)
     {
         $validated = $request->validate([
@@ -25,7 +27,7 @@ class UmpegManagementController extends Controller
         ]);
         $search = trim($validated['q'] ?? '');
 
-        $assets = EbmdAsset::with('room')
+        $assets = EbmdAsset::with(['room', 'responsibility.employee'])
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('name', 'like', "%{$search}%")
@@ -40,7 +42,6 @@ class UmpegManagementController extends Controller
 
         return view('umpeg.peminjaman-ebmd.management.assets', [
             'assets' => $assets,
-            'rooms' => EbmdRoom::where('is_active', true)->orderBy('name')->get(),
             'search' => $search,
         ]);
     }
@@ -58,12 +59,18 @@ class UmpegManagementController extends Controller
             'purchase_year' => ['nullable', 'integer', 'between:1900,2200'],
             'condition_status' => ['nullable', 'string', 'max:100'],
             'location' => ['nullable', 'string', 'max:255'],
-            'room_id' => ['nullable', 'integer', 'exists:ebmd_rooms,id'],
-            'tax_due_date' => ['nullable', 'date'],
             'acquisition_value' => ['nullable', 'numeric', 'min:0'],
         ]);
 
-        EbmdAsset::create($validated);
+        DB::transaction(function () use ($validated): void {
+            $asset = EbmdAsset::create($validated);
+            $this->activityLogger->record(
+                'asset.created',
+                "Menambahkan barang: {$asset->name}".($asset->asset_code ? " ({$asset->asset_code})" : ''),
+                $asset,
+                ['asset_code' => $asset->asset_code],
+            );
+        });
 
         return back()->with('success', 'Data barang berhasil ditambahkan.');
     }
@@ -81,32 +88,43 @@ class UmpegManagementController extends Controller
             'purchase_year' => ['nullable', 'integer', 'between:1900,2200'],
             'condition_status' => ['nullable', 'string', 'max:100'],
             'location' => ['nullable', 'string', 'max:255'],
-            'room_id' => ['nullable', 'integer', 'exists:ebmd_rooms,id'],
-            'tax_due_date' => ['nullable', 'date'],
             'acquisition_value' => ['nullable', 'numeric', 'min:0'],
             'is_active' => ['required', 'boolean'],
         ]);
 
-        if (! $validated['is_active'] && $asset->loans()->where('status', 'dipinjam')->exists()) {
-            return back()->withErrors([
-                'asset' => 'Barang yang sedang dipinjam tidak dapat dinonaktifkan sebelum dikembalikan.',
-            ]);
-        }
+        $changedFields = array_keys(array_diff_assoc($validated, $asset->only(array_keys($validated))));
 
-        $asset->update($validated);
+        DB::transaction(function () use ($asset, $validated, $changedFields): void {
+            $asset->update($validated);
+            $this->activityLogger->record(
+                'asset.updated',
+                "Memperbarui data barang: {$asset->name}".($asset->asset_code ? " ({$asset->asset_code})" : ''),
+                $asset,
+                ['changed_fields' => $changedFields],
+            );
+        });
 
         return back()->with('success', 'Data barang berhasil diperbarui.');
     }
 
     public function destroyAsset(EbmdAsset $asset)
     {
-        if ($asset->loans()->exists() || $asset->documents()->exists() || $asset->maintenances()->exists()) {
+        if (
+            $asset->loans()->exists()
+            || $asset->documents()->exists()
+            || $asset->maintenances()->exists()
+            || $asset->responsibility()->exists()
+        ) {
             return back()->withErrors([
-                'asset' => 'Barang memiliki riwayat peminjaman, dokumen, atau pemeliharaan sehingga tidak dapat dihapus.',
+                'asset' => 'Barang memiliki riwayat atau masih menjadi tanggung jawab pegawai sehingga tidak dapat dihapus.',
             ]);
         }
 
-        $asset->delete();
+        DB::transaction(function () use ($asset): void {
+            $description = "Menghapus barang: {$asset->name}".($asset->asset_code ? " ({$asset->asset_code})" : '');
+            $this->activityLogger->record('asset.deleted', $description, $asset);
+            $asset->delete();
+        });
 
         return back()->with('success', 'Data barang berhasil dihapus.');
     }
@@ -114,9 +132,81 @@ class UmpegManagementController extends Controller
     public function employees()
     {
         return view('umpeg.peminjaman-ebmd.management.employees', [
-            'employees' => EbmdEmployee::with('room')->orderBy('name')->paginate(25),
-            'rooms' => EbmdRoom::where('is_active', true)->orderBy('name')->get(),
+            'employees' => EbmdEmployee::withCount('assetResponsibilities')->orderBy('name')->paginate(25),
         ]);
+    }
+
+    public function placements(Request $request)
+    {
+        return view('umpeg.peminjaman-ebmd.management.placements', [
+            'placements' => EbmdAssetResponsibility::with(['asset.room', 'employee'])
+                ->latest('assigned_at')
+                ->paginate(25),
+            'assets' => EbmdAsset::where('is_active', true)->orderBy('name')->get(['id', 'name', 'asset_code']),
+            'employees' => EbmdEmployee::where('is_active', true)->orderBy('name')->get(['id', 'name', 'employee_number']),
+            'rooms' => EbmdRoom::where('is_active', true)->orderBy('name')->get(['id', 'code', 'name']),
+            'selectedEmployeeId' => $request->integer('employee_id'),
+        ]);
+    }
+
+    public function storePlacement(Request $request)
+    {
+        $validated = $request->validate([
+            'asset_id' => ['required', 'integer', 'exists:ebmd_assets,id'],
+            'employee_id' => ['required', 'integer', Rule::exists('ebmd_employees', 'id')->where('is_active', true)],
+            'room_id' => ['required', 'integer', Rule::exists('ebmd_rooms', 'id')->where('is_active', true)],
+            'assigned_at' => ['required', 'date'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        DB::transaction(function () use ($validated): void {
+            $asset = EbmdAsset::whereKey($validated['asset_id'])->lockForUpdate()->firstOrFail();
+            if (! $asset->is_active) {
+                throw ValidationException::withMessages(['asset_id' => 'Barang yang dipilih sedang tidak aktif.']);
+            }
+
+            $employee = EbmdEmployee::whereKey($validated['employee_id'])->firstOrFail();
+            $room = EbmdRoom::whereKey($validated['room_id'])->firstOrFail();
+            $responsibility = EbmdAssetResponsibility::where('asset_id', $asset->id)->lockForUpdate()->first();
+            $responsibility?->loadMissing('employee');
+            $asset->loadMissing('room');
+            $previous = $responsibility ? [
+                'employee_id' => $responsibility->employee_id,
+                'employee_name' => $responsibility->employee->name,
+                'room_id' => $asset->room_id,
+                'room_name' => $asset->room?->name,
+            ] : null;
+
+            $asset->update(['room_id' => $room->id]);
+            EbmdAssetResponsibility::updateOrCreate(
+                ['asset_id' => $asset->id],
+                [
+                    'employee_id' => $employee->id,
+                    'assigned_by' => auth()->id(),
+                    'assigned_at' => $validated['assigned_at'],
+                    'notes' => $validated['notes'] ?? null,
+                ],
+            );
+
+            $action = $responsibility ? 'placement.updated' : 'placement.created';
+            $description = $responsibility
+                ? "Mengalihkan {$asset->name} dari {$previous['employee_name']} / ".($previous['room_name'] ?: 'tanpa ruangan')." kepada {$employee->name} / {$room->name}"
+                : "Menempatkan {$asset->name} kepada {$employee->name} di {$room->name}";
+
+            $this->activityLogger->record(
+                $action,
+                $description,
+                $asset,
+                [
+                    'employee_id' => $employee->id,
+                    'room_id' => $room->id,
+                    'previous' => $previous,
+                    'assigned_at' => $validated['assigned_at'],
+                ],
+            );
+        });
+
+        return back()->with('success', 'Penempatan barang berhasil disimpan.');
     }
 
     public function storeEmployee(Request $request)
@@ -127,10 +217,17 @@ class UmpegManagementController extends Controller
             'position' => ['nullable', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:40'],
-            'room_id' => ['nullable', 'integer', 'exists:ebmd_rooms,id'],
         ]);
 
-        EbmdEmployee::create($validated);
+        DB::transaction(function () use ($validated): void {
+            $employee = EbmdEmployee::create($validated);
+            $this->activityLogger->record(
+                'employee.created',
+                "Menambahkan data pegawai: {$employee->name}",
+                $employee,
+                ['employee_number' => $employee->employee_number],
+            );
+        });
 
         return back()->with('success', 'Data pegawai berhasil ditambahkan.');
     }
@@ -143,30 +240,40 @@ class UmpegManagementController extends Controller
             'position' => ['nullable', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:40'],
-            'room_id' => ['nullable', 'integer', 'exists:ebmd_rooms,id'],
             'is_active' => ['required', 'boolean'],
         ]);
 
-        if (! $validated['is_active'] && $employee->loans()->where('status', 'dipinjam')->exists()) {
-            return back()->withErrors([
-                'employee' => 'Pegawai yang masih memiliki peminjaman aktif tidak dapat dinonaktifkan.',
-            ]);
-        }
+        $changedFields = array_keys(array_diff_assoc($validated, $employee->only(array_keys($validated))));
 
-        $employee->update($validated);
+        DB::transaction(function () use ($employee, $validated, $changedFields): void {
+            $employee->update($validated);
+            $this->activityLogger->record(
+                'employee.updated',
+                "Memperbarui data pegawai: {$employee->name}",
+                $employee,
+                ['changed_fields' => $changedFields],
+            );
+        });
 
         return back()->with('success', 'Data pegawai berhasil diperbarui.');
     }
 
     public function destroyEmployee(EbmdEmployee $employee)
     {
-        if ($employee->loans()->exists()) {
+        if ($employee->loans()->exists() || $employee->assetResponsibilities()->exists()) {
             return back()->withErrors([
-                'employee' => 'Pegawai memiliki riwayat peminjaman sehingga tidak dapat dihapus.',
+                'employee' => 'Pegawai memiliki riwayat peminjaman atau barang tanggung jawab sehingga tidak dapat dihapus.',
             ]);
         }
 
-        $employee->delete();
+        DB::transaction(function () use ($employee): void {
+            $this->activityLogger->record(
+                'employee.deleted',
+                "Menghapus data pegawai: {$employee->name}",
+                $employee,
+            );
+            $employee->delete();
+        });
 
         return back()->with('success', 'Data pegawai berhasil dihapus.');
     }
@@ -188,7 +295,14 @@ class UmpegManagementController extends Controller
             'description' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        EbmdRoom::create($validated);
+        DB::transaction(function () use ($validated): void {
+            $room = EbmdRoom::create($validated);
+            $this->activityLogger->record(
+                'room.created',
+                "Menambahkan ruangan: {$room->name} ({$room->code})",
+                $room,
+            );
+        });
 
         return back()->with('success', 'Data ruangan berhasil ditambahkan.');
     }
@@ -204,185 +318,275 @@ class UmpegManagementController extends Controller
             'is_active' => ['required', 'boolean'],
         ]);
 
-        $room->update($validated);
+        $changedFields = array_keys(array_diff_assoc($validated, $room->only(array_keys($validated))));
+
+        DB::transaction(function () use ($room, $validated, $changedFields): void {
+            $room->update($validated);
+            $this->activityLogger->record(
+                'room.updated',
+                "Memperbarui ruangan: {$room->name} ({$room->code})",
+                $room,
+                ['changed_fields' => $changedFields],
+            );
+        });
 
         return back()->with('success', 'Data ruangan berhasil diperbarui.');
     }
 
     public function destroyRoom(EbmdRoom $room)
     {
-        if ($room->assets()->exists() || $room->employees()->exists()) {
+        if ($room->assets()->exists() || $room->employees()->exists() || $room->kirInspections()->exists()) {
             return back()->withErrors([
-                'room' => 'Ruangan masih digunakan oleh data barang atau pegawai sehingga tidak dapat dihapus.',
+                'room' => 'Ruangan masih digunakan oleh barang, pegawai, atau dokumen KIR sehingga tidak dapat dihapus.',
             ]);
         }
 
-        $room->delete();
-
-        return back()->with('success', 'Data ruangan berhasil dihapus.');
-    }
-
-    public function loans()
-    {
-        $activeAssetIds = EbmdLoan::where('status', 'dipinjam')->select('asset_id');
-
-        return view('umpeg.peminjaman-ebmd.management.loans', [
-            'loans' => EbmdLoan::with(['asset', 'employee', 'recorder'])->latest('borrowed_at')->paginate(25),
-            'employees' => EbmdEmployee::where('is_active', true)->orderBy('name')->get(),
-            'assets' => EbmdAsset::where('is_active', true)
-                ->whereNotIn('id', $activeAssetIds)
-                ->orderBy('name')
-                ->get(),
-        ]);
-    }
-
-    public function storeLoan(Request $request)
-    {
-        $validated = $request->validate([
-            'employee_id' => ['required', 'integer', 'exists:ebmd_employees,id'],
-            'asset_id' => ['required', 'integer', 'exists:ebmd_assets,id'],
-            'borrowed_at' => ['required', 'date'],
-            'due_at' => ['required', 'date', 'after_or_equal:borrowed_at'],
-            'purpose' => ['required', 'string', 'max:3000'],
-            'notes' => ['nullable', 'string', 'max:2000'],
-        ]);
-
-        DB::transaction(function () use ($validated): void {
-            $asset = EbmdAsset::whereKey($validated['asset_id'])->lockForUpdate()->firstOrFail();
-
-            if (! $asset->is_active) {
-                throw ValidationException::withMessages(['asset_id' => 'Barang yang dipilih sedang tidak aktif.']);
-            }
-
-            if (EbmdLoan::where('asset_id', $asset->id)->where('status', 'dipinjam')->exists()) {
-                throw ValidationException::withMessages(['asset_id' => 'Barang sedang dipinjam dan belum dikembalikan.']);
-            }
-
-            $employee = EbmdEmployee::findOrFail($validated['employee_id']);
-            if (! $employee->is_active) {
-                throw ValidationException::withMessages(['employee_id' => 'Pegawai yang dipilih sedang tidak aktif.']);
-            }
-
-            EbmdLoan::create([
-                ...$validated,
-                'recorded_by' => auth()->id(),
-                'status' => 'dipinjam',
-            ]);
+        DB::transaction(function () use ($room): void {
+            $this->activityLogger->record(
+                'room.deleted',
+                "Menghapus ruangan: {$room->name} ({$room->code})",
+                $room,
+            );
+            $room->delete();
         });
 
-        return back()->with('success', 'Peminjaman berhasil dicatat.');
-    }
-
-    public function returnLoan(EbmdLoan $loan)
-    {
-        if ($loan->status !== 'dipinjam') {
-            return back()->withErrors(['loan' => 'Transaksi ini bukan peminjaman aktif.']);
-        }
-
-        $loan->update([
-            'status' => 'dikembalikan',
-            'returned_at' => today(),
-        ]);
-
-        return back()->with('success', 'Barang berhasil ditandai sudah dikembalikan.');
-    }
-
-    public function documents()
-    {
-        return view('umpeg.peminjaman-ebmd.management.documents', [
-            'documents' => EbmdDocument::with(['asset', 'loan.employee', 'uploader'])->latest()->paginate(25),
-            'assets' => EbmdAsset::where('is_active', true)->orderBy('name')->get(['id', 'name', 'asset_code']),
-            'loans' => EbmdLoan::with(['asset', 'employee'])->latest()->get(),
-        ]);
-    }
-
-    public function storeDocument(Request $request)
-    {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'document_type' => ['required', 'string', 'max:80'],
-            'asset_id' => ['nullable', 'integer', 'exists:ebmd_assets,id', 'required_without:loan_id'],
-            'loan_id' => ['nullable', 'integer', 'exists:ebmd_loans,id'],
-            'file' => ['required', 'file', 'max:20480', 'mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx'],
-        ], [
-            'asset_id.required_without' => 'Pilih barang atau transaksi peminjaman untuk dokumen.',
-        ]);
-
-        if (! empty($validated['loan_id'])) {
-            $loan = EbmdLoan::findOrFail($validated['loan_id']);
-
-            if (! empty($validated['asset_id']) && (int) $validated['asset_id'] !== $loan->asset_id) {
-                throw ValidationException::withMessages([
-                    'asset_id' => 'Barang yang dipilih tidak sesuai dengan transaksi peminjaman.',
-                ]);
-            }
-
-            $validated['asset_id'] = $loan->asset_id;
-        }
-
-        $file = $request->file('file');
-        $fileName = Str::uuid().'.'.$file->extension();
-        $filePath = $file->storeAs('umpeg-documents', $fileName, 'local');
-
-        if (! $filePath) {
-            throw new RuntimeException('Dokumen gagal disimpan ke penyimpanan lokal.');
-        }
-
-        EbmdDocument::create([
-            'asset_id' => $validated['asset_id'] ?? null,
-            'loan_id' => $validated['loan_id'] ?? null,
-            'uploaded_by' => auth()->id(),
-            'title' => $validated['title'],
-            'document_type' => $validated['document_type'],
-            'file_path' => $filePath,
-            'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $file->getMimeType(),
-            'file_size' => $file->getSize(),
-        ]);
-
-        return back()->with('success', 'Dokumen berhasil diunggah.');
-    }
-
-    public function downloadDocument(EbmdDocument $document)
-    {
-        abort_unless(Storage::disk('local')->exists($document->file_path), 404);
-
-        return Storage::disk('local')->download($document->file_path, $document->original_name);
-    }
-
-    public function destroyDocument(EbmdDocument $document)
-    {
-        if (Storage::disk('local')->exists($document->file_path)
-            && ! Storage::disk('local')->delete($document->file_path)) {
-            throw new RuntimeException('Dokumen gagal dihapus dari penyimpanan.');
-        }
-
-        $document->delete();
-
-        return back()->with('success', 'Dokumen berhasil dihapus.');
+        return back()->with('success', 'Data ruangan berhasil dihapus.');
     }
 
     public function reports(Request $request)
     {
         $validated = $request->validate([
+            'type' => ['nullable', Rule::in(['assets', 'employees', 'rooms', 'activities'])],
+            'employee_id' => ['nullable', 'integer', 'exists:ebmd_employees,id'],
+            'room_id' => ['nullable', 'integer', 'exists:ebmd_rooms,id'],
             'from' => ['nullable', 'date'],
             'to' => ['nullable', 'date', 'after_or_equal:from'],
         ]);
+        $type = $validated['type'] ?? 'assets';
 
-        $loans = EbmdLoan::with(['asset', 'employee', 'recorder'])
-            ->when($validated['from'] ?? null, fn (Builder $query, $from) => $query->whereDate('borrowed_at', '>=', $from))
-            ->when($validated['to'] ?? null, fn (Builder $query, $to) => $query->whereDate('borrowed_at', '<=', $to))
-            ->orderByDesc('borrowed_at')
-            ->get();
+        $data = match ($type) {
+            'employees' => [
+                'employees' => EbmdEmployee::with(['room', 'assetResponsibilities.asset.room'])
+                    ->when($validated['employee_id'] ?? null, fn (Builder $query, $id) => $query->whereKey($id))
+                    ->orderBy('name')
+                    ->get(),
+            ],
+            'rooms' => [
+                'rooms' => EbmdRoom::with(['assets.responsibility.employee'])
+                    ->when($validated['room_id'] ?? null, fn (Builder $query, $id) => $query->whereKey($id))
+                    ->orderBy('name')
+                    ->get(),
+            ],
+            'activities' => [
+                'activities' => EbmdActivity::with('user')
+                    ->when($validated['from'] ?? null, fn (Builder $query, $from) => $query->whereDate('created_at', '>=', $from))
+                    ->when($validated['to'] ?? null, fn (Builder $query, $to) => $query->whereDate('created_at', '<=', $to))
+                    ->latest()
+                    ->limit(500)
+                    ->get(),
+            ],
+            default => [
+                'assets' => EbmdAsset::with(['room', 'responsibility.employee'])
+                    ->when($validated['room_id'] ?? null, fn (Builder $query, $id) => $query->where('room_id', $id))
+                    ->when($validated['employee_id'] ?? null, fn (Builder $query, $id) => $query->whereHas('responsibility', fn (Builder $query) => $query->where('employee_id', $id)))
+                    ->orderBy('name')
+                    ->get(),
+            ],
+        };
 
         return view('umpeg.peminjaman-ebmd.management.reports', [
-            'loans' => $loans,
+            ...$data,
+            'type' => $type,
+            'employeeId' => $validated['employee_id'] ?? null,
+            'roomId' => $validated['room_id'] ?? null,
             'from' => $validated['from'] ?? null,
             'to' => $validated['to'] ?? null,
-            'assetCount' => EbmdAsset::count(),
-            'activeAssetCount' => EbmdAsset::where('is_active', true)->count(),
-            'employeeCount' => EbmdEmployee::where('is_active', true)->count(),
-            'acquisitionTotal' => EbmdAsset::sum('acquisition_value'),
+            'employeesForFilter' => EbmdEmployee::where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'roomsForFilter' => EbmdRoom::where('is_active', true)->orderBy('name')->get(['id', 'code', 'name']),
+        ]);
+    }
+
+    public function integrityPacts()
+    {
+        return view('umpeg.peminjaman-ebmd.management.integrity-pacts', [
+            'employees' => EbmdEmployee::where('is_active', true)
+                ->withCount('assetResponsibilities')
+                ->orderBy('name')
+                ->get(),
+        ]);
+    }
+
+    public function showIntegrityPact(EbmdEmployee $employee)
+    {
+        abort_unless($employee->is_active, 404);
+
+        $employee->load(['room', 'assetResponsibilities.asset.room']);
+        $this->activityLogger->record(
+            'document.integrity_pact_generated',
+            "Membuat draf Pakta Integritas ASN untuk {$employee->name}",
+            $employee,
+            [
+                'employee_number' => $employee->employee_number,
+                'responsible_asset_count' => $employee->assetResponsibilities->count(),
+            ],
+        );
+
+        return view('umpeg.peminjaman-ebmd.management.integrity-pact', [
+            'employee' => $employee,
+            'responsibilities' => $employee->assetResponsibilities,
+            'issuedAt' => today(),
+        ]);
+    }
+
+    public function kirInspections()
+    {
+        return view('umpeg.peminjaman-ebmd.management.kir', [
+            'rooms' => EbmdRoom::where('is_active', true)
+                ->withCount(['assets as active_assets_count' => fn (Builder $query) => $query->where('is_active', true)])
+                ->orderBy('name')
+                ->get(),
+            'inspections' => EbmdKirInspection::with(['room', 'inspector'])
+                ->withCount('items')
+                ->latest('inspection_date')
+                ->latest()
+                ->paginate(20),
+        ]);
+    }
+
+    public function createKirInspection(Request $request)
+    {
+        $validated = $request->validate([
+            'room_id' => ['required', 'integer', 'exists:ebmd_rooms,id'],
+            'inspection_date' => ['required', 'date'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $inspection = DB::transaction(function () use ($validated): EbmdKirInspection {
+            $room = EbmdRoom::whereKey($validated['room_id'])->lockForUpdate()->firstOrFail();
+            $assets = EbmdAsset::where('is_active', true)
+                ->where(function (Builder $query) use ($room): void {
+                    $query->where('room_id', $room->id)
+                        ->orWhere('room_code', $room->code);
+                })
+                ->orderBy('name')
+                ->get();
+
+            if ($assets->isEmpty()) {
+                throw ValidationException::withMessages([
+                    'room_id' => 'Belum ada barang aktif yang ditautkan ke ruangan ini. Atur penempatan dan ruangan barang terlebih dahulu.',
+                ]);
+            }
+
+            $inspection = EbmdKirInspection::create([
+                'document_number' => sprintf('KIR-%s-%s', today()->format('Ymd'), Str::upper(Str::random(8))),
+                'room_id' => $room->id,
+                'inspected_by' => auth()->id(),
+                'inspection_date' => $validated['inspection_date'],
+                'notes' => $validated['notes'] ?? null,
+            ]);
+
+            foreach ($assets as $asset) {
+                $inspection->items()->create([
+                    'asset_id' => $asset->id,
+                    'asset_code' => $asset->asset_code,
+                    'asset_name' => $asset->name,
+                    'brand' => $asset->brand,
+                    'register_number' => $asset->register_number,
+                    'condition_before' => $asset->condition_status,
+                    'is_checked' => false,
+                ]);
+            }
+
+            $this->activityLogger->record(
+                'document.kir_created',
+                "Membuat KIR {$inspection->document_number} untuk ruangan {$room->name} (".count($assets).' barang)',
+                $inspection,
+                ['room_id' => $room->id, 'asset_count' => count($assets)],
+            );
+
+            return $inspection;
+        });
+
+        return redirect()->route('umpeg.management.kir.show', $inspection)
+            ->with('success', 'KIR berhasil dibuat. Silakan periksa daftar barang dan simpan hasil pengecekan.');
+    }
+
+    public function showKirInspection(EbmdKirInspection $inspection)
+    {
+        $inspection->load(['room', 'inspector', 'items.asset']);
+
+        return view('umpeg.peminjaman-ebmd.management.kir-inspection', [
+            'inspection' => $inspection,
+        ]);
+    }
+
+    public function updateKirInspection(Request $request, EbmdKirInspection $inspection)
+    {
+        $validated = $request->validate([
+            'notes' => ['nullable', 'string', 'max:2000'],
+            'items' => ['required', 'array'],
+            'items.*.id' => [
+                'required',
+                'integer',
+                'distinct',
+                Rule::exists('ebmd_kir_inspection_items', 'id')->where('inspection_id', $inspection->id),
+            ],
+            'items.*.is_checked' => ['required', 'boolean'],
+            'items.*.is_found' => ['nullable', 'boolean'],
+            'items.*.condition_after' => ['nullable', 'string', 'max:100'],
+            'items.*.notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $storedItemCount = $inspection->items()->count();
+        if (count($validated['items']) !== $storedItemCount) {
+            throw ValidationException::withMessages([
+                'items' => 'Daftar pengecekan tidak lengkap. Muat ulang halaman dan coba kembali.',
+            ]);
+        }
+
+        DB::transaction(function () use ($inspection, $validated, $storedItemCount): void {
+            $inspection->update(['notes' => $validated['notes'] ?? null]);
+            $checkedCount = 0;
+            $foundCount = 0;
+
+            foreach ($validated['items'] as $itemData) {
+                $item = $inspection->items()->whereKey($itemData['id'])->firstOrFail();
+                $checked = (bool) $itemData['is_checked'];
+
+                $item->update([
+                    'is_checked' => $checked,
+                    'is_found' => $checked && array_key_exists('is_found', $itemData)
+                        ? (bool) $itemData['is_found']
+                        : null,
+                    'condition_after' => $checked ? ($itemData['condition_after'] ?? null) : null,
+                    'notes' => $checked ? ($itemData['notes'] ?? null) : null,
+                ]);
+
+                if ($checked) {
+                    $checkedCount++;
+                    $foundCount += (int) (bool) ($itemData['is_found'] ?? false);
+                }
+            }
+
+            $this->activityLogger->record(
+                'document.kir_checked',
+                "Memperbarui hasil pemeriksaan KIR {$inspection->document_number}: {$checkedCount} barang dicek, {$foundCount} ditemukan",
+                $inspection,
+                [
+                    'checked_count' => $checkedCount,
+                    'found_count' => $foundCount,
+                    'item_count' => $storedItemCount,
+                ],
+            );
+        });
+
+        return back()->with('success', 'Hasil pemeriksaan KIR berhasil disimpan.');
+    }
+
+    public function activities()
+    {
+        return view('umpeg.peminjaman-ebmd.management.activities', [
+            'activities' => EbmdActivity::with('user')->latest()->paginate(30),
         ]);
     }
 }

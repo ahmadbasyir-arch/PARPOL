@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class EbmdAsset extends Model
 {
@@ -74,5 +75,15 @@ class EbmdAsset extends Model
     public function documents(): HasMany
     {
         return $this->hasMany(EbmdDocument::class, 'asset_id');
+    }
+
+    public function responsibility(): HasOne
+    {
+        return $this->hasOne(EbmdAssetResponsibility::class, 'asset_id');
+    }
+
+    public function kirInspectionItems(): HasMany
+    {
+        return $this->hasMany(EbmdKirInspectionItem::class, 'asset_id');
     }
 }

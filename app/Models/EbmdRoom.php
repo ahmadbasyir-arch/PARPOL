@@ -32,4 +32,9 @@ class EbmdRoom extends Model
     {
         return $this->hasMany(EbmdAsset::class, 'room_id');
     }
+
+    public function kirInspections(): HasMany
+    {
+        return $this->hasMany(EbmdKirInspection::class, 'room_id');
+    }
 }
