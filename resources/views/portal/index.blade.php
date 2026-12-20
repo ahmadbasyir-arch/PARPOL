@@ -757,7 +757,7 @@
                                         <i class="bi bi-building-gear fs-5 text-success" aria-hidden="true"></i>
                                         <div>
                                             <div class="fw-bold text-dark">Login Petugas UMPEG</div>
-                                            <small style="font-size: 0.74rem; color: #475569;">Pengelolaan Barang Milik Daerah</small>
+                                            <small style="font-size: 0.74rem; color: #475569;">Peminjaman E-BMD</small>
                                         </div>
                                     </a>
                                 </li>
@@ -888,7 +888,7 @@
                                         </div>
                                     </div>
                                     <p class="service-card-text">
-                                        Pengelolaan inventaris, penempatan tanggung jawab ASN, Pakta Integritas, dan KIR.
+                                        Peminjaman E-BMD, tanggung jawab ASN, Pakta Integritas, dan KIR.
                                     </p>
                                 </div>
                                 <div class="service-card-action">

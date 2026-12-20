@@ -1,7 +1,7 @@
 @extends('umpeg.peminjaman-ebmd.management.layout')
 
 @section('title', 'Dashboard')
-@section('heading', 'Dashboard Pengelolaan E-BMD')
+@section('heading', 'Dashboard Peminjaman E-BMD')
 
 @section('content')
     <div class="row g-3 mb-4">

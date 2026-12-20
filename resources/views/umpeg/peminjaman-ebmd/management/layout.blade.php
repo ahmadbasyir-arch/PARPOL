@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Pengelolaan E-BMD') | UMPEG</title>
+    <title>@yield('title', 'Peminjaman E-BMD') | UMPEG</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
@@ -66,7 +66,7 @@
     <main class="main">
         <header class="topbar d-flex justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <h1 class="h4 fw-bold mb-1">@yield('heading', 'Pengelolaan E-BMD')</h1>
+                <h1 class="h4 fw-bold mb-1">@yield('heading', 'Peminjaman E-BMD')</h1>
                 <div class="muted">{{ auth()->user()->name }} · {{ auth()->user()->isUmpegSuperAdmin() ? 'Super Admin' : 'Admin' }} UMPEG</div>
             </div>
             @yield('header-actions')

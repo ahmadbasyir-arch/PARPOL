@@ -60,7 +60,7 @@ Akses website di browser:
 👉 **http://127.0.0.1:8000**
 👉 Format Cetak: **http://127.0.0.1:8000/cetak-data**
 
-### UMPEG — Pengelolaan E-BMD
+### UMPEG — Peminjaman E-BMD
 
 Admin dan Super Admin mengelola inventaris, pegawai, ruangan, penempatan barang
 kepada ASN, Pakta Integritas, KIR, riwayat aktivitas, dan laporan dari dashboard E-BMD.
