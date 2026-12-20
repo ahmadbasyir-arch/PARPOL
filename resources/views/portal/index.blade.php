@@ -723,16 +723,6 @@
                 <div class="navbar-actions">
                     <div class="d-none d-md-flex align-items-center gap-1">
                         <a href="#statistik" class="nav-anchor-link">Statistik</a>
-                        <div class="dropdown">
-                            <button class="nav-anchor-link dropdown-toggle border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Layanan Bidang
-                            </button>
-                            <ul class="dropdown-menu portal-dropdown-menu mt-2">
-                                <li><a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-2" href="{{ route('parpol.home') }}"><i class="bi bi-bank2 text-primary" aria-hidden="true"></i><span>SIPARPOL</span></a></li>
-                                <li><a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-2" href="{{ route('wasbang.index') }}"><i class="bi bi-archive-fill" style="color: var(--tala-gold-600);" aria-hidden="true"></i><span>WASBANG</span></a></li>
-                                <li><a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-2" href="{{ route('umpeg.dashboard') }}"><i class="bi bi-building-gear text-success" aria-hidden="true"></i><span>UMPEG</span></a></li>
-                            </ul>
-                        </div>
                     </div>
 
                     @guest
@@ -753,21 +743,21 @@
                                 </li>
                                 <li><hr class="dropdown-divider my-1"></li>
                                 <li>
-                                    <a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-3" href="{{ route('umpeg.peminjaman.login') }}">
-                                        <i class="bi bi-building-gear fs-5 text-success" aria-hidden="true"></i>
-                                        <div>
-                                            <div class="fw-bold text-dark">Login Petugas UMPEG</div>
-                                            <small style="font-size: 0.74rem; color: #475569;">Peminjaman E-BMD</small>
-                                        </div>
-                                    </a>
-                                </li>
-                                <li><hr class="dropdown-divider my-1"></li>
-                                <li>
                                     <a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-3" href="{{ route('login') }}">
                                         <i class="bi bi-bank2 fs-5 text-primary" aria-hidden="true"></i>
                                         <div>
                                             <div class="fw-bold text-dark">Login SIPARPOL</div>
                                             <small style="font-size: 0.74rem; color: #475569;">Poldagri &amp; Partai Politik</small>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider my-1"></li>
+                                <li>
+                                    <a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-3" href="{{ route('umpeg.peminjaman.login') }}">
+                                        <i class="bi bi-building-gear fs-5 text-success" aria-hidden="true"></i>
+                                        <div>
+                                            <div class="fw-bold text-dark">Login Petugas UMPEG</div>
+                                            <small style="font-size: 0.74rem; color: #475569;">Peminjaman E-BMD</small>
                                         </div>
                                     </a>
                                 </li>

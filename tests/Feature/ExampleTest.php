@@ -30,6 +30,7 @@ class ExampleTest extends TestCase
         $response->assertSee(route('umpeg.dashboard'), false);
         $response->assertSee('Login Petugas UMPEG');
         $response->assertSee(route('umpeg.peminjaman.login'), false);
+        $response->assertSeeInOrder(['Login Petugas WASBANG', 'Login SIPARPOL', 'Login Petugas UMPEG']);
     }
 
     /**
