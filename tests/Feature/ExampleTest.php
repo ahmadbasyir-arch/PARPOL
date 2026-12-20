@@ -25,6 +25,11 @@ class ExampleTest extends TestCase
         $response->assertSee('SIPARPOL');
         $response->assertSee('WASBANG');
         $response->assertSee('UMPEG');
+        $response->assertSee(route('parpol.home'), false);
+        $response->assertSee(route('wasbang.index'), false);
+        $response->assertSee(route('umpeg.dashboard'), false);
+        $response->assertSee('Login Petugas UMPEG');
+        $response->assertSee(route('umpeg.peminjaman.login'), false);
     }
 
     /**
