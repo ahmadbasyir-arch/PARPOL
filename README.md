@@ -60,6 +60,49 @@ Akses website di browser:
 👉 **http://127.0.0.1:8000**
 👉 Format Cetak: **http://127.0.0.1:8000/cetak-data**
 
+### UMPEG — Peminjaman E-BMD
+
+Admin dan Super Admin mengelola inventaris, pegawai, ruangan, penempatan barang
+kepada ASN, Pakta Integritas, KIR, riwayat aktivitas, dan laporan dari dashboard E-BMD.
+Data barang KIB-B tahun 2025 tersedia di `database/data/kib-b-2025.csv`.
+
+Setelah migrasi diterapkan, impor atau perbarui inventaris dengan:
+
+```powershell
+php artisan migrate
+php artisan umpeg:import-kib-b
+```
+
+Jika akun Admin dan Super Admin belum dibuat, jalankan perintah berikut dan
+masukkan password saat diminta. Input password tidak ditampilkan di terminal.
+
+```powershell
+php artisan umpeg:setup-accounts
+```
+
+Login melalui `/umpeg/peminjaman-ebmd/login`. Setelah berhasil, Admin dan
+Super Admin dapat membuka menu Data Barang, Data Pegawai, Data Ruangan,
+Penempatan Barang, Pakta Integritas, KIR, Riwayat Aktivitas, dan Laporan. Pegawai dan ruangan perlu
+ditambahkan melalui menu masing-masing; workbook KIB-B hanya berisi data aset.
+
+Menu **Penempatan Barang** menghubungkan setiap barang dengan satu ASN
+penanggung jawab dan ruangan. Penempatan atau pengalihan dicatat dalam riwayat
+aktivitas.
+
+Menu **Pakta Integritas ASN** menggunakan daftar pegawai dan barang yang telah
+ditempatkan sebagai tanggung jawabnya. Dokumen dapat dicetak atau disimpan
+sebagai PDF dari browser; periksa redaksi resmi instansi sebelum ditandatangani.
+
+Menu **KIR / Cek Ruangan** membuat daftar inventaris dari barang aktif yang
+telah ditautkan ke ruangan pada Penempatan Barang. Admin dapat mencentang barang yang
+sudah diperiksa, mencatat apakah barang ditemukan, kondisi aktual, dan catatan,
+lalu menyimpan atau mencetak hasil pemeriksaan.
+
+Menu **Riwayat Aktivitas** mencatat penambahan, perubahan, dan penghapusan data
+barang/pegawai/ruangan, penempatan atau pengalihan barang, serta pembuatan dan
+pemeriksaan KIR maupun Pakta Integritas. Aktivitas terbaru juga ditampilkan di
+dashboard; riwayat lengkap dapat dibuka dari menu tersebut.
+
 ### Pemeliharaan EBMD
 
 Halaman publik Pemeliharaan EBMD tersedia di `/umpeg/pemeliharaan-ebmd` dan dapat
@@ -86,19 +129,7 @@ disimpan privat dan hanya dapat diunduh oleh admin yang sudah masuk.
 
 ## 🧪 Pengujian Otomatis (Testing)
 
-Semua pengujian unit dan fitur telah lulus 100%:
+Jalankan pengujian unit dan fitur dengan:
 ```powershell
 php artisan test
-```
-```text
-PASS  Tests\Unit\ExampleTest
-✓ that true is true
-
-PASS  Tests\Feature\ExampleTest
-✓ the application returns a successful response
-✓ cetak page returns successful response
-✓ can submit aspirasi
-✓ can submit perubahan data
-
-Tests: 5 passed (17 assertions)
 ```

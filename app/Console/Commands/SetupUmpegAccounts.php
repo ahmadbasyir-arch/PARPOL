@@ -37,6 +37,7 @@ class SetupUmpegAccounts extends Command
                 }
 
                 $this->info("Akun {$account['email']} sudah tersedia; tidak diubah.");
+
                 continue;
             }
 
@@ -49,7 +50,7 @@ class SetupUmpegAccounts extends Command
                 return self::FAILURE;
             }
 
-            if (!hash_equals($password, $confirmation)) {
+            if (! hash_equals($password, $confirmation)) {
                 $this->error('Konfirmasi password tidak cocok.');
 
                 return self::FAILURE;

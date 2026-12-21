@@ -16,6 +16,7 @@ class UmpegAuthenticationTest extends TestCase
     public function test_admin_can_log_in_and_cannot_open_super_admin_dashboard(): void
     {
         User::factory()->create([
+            'name' => 'Admin UMPEG',
             'email' => 'admin.ebmd@gmail.com',
             'password' => Hash::make(self::TEST_PASSWORD),
             'role' => 'umpeg_admin',
@@ -29,6 +30,14 @@ class UmpegAuthenticationTest extends TestCase
         $this->assertAuthenticated();
         $this->get(route('umpeg.admin.dashboard'))->assertOk();
         $this->get(route('umpeg.super-admin.dashboard'))->assertForbidden();
+        $this->get(route('portal.home'))
+            ->assertOk()
+            ->assertDontSee('Admin UMPEG')
+            ->assertDontSee('Buka Dashboard')
+            ->assertDontSee('Keluar (Logout)')
+            ->assertSee(route('parpol.home'), false)
+            ->assertSee(route('wasbang.index'), false)
+            ->assertSee(route('umpeg.dashboard'), false);
     }
 
     public function test_super_admin_can_log_in_to_super_admin_dashboard(): void

@@ -400,12 +400,12 @@
                             <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin kegiatan" value="{{ old('pemimpin_rapat') }}">
                         </div>
 
-                        <div class="col-md-7">
+                        <div class="col-12">
                             <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                             <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" placeholder="Contoh: Aula Hotel Sinar Pelaihari / Gedung Sekretariat DPC" required value="{{ old('tempat_pelaksanaan') }}">
                         </div>
 
-                        <div class="col-md-5">
+                        <div class="col-12 col-md-6">
                             <label class="form-label fw-bold small text-dark">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-primary" style="cursor: pointer;" onclick="openIndoDatePicker(this)" title="Buka Kalender Bahasa Indonesia">
@@ -423,6 +423,16 @@
                             </small>
                         </div>
 
+                        <div class="col-6 col-md-3">
+                            <label class="form-label fw-bold small text-dark">Waktu Mulai</label>
+                            <input type="time" name="waktu_mulai" class="form-control rounded-3" value="{{ old('waktu_mulai') }}">
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <label class="form-label fw-bold small text-dark">Waktu Selesai</label>
+                            <input type="time" name="waktu_selesai" class="form-control rounded-3" value="{{ old('waktu_selesai') }}">
+                        </div>
+
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Jumlah Peserta (Orang) <span class="text-danger">*</span></label>
                             <div class="input-group">
@@ -433,25 +443,25 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <small class="text-muted fw-normal">(Opsional)</small></label>
                             @php $oldTambahBiaya = old('jumlah_biaya'); @endphp
                             <div class="rupiah-field-group">
                                 <div class="input-group">
                                     <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldTambahBiaya !== null && $oldTambahBiaya !== '') ? number_format((int) $oldTambahBiaya, 0, ',', '.') : '' }}">
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Kosongkan jika tidak ada biaya" value="{{ ($oldTambahBiaya !== null && $oldTambahBiaya !== '') ? number_format((int) $oldTambahBiaya, 0, ',', '.') : '' }}">
                                 </div>
                                 <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldTambahBiaya }}">
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
-                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Boleh dikosongkan jika kegiatan tanpa biaya</small>
                                     <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-bold small text-dark">Foto Dokumentasi Kegiatan (Opsional)</label>
-                            <input type="file" name="dokumentasi" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp">
-                            <small class="text-muted" style="font-size: 0.75rem;">Format diperbolehkan: JPG, PNG, WEBP. Maksimal ukuran file 5 MB.</small>
+                            <label class="form-label fw-bold small text-dark">Foto Dokumentasi Kegiatan <small class="text-muted fw-normal">(Opsional, bisa pilih lebih dari 1 foto)</small></label>
+                            <input type="file" name="dokumentasi_files[]" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp" multiple>
+                            <small class="text-muted" style="font-size: 0.75rem;">Format: JPG, PNG, WEBP (maks 5 MB/foto). Tahan Ctrl/Shift untuk memilih banyak foto.</small>
                         </div>
 
                         <div class="col-12">
@@ -500,12 +510,12 @@
                                 <input type="text" name="pemimpin_rapat" class="form-control rounded-3" value="{{ old('pemimpin_rapat', $keg->pemimpin_rapat) }}">
                             </div>
 
-                            <div class="col-md-7">
+                            <div class="col-12">
                                 <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                                 <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" required value="{{ old('tempat_pelaksanaan', $keg->tempat_pelaksanaan) }}">
                             </div>
 
-                            <div class="col-md-5">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label fw-bold small text-dark">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-primary" style="cursor: pointer;" onclick="openIndoDatePicker(this)" title="Buka Kalender Bahasa Indonesia">
@@ -523,6 +533,16 @@
                                 </small>
                             </div>
 
+                            <div class="col-6 col-md-3">
+                                <label class="form-label fw-bold small text-dark">Waktu Mulai</label>
+                                <input type="time" name="waktu_mulai" class="form-control rounded-3" value="{{ old('waktu_mulai', $keg->waktu_mulai) }}">
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label class="form-label fw-bold small text-dark">Waktu Selesai</label>
+                                <input type="time" name="waktu_selesai" class="form-control rounded-3" value="{{ old('waktu_selesai', $keg->waktu_selesai) }}">
+                            </div>
+
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Jumlah Peserta (Orang) <span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -533,31 +553,37 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <small class="text-muted fw-normal">(Opsional)</small></label>
                                 @php $editBiayaVal = old('jumlah_biaya', $keg->jumlah_biaya); @endphp
                                 <div class="rupiah-field-group">
                                     <div class="input-group">
                                         <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editBiayaVal !== null && $editBiayaVal !== '') ? number_format((int) $editBiayaVal, 0, ',', '.') : '' }}">
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Kosongkan jika tidak ada biaya" value="{{ ($editBiayaVal !== null && $editBiayaVal !== '' && (int)$editBiayaVal > 0) ? number_format((int) $editBiayaVal, 0, ',', '.') : '' }}">
                                     </div>
-                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editBiayaVal !== null && $editBiayaVal !== '') ? (int) $editBiayaVal : '' }}">
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editBiayaVal !== null && $editBiayaVal !== '' && (int)$editBiayaVal > 0) ? (int) $editBiayaVal : '' }}">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
-                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <small class="text-muted" style="font-size: 0.75rem;">Boleh dikosongkan jika kegiatan tanpa biaya</small>
                                         <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label fw-bold small text-dark">Ganti Foto Dokumentasi (Opsional)</label>
-                                @if ($keg->dokumentasi)
-                                    <div class="d-flex align-items-center gap-3 mb-2 p-2 bg-light rounded-3 border">
-                                        <img src="{{ asset($keg->dokumentasi) }}" alt="Foto saat ini" class="rounded border" style="width: 60px; height: 45px; object-fit: cover;">
-                                        <span class="small text-muted">Foto saat ini tersimpan. Unggah file baru di bawah ini hanya jika ingin menggantinya.</span>
+                                <label class="form-label fw-bold small text-dark">Tambah / Ganti Foto Dokumentasi <small class="text-muted fw-normal">(Opsional, bisa pilih lebih dari 1 foto)</small></label>
+                                @if (!empty($keg->all_dokumentasi))
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2 p-2 bg-light rounded-3 border">
+                                        @foreach ($keg->all_dokumentasi as $foto)
+                                            <img src="{{ asset($foto) }}" alt="Foto saat ini" class="rounded border" style="width: 56px; height: 42px; object-fit: cover;">
+                                        @endforeach
+                                        <span class="small text-muted ms-1">{{ count($keg->all_dokumentasi) }} foto tersimpan.</span>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="replace_dokumentasi" value="1" id="replaceDokParpol{{ $keg->id }}">
+                                        <label class="form-check-label small text-secondary" for="replaceDokParpol{{ $keg->id }}">Ganti semua foto lama dengan foto yang baru diunggah</label>
                                     </div>
                                 @endif
-                                <input type="file" name="dokumentasi" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp">
-                                <small class="text-muted" style="font-size: 0.75rem;">Maksimal 5 MB (JPG, PNG, WEBP).</small>
+                                <input type="file" name="dokumentasi_files[]" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp" multiple>
+                                <small class="text-muted" style="font-size: 0.75rem;">Maksimal 5 MB/foto (JPG, PNG, WEBP).</small>
                             </div>
 
                             <div class="col-12">

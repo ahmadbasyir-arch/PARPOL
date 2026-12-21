@@ -300,7 +300,7 @@
 
             <h1>
                 Sistem Informasi<br>
-                <span>Peminjaman EBMD</span>
+                <span>Peminjaman Barang Milik Daerah</span>
             </h1>
 
             <p>
@@ -320,7 +320,7 @@
     <section class="content-section">
         <div class="section-heading">
             <small>LAYANAN SISTEM</small>
-            <h2>Pengelolaan E-BMD Terintegrasi</h2>
+            <h2>Peminjaman E-BMD Terintegrasi</h2>
         </div>
 
         <div class="row g-3">
@@ -386,7 +386,7 @@
     <!-- FOOTER -->
     <footer>
         &copy; {{ date('Y') }} Bakesbangpol Kabupaten Tanah Laut.
-        Sistem Informasi Peminjaman EBMD.
+        Sistem Informasi Peminjaman Barang Milik Daerah.
     </footer>
 
 </body>

@@ -234,7 +234,7 @@
         <h2>Dashboard UMPEG</h2>
 
         <p>
-            Sistem Informasi Pengelolaan Barang Milik Daerah
+            Sistem Informasi Peminjaman Barang Milik Daerah
             Bakesbangpol Kabupaten Tanah Laut
         </p>
     </section>
@@ -264,16 +264,16 @@
                             <i class="bi bi-arrow-left-right"></i>
                         </div>
 
-                        <h5>Peminjaman EBMD</h5>
+                        <h5>Peminjaman E-BMD</h5>
 
                         <p>
-                            Pengelolaan data barang, pencatatan
-                            transaksi peminjaman, pengembalian,
-                            dan administrasi dokumen.
+                            Pengelolaan data barang, pegawai, ruangan,
+                            penanggung jawab ASN, Pakta Integritas,
+                            KIR, dan laporan inventaris.
                         </p>
 
                         <div class="service-action">
-                            <span>Buka Layanan Peminjaman</span>
+                            <span>Buka Peminjaman E-BMD</span>
                             <i class="bi bi-arrow-right"></i>
                         </div>
 

@@ -49,8 +49,8 @@ class User extends Authenticatable
      */
     public function isKaban(): bool
     {
-        return $this->role === 'kaban' 
-            || str_contains(strtolower($this->jabatan ?? ''), 'kepala badan') 
+        return $this->role === 'kaban'
+            || str_contains(strtolower($this->jabatan ?? ''), 'kepala badan')
             || str_contains(strtolower($this->email ?? ''), 'kaban')
             || str_contains(strtolower($this->name ?? ''), 'bambang kusdariman');
     }

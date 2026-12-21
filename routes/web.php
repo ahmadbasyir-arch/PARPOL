@@ -4,8 +4,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ParpolController;
 use App\Http\Controllers\PendidikanPolitikController;
 use App\Http\Controllers\PortalController;
-use App\Http\Controllers\WasbangController;
 use App\Http\Controllers\UmpegController;
+use App\Http\Controllers\UmpegManagementController;
+use App\Http\Controllers\WasbangController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -44,10 +45,9 @@ Route::prefix('wasbang')->name('wasbang.')->group(function () {
     Route::delete('/hapus/{id}', [WasbangController::class, 'destroy'])->name('destroy');
 });
 
-
 /*
 |--------------------------------------------------------------------------
-| Modul UMPEG (Peminjaman & Pemeliharaan EBMD)
+| Modul UMPEG (Pengelolaan & Pemeliharaan EBMD)
 |--------------------------------------------------------------------------
 */
 Route::prefix('umpeg')->name('umpeg.')->group(function () {
@@ -56,11 +56,11 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
     Route::get('/', [UmpegController::class, 'index'])
         ->name('dashboard');
 
-    // Landing page Peminjaman EBMD
+    // Landing page pengelolaan EBMD
     Route::get('/peminjaman-ebmd', [UmpegController::class, 'peminjaman'])
         ->name('peminjaman');
 
-    // Halaman Login Peminjaman EBMD
+    // Halaman Login pengelolaan EBMD
     Route::get('/peminjaman-ebmd/login', [UmpegController::class, 'login'])
         ->name('peminjaman.login');
     Route::post('/peminjaman-ebmd/login', [UmpegController::class, 'authenticate'])
@@ -85,6 +85,36 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
     Route::get('/super-admin/dashboard', [UmpegController::class, 'superAdminDashboard'])
         ->middleware('umpeg.role:umpeg_super_admin')
         ->name('super-admin.dashboard');
+
+    Route::middleware('umpeg.role:umpeg_admin,umpeg_super_admin')->prefix('/admin')->name('management.')->group(function () {
+        Route::get('/barang', [UmpegManagementController::class, 'assets'])->name('assets');
+        Route::post('/barang', [UmpegManagementController::class, 'storeAsset'])->name('assets.store');
+        Route::put('/barang/{asset}', [UmpegManagementController::class, 'updateAsset'])->name('assets.update');
+        Route::delete('/barang/{asset}', [UmpegManagementController::class, 'destroyAsset'])->name('assets.destroy');
+
+        Route::get('/pegawai', [UmpegManagementController::class, 'employees'])->name('employees');
+        Route::post('/pegawai', [UmpegManagementController::class, 'storeEmployee'])->name('employees.store');
+        Route::put('/pegawai/{employee}', [UmpegManagementController::class, 'updateEmployee'])->name('employees.update');
+        Route::delete('/pegawai/{employee}', [UmpegManagementController::class, 'destroyEmployee'])->name('employees.destroy');
+        Route::get('/pakta-integritas', [UmpegManagementController::class, 'integrityPacts'])->name('integrity-pacts');
+        Route::get('/pakta-integritas/{employee}', [UmpegManagementController::class, 'showIntegrityPact'])->name('integrity-pacts.show');
+
+        Route::get('/ruangan', [UmpegManagementController::class, 'rooms'])->name('rooms');
+        Route::post('/ruangan', [UmpegManagementController::class, 'storeRoom'])->name('rooms.store');
+        Route::put('/ruangan/{room}', [UmpegManagementController::class, 'updateRoom'])->name('rooms.update');
+        Route::delete('/ruangan/{room}', [UmpegManagementController::class, 'destroyRoom'])->name('rooms.destroy');
+
+        Route::get('/penempatan', [UmpegManagementController::class, 'placements'])->name('placements');
+        Route::post('/penempatan', [UmpegManagementController::class, 'storePlacement'])->name('placements.store');
+
+        Route::get('/laporan', [UmpegManagementController::class, 'reports'])->name('reports');
+        Route::get('/riwayat-aktivitas', [UmpegManagementController::class, 'activities'])->name('activities');
+
+        Route::get('/kir', [UmpegManagementController::class, 'kirInspections'])->name('kir');
+        Route::post('/kir', [UmpegManagementController::class, 'createKirInspection'])->name('kir.store');
+        Route::get('/kir/{inspection}', [UmpegManagementController::class, 'showKirInspection'])->name('kir.show');
+        Route::put('/kir/{inspection}', [UmpegManagementController::class, 'updateKirInspection'])->name('kir.update');
+    });
 
     Route::get('/pemeliharaan-ebmd/admin/login', [UmpegController::class, 'pemeliharaanAdminLogin'])
         ->name('pemeliharaan.admin.login');

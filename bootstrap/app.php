@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\ImportKibBAssets;
 use App\Console\Commands\SetupUmpegAccounts;
 use App\Http\Middleware\EnsureUmpegAdmin;
 use App\Http\Middleware\EnsureUmpegRole;
@@ -14,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withCommands([
+        ImportKibBAssets::class,
         SetupUmpegAccounts::class,
     ])
     ->withMiddleware(function (Middleware $middleware): void {

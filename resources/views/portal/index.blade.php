@@ -212,39 +212,6 @@
             box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
         }
 
-        .btn-account-petugas {
-            min-height: 44px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(252, 211, 77, 0.45);
-            color: var(--tala-white);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 600;
-            font-size: 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-
-        @media (min-width: 576px) {
-            .btn-account-petugas {
-                padding: 8px 16px;
-                font-size: 0.875rem;
-                gap: 8px;
-            }
-        }
-
-        .btn-account-petugas:hover,
-        .btn-account-petugas:focus-visible,
-        .btn-account-petugas.show {
-            background-color: rgba(255, 255, 255, 0.18);
-            border-color: var(--tala-gold-300);
-            color: var(--tala-white);
-        }
-
         .portal-dropdown-menu {
             min-width: 265px;
             max-width: calc(100vw - 24px);
@@ -513,6 +480,15 @@
                 0 18px 34px -10px rgba(12, 27, 54, 0.18);
         }
 
+        .service-card--umpeg:hover,
+        .service-card--umpeg:focus-visible {
+            transform: translateY(-4px);
+            border-color: #0f766e;
+            box-shadow:
+                0 4px 10px rgba(15, 118, 110, 0.08),
+                0 18px 34px -10px rgba(15, 118, 110, 0.18);
+        }
+
         .service-card-head {
             display: flex;
             align-items: flex-start;
@@ -538,7 +514,8 @@
         }
 
         .service-card--parpol:hover .service-icon-box,
-        .service-card--wasbang:hover .service-icon-box {
+        .service-card--wasbang:hover .service-icon-box,
+        .service-card--umpeg:hover .service-icon-box {
             transform: scale(1.05);
         }
 
@@ -552,6 +529,12 @@
             background-color: var(--tala-gold-50);
             color: var(--tala-gold-600);
             border: 1px solid #fde68a;
+        }
+
+        .service-icon--umpeg {
+            background-color: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
         }
 
         .service-domain-tag {
@@ -598,6 +581,10 @@
 
         .service-card--wasbang .service-card-action {
             color: var(--tala-navy-900);
+        }
+
+        .service-card--umpeg .service-card-action {
+            color: #0f766e;
         }
 
         .service-card-action i {
@@ -735,41 +722,10 @@
 
                 <div class="navbar-actions">
                     <div class="d-none d-md-flex align-items-center gap-1">
-                        <a href="#layanan" class="nav-anchor-link">Layanan Bidang</a>
                         <a href="#statistik" class="nav-anchor-link">Statistik</a>
                     </div>
 
-                    @auth
-                        <div class="dropdown">
-                            <button class="btn-account-petugas dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-person-check-fill text-warning" aria-hidden="true"></i>
-                                <span class="d-none d-sm-inline">{{ Str::limit(auth()->user()->name, 16) }}</span>
-                                <span class="d-inline d-sm-none">Akun</span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end portal-dropdown-menu mt-2">
-                                <li class="px-3 py-2 border-bottom bg-light rounded-top-3">
-                                    <small class="d-block" style="font-size: 0.72rem; color: #475569;">{{ auth()->user()->role_label }}</small>
-                                    <strong class="text-dark small d-block text-truncate">{{ auth()->user()->name }}</strong>
-                                </li>
-                                <li class="mt-1">
-                                    <a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-2" href="{{ auth()->user()->isKabidWasbang() || auth()->user()->isStafWasbang() ? route('wasbang.index') : route('dashboard') }}">
-                                        <i class="bi bi-speedometer2 text-primary" aria-hidden="true"></i>
-                                        <span>Buka Dashboard</span>
-                                    </a>
-                                </li>
-                                <li><hr class="dropdown-divider my-1"></li>
-                                <li>
-                                    <form action="{{ auth()->user()->isKabidWasbang() || auth()->user()->isStafWasbang() ? route('wasbang.logout') : route('logout') }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="dropdown-item portal-dropdown-item small text-danger d-flex align-items-center gap-2 w-100 border-0 bg-transparent text-start">
-                                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                                            <span>Keluar (Logout)</span>
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </div>
-                    @else
+                    @guest
                         <div class="dropdown">
                             <button class="btn-login-petugas dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
@@ -795,9 +751,19 @@
                                         </div>
                                     </a>
                                 </li>
+                                <li><hr class="dropdown-divider my-1"></li>
+                                <li>
+                                    <a class="dropdown-item portal-dropdown-item small d-flex align-items-center gap-3" href="{{ route('umpeg.peminjaman.login') }}">
+                                        <i class="bi bi-building-gear fs-5 text-success" aria-hidden="true"></i>
+                                        <div>
+                                            <div class="fw-bold text-dark">Login Petugas UMPEG</div>
+                                            <small style="font-size: 0.74rem; color: #475569;">Peminjaman E-BMD</small>
+                                        </div>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
-                    @endauth
+                    @endguest
                 </div>
             </div>
         </nav>
@@ -900,19 +866,19 @@
 
                         <!-- Kartu UMPEG -->
                         <div class="col-12 col-md-6 col-lg-4">
-                            <a href="{{ route('umpeg.dashboard') }}" class="service-card service-card--wasbang">
+                            <a href="{{ route('umpeg.dashboard') }}" class="service-card service-card--umpeg">
                                 <div>
                                     <div class="service-card-head">
                                         <div class="service-card-meta">
                                             <span class="service-domain-tag">Bidang Umum &amp; Kepegawaian</span>
                                             <h3 class="service-card-title">UMPEG</h3>
                                         </div>
-                                        <div class="service-icon-box service-icon--wasbang" aria-hidden="true">
+                                        <div class="service-icon-box service-icon--umpeg" aria-hidden="true">
                                             <i class="bi bi-building-gear"></i>
                                         </div>
                                     </div>
                                     <p class="service-card-text">
-                                        Peminjaman dan pemeliharaan E-BMD.
+                                        Peminjaman E-BMD, tanggung jawab ASN, Pakta Integritas, dan KIR.
                                     </p>
                                 </div>
                                 <div class="service-card-action">

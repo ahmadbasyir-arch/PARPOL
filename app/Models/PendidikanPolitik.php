@@ -10,21 +10,67 @@ class PendidikanPolitik extends Model
     protected $fillable = [
         'parpol_id',
         'nama_kegiatan',
+        'jenis_kegiatan',
         'pemimpin_rapat',
         'tanggal_pelaksanaan',
+        'waktu_mulai',
+        'waktu_selesai',
         'tempat_pelaksanaan',
         'peserta_jumlah',
         'peserta_kader',
         'peserta_masyarakat',
         'jumlah_biaya',
         'dokumentasi',
+        'dokumentasi_galeri',
         'keterangan',
     ];
 
     protected $casts = [
         'peserta_kader' => 'boolean',
         'jumlah_biaya' => 'integer',
+        'dokumentasi_galeri' => 'array',
     ];
+
+    /**
+     * Gabungkan foto utama dan galeri tambahan menjadi satu array unik
+     *
+     * @return array<int, string>
+     */
+    public function getAllDokumentasiAttribute(): array
+    {
+        $list = [];
+        if (!empty($this->dokumentasi)) {
+            $list[] = $this->dokumentasi;
+        }
+        if (is_array($this->dokumentasi_galeri)) {
+            foreach ($this->dokumentasi_galeri as $path) {
+                if (!empty($path) && !in_array($path, $list, true)) {
+                    $list[] = $path;
+                }
+            }
+        }
+        return $list;
+    }
+
+    /**
+     * Format rentang waktu mulai - selesai kegiatan
+     */
+    public function getWaktuRentangAttribute(): ?string
+    {
+        $mulai = trim((string) ($this->waktu_mulai ?? ''));
+        $selesai = trim((string) ($this->waktu_selesai ?? ''));
+
+        if ($mulai !== '' && $selesai !== '') {
+            return "{$mulai} - {$selesai} WITA";
+        }
+        if ($mulai !== '') {
+            return "Mulai {$mulai} WITA";
+        }
+        if ($selesai !== '') {
+            return "Selesai {$selesai} WITA";
+        }
+        return null;
+    }
 
     public function parpol(): BelongsTo
     {

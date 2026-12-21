@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\EbmdAsset;
+use App\Models\EbmdActivity;
+use App\Models\EbmdAssetResponsibility;
 use App\Models\EbmdBkuTransaction;
+use App\Models\EbmdEmployee;
 use App\Models\EbmdFuelLog;
 use App\Models\EbmdMaintenance;
+use App\Models\EbmdRoom;
 use App\Models\EbmdVehicleTax;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -592,11 +596,23 @@ class UmpegController extends Controller
 
     public function adminDashboard()
     {
-        return view('umpeg.peminjaman-ebmd.admin.dashboard');
+        return view('umpeg.peminjaman-ebmd.management.dashboard', $this->peminjamanDashboardData());
     }
 
     public function superAdminDashboard()
     {
-        return view('umpeg.peminjaman-ebmd.super-admin.dashboard');
+        return view('umpeg.peminjaman-ebmd.management.dashboard', $this->peminjamanDashboardData());
+    }
+
+    private function peminjamanDashboardData(): array
+    {
+        return [
+            'assetCount' => EbmdAsset::count(),
+            'activeAssetCount' => EbmdAsset::where('is_active', true)->count(),
+            'employeeCount' => EbmdEmployee::count(),
+            'roomCount' => EbmdRoom::count(),
+            'placementCount' => EbmdAssetResponsibility::count(),
+            'latestActivities' => EbmdActivity::with('user')->latest()->limit(8)->get(),
+        ];
     }
 }

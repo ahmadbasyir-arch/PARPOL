@@ -412,6 +412,20 @@
                                                     <span>Dalam Proses</span>
                                                 </span>
                                             @endif
+                                            @if ($p->sk3p3_dokumen || $p->sk3p3_ttd_foto)
+                                                <div class="d-flex flex-wrap justify-content-center gap-1 mt-1.5">
+                                                    @if ($p->sk3p3_dokumen)
+                                                        <a href="{{ asset($p->sk3p3_dokumen) }}" target="_blank" rel="noopener noreferrer" class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle text-decoration-none" style="font-size: 0.7rem;" title="Lihat Scan SK3P3">
+                                                            <i class="bi bi-file-earmark-check me-0.5"></i> SK3P3
+                                                        </a>
+                                                    @endif
+                                                    @if ($p->sk3p3_ttd_foto)
+                                                        <a href="{{ asset($p->sk3p3_ttd_foto) }}" target="_blank" rel="noopener noreferrer" class="badge bg-info bg-opacity-10 text-dark border border-info-subtle text-decoration-none" style="font-size: 0.7rem;" title="Lihat Tanda Tangan / Foto Surat">
+                                                            <i class="bi bi-pen me-0.5"></i> TTD Surat
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                            @endif
                                         </td>
                                         <td class="small" style="min-width: 175px;">
                                             <div class="fw-semibold text-dark mb-1 d-flex align-items-center gap-2">
@@ -478,45 +492,204 @@
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="table table-hover table-admin align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th style="min-width: 180px;">Partai Politik</th>
-                                    <th>Jenis / Nama Kegiatan Dikpol</th>
-                                    <th class="text-end" style="min-width: 180px;">Rincian &amp; Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($dikpols as $item)
-                                    <tr>
-                                        <td><span class="fw-bold text-dark d-block">{{ $item->parpol->akronim }}</span><small class="text-muted">{{ $item->parpol->nama_partai }}</small></td>
-                                        <td class="fw-semibold text-dark">{{ $item->nama_kegiatan }}</td>
-                                        <td class="text-end text-nowrap">
-                                            <div class="d-inline-flex align-items-center justify-content-center gap-2" style="column-gap: 8px !important;">
-                                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetailDikpolAdmin{{ $item->id }}">Lihat rincian</button>
-                                                <button type="button" class="btn btn-primary btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0;" data-bs-toggle="modal" data-bs-target="#modalEditDikpolAdmin{{ $item->id }}" title="Edit Laporan Kegiatan" aria-label="Edit Laporan Kegiatan">
-                                                    <i class="bi bi-pencil-square" style="font-size: 0.92rem;"></i>
-                                                </button>
-                                                <button type="button" class="btn btn-danger btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0;" data-bs-toggle="modal" data-bs-target="#modalHapusDikpolAdmin{{ $item->id }}" title="Hapus Laporan Kegiatan" aria-label="Hapus Laporan Kegiatan">
-                                                    <i class="bi bi-trash-fill" style="font-size: 0.92rem;"></i>
-                                                </button>
+                    <div class="p-3 bg-light border-bottom">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-12 col-md-7">
+                                <label for="filterAdminDikpolParpol" class="form-label fw-bold small text-dark mb-1">
+                                    <i class="bi bi-funnel-fill text-primary me-1" aria-hidden="true"></i> Filter Partai Politik (Anggaran &amp; Rincian Khusus Per Partai)
+                                </label>
+                                <select id="filterAdminDikpolParpol" class="form-select form-select-sm" onchange="filterAdminDikpolByParty(this)" style="min-height: 42px;">
+                                    <option value="all">-- Semua Partai yang Melaporkan ({{ $dikpolByParpol->count() }} Partai, Terpisah Per Partai) --</option>
+                                    @foreach ($parpols as $pf)
+                                        @php $pfCount = $dikpolByParpol->has($pf->id) ? $dikpolByParpol->get($pf->id)->count() : 0; @endphp
+                                        <option value="{{ $pf->id }}" data-party-name="{{ $pf->akronim }} ({{ $pf->nama_partai }})">
+                                            No. {{ sprintf('%02d', $pf->nomor_urut) }} - {{ $pf->akronim }} ({{ $pfCount }} Laporan)
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-5 text-md-end">
+                                <span class="small text-muted d-inline-block">Setiap partai menampilkan total anggaran &amp; peserta tersendiri.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3">
+                        <div id="adminDikpolEmptyState" class="d-none bg-light border rounded-4 p-4 text-center mb-3">
+                            <i class="bi bi-journal-x fs-2 text-secondary d-block mb-2" aria-hidden="true"></i>
+                            <h6 class="fw-bold text-dark mb-1">Belum Ada Laporan Dikpol</h6>
+                            <p class="text-muted small mb-0">Partai <strong id="adminDikpolEmptyName">-</strong> belum memiliki laporan Pendidikan Politik.</p>
+                        </div>
+
+                        <div id="adminDikpolList">
+                            @forelse ($dikpolByParpol as $parpolId => $items)
+                                @php
+                                    $party = $items->first()->parpol;
+                                    $partyBiaya = $items->sum('jumlah_biaya');
+                                    $partyPeserta = $items->sum('peserta_jumlah');
+                                @endphp
+                                <div class="dikpol-party-card" data-parpol-id="{{ $party->id }}">
+                                    <div class="dikpol-party-header">
+                                        <div class="d-flex align-items-center gap-3 min-w-0">
+                                            <div class="admin-logo-box">
+                                                <img src="{{ asset($party->logo) }}?v=16" alt="{{ $party->akronim }}">
                                             </div>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="3" class="text-center py-5 text-muted">
-                                            <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
-                                            <p class="mb-2 fw-semibold">Belum ada berkas laporan masuk dari partai politik.</p>
-                                            <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
-                                                <i class="bi bi-plus-circle me-1"></i> Tambah Laporan Sekarang
+                                            <div class="min-w-0">
+                                                <div class="d-flex flex-wrap align-items-center gap-2 mb-0.5">
+                                                    <span class="badge bg-dark rounded-pill px-2.5 py-1" style="font-size: 0.7rem;">No. {{ sprintf('%02d', $party->nomor_urut) }}</span>
+                                                    <span class="fw-bold text-dark">{{ $party->akronim }}</span>
+                                                </div>
+                                                <small class="text-muted d-block text-truncate">{{ $party->nama_partai }}</small>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-lg-end gap-2 gap-md-3">
+                                            <div class="dikpol-party-stats">
+                                                <span class="dikpol-stat-chip">
+                                                    <i class="bi bi-journal-check text-primary" aria-hidden="true"></i>
+                                                    <span>{{ $items->count() }} Laporan</span>
+                                                </span>
+                                                <span class="dikpol-stat-chip">
+                                                    <i class="bi bi-people-fill text-warning" aria-hidden="true"></i>
+                                                    <span>{{ number_format($partyPeserta, 0, ',', '.') }} Anggota</span>
+                                                </span>
+                                                <span class="dikpol-stat-chip text-success border-success-subtle bg-success bg-opacity-10">
+                                                    <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                                                    <span>Total: Rp {{ number_format($partyBiaya, 0, ',', '.') }}</span>
+                                                </span>
+                                            </div>
+
+                                            <button type="button" class="btn btn-primary btn-toggle-rincian shadow-sm" data-bs-toggle="collapse" data-bs-target="#collapseAdminDikpol{{ $party->id }}" aria-expanded="false" aria-controls="collapseAdminDikpol{{ $party->id }}">
+                                                <span class="label-show"><i class="bi bi-chevron-down me-1" aria-hidden="true"></i> Lihat Rincian</span>
+                                                <span class="label-hide"><i class="bi bi-chevron-up me-1" aria-hidden="true"></i> Tutup Rincian</span>
                                             </button>
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+                                        </div>
+                                    </div>
+
+                                    <div class="collapse border-top" id="collapseAdminDikpol{{ $party->id }}">
+                                        <div class="dikpol-party-summary">
+                                            <div class="row g-2 text-center text-md-start">
+                                                <div class="col-4">
+                                                    <div class="small text-muted" style="font-size: 0.72rem;">Agenda {{ $party->akronim }}</div>
+                                                    <div class="fw-bold text-dark">{{ $items->count() }} Kegiatan</div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="small text-muted" style="font-size: 0.72rem;">Total Anggota / Peserta</div>
+                                                    <div class="fw-bold text-primary">{{ number_format($partyPeserta, 0, ',', '.') }} Orang</div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="small text-muted" style="font-size: 0.72rem;">Total Anggaran {{ $party->akronim }}</div>
+                                                    <div class="fw-bold text-success">Rp {{ number_format($partyBiaya, 0, ',', '.') }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
+                                            <i class="bi bi-arrow-left-right text-primary fs-6" aria-hidden="true"></i>
+                                            <span>Geser tabel ke samping untuk melihat keterangan, biaya &amp; aksi</span>
+                                        </div>
+
+                                        <div class="table-responsive">
+                                            <table class="table table-hover table-admin align-middle mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="text-center" style="width: 45px;">No</th>
+                                                        <th>Nama Kegiatan &amp; Keterangan</th>
+                                                        <th>Tempat &amp; Tanggal</th>
+                                                        <th class="text-center">Anggota</th>
+                                                        <th class="text-end text-nowrap">Biaya (Rp)</th>
+                                                        <th class="text-center">Aksi</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($items as $idx => $item)
+                                                        <tr>
+                                                            <td class="text-center fw-bold text-secondary">{{ $idx + 1 }}</td>
+                                                            <td>
+                                                                <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                                                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle" style="font-size: 0.7rem;">{{ $item->jenis_kegiatan ?: 'Pendidikan Politik' }}</span>
+                                                                </div>
+                                                                <div class="fw-semibold text-dark">{{ $item->nama_kegiatan }}</div>
+                                                                @if ($item->pemimpin_rapat)
+                                                                    <small class="text-primary d-block mt-0.5 fw-medium"><i class="bi bi-person-badge me-1" aria-hidden="true"></i>Pemimpin Rapat: <strong>{{ $item->pemimpin_rapat }}</strong></small>
+                                                                @endif
+                                                                @if ($item->keterangan)
+                                                                    @php
+                                                                        $ketRaw = trim($item->keterangan);
+                                                                        $ketParts = preg_split('/(?=(?:^|\s)\d+\.\s)/u', $ketRaw, -1, PREG_SPLIT_NO_EMPTY);
+                                                                        $ketParts = array_values(array_filter(array_map('trim', $ketParts)));
+                                                                        $isNumberedList = count($ketParts) > 1 && preg_match('/^\d+\.\s/', $ketParts[0]);
+                                                                    @endphp
+                                                                    @if ($isNumberedList)
+                                                                        <div class="small text-muted mt-1 d-flex flex-column gap-1">
+                                                                            @foreach ($ketParts as $part)
+                                                                                @php preg_match('/^(\d+\.)\s*(.*)$/s', $part, $m); @endphp
+                                                                                @if (!empty($m))
+                                                                                    <div class="d-flex align-items-start gap-1">
+                                                                                        <span class="fw-semibold text-secondary flex-shrink-0">{{ $m[1] }}</span>
+                                                                                        <span class="flex-grow-1">{{ $m[2] }}</span>
+                                                                                    </div>
+                                                                                @else
+                                                                                    <div>{{ $part }}</div>
+                                                                                @endif
+                                                                            @endforeach
+                                                                        </div>
+                                                                    @else
+                                                                        <small class="text-muted d-block mt-0.5">{!! nl2br(e($ketRaw)) !!}</small>
+                                                                    @endif
+                                                                @endif
+                                                            </td>
+                                                            <td class="small">
+                                                                <div class="text-dark fw-medium d-flex align-items-start gap-1"><i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i><span>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</span></div>
+                                                                <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-calendar3 text-primary me-1" aria-hidden="true"></i>{{ $item->tanggal_pelaksanaan }}</div>
+                                                                @if ($item->waktu_rentang)
+                                                                    <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-clock text-secondary me-1" aria-hidden="true"></i>{{ $item->waktu_rentang }}</div>
+                                                                @endif
+                                                            </td>
+                                                            <td class="text-center">
+                                                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-2 py-1 fw-bold text-nowrap">{{ number_format($item->peserta_jumlah, 0, ',', '.') }} Orang</span>
+                                                            </td>
+                                                            <td class="text-end fw-bold text-success text-nowrap">
+                                                                Rp {{ number_format($item->jumlah_biaya, 0, ',', '.') }}
+                                                            </td>
+                                                            <td class="text-center text-nowrap">
+                                                                <div class="d-inline-flex align-items-center justify-content-center gap-2" style="column-gap: 8px !important;">
+                                                                    <button type="button" class="btn btn-info text-white btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0; background-color: #0891b2; border-color: #0891b2;" data-bs-toggle="modal" data-bs-target="#modalDetailDikpolAdmin{{ $item->id }}" title="Lihat Detail LPJ" aria-label="Lihat Detail LPJ">
+                                                                        <i class="bi bi-eye-fill" style="font-size: 0.95rem;"></i>
+                                                                    </button>
+                                                                    <button type="button" class="btn btn-primary btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0;" data-bs-toggle="modal" data-bs-target="#modalEditDikpolAdmin{{ $item->id }}" title="Edit Laporan Kegiatan" aria-label="Edit Laporan Kegiatan">
+                                                                        <i class="bi bi-pencil-square" style="font-size: 0.92rem;"></i>
+                                                                    </button>
+                                                                    <button type="button" class="btn btn-danger btn-sm rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 36px; height: 36px; min-height: 36px !important; border-radius: 8px !important; padding: 0; flex-shrink: 0;" data-bs-toggle="modal" data-bs-target="#modalHapusDikpolAdmin{{ $item->id }}" title="Hapus Laporan Kegiatan" aria-label="Hapus Laporan Kegiatan">
+                                                                        <i class="bi bi-trash-fill" style="font-size: 0.92rem;"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                                <tfoot class="table-light fw-bold">
+                                                    <tr>
+                                                        <td colspan="3" class="text-end text-uppercase text-secondary small">Total Khusus {{ $party->akronim }}:</td>
+                                                        <td class="text-center text-primary text-nowrap">{{ number_format($partyPeserta, 0, ',', '.') }} Orang</td>
+                                                        <td class="text-end text-success text-nowrap">Rp {{ number_format($partyBiaya, 0, ',', '.') }}</td>
+                                                        <td></td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="text-center py-5 text-muted">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary"></i>
+                                    <p class="mb-2 fw-semibold">Belum ada berkas laporan masuk dari partai politik.</p>
+                                    <button type="button" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahDikpolAdmin">
+                                        <i class="bi bi-plus-circle me-1"></i> Tambah Laporan Sekarang
+                                    </button>
+                                </div>
+                            @endforelse
+                        </div>
                     </div>
                 </div>
             </div>
@@ -769,20 +942,29 @@
 
                         <div class="col-12">
                             <label class="form-label fw-bold small text-dark">Nama Agenda Kegiatan <span class="text-danger">*</span></label>
-                            <input type="text" name="nama_kegiatan" class="form-control rounded-3" placeholder="Contoh: Pendidikan Politik dan Kaderisasi Pengurus DPC/DPD Tahun 2026" required value="{{ old('nama_kegiatan') }}">
+                            <input type="text" name="nama_kegiatan" class="form-control rounded-3" placeholder="Contoh: Rapat Koordinasi DPC / Pendidikan Politik Kader Tahun 2026" required value="{{ old('nama_kegiatan') }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark">Jenis Kegiatan</label>
+                            <select name="jenis_kegiatan" class="form-select rounded-3">
+                                @foreach (['Rapat / Musyawarah', 'Pendidikan Politik', 'Sosialisasi / Seminar', 'Konsolidasi Kader', 'Kegiatan Lainnya'] as $jns)
+                                    <option value="{{ $jns }}" {{ old('jenis_kegiatan', 'Pendidikan Politik') == $jns ? 'selected' : '' }}>{{ $jns }}</option>
+                                @endforeach
+                            </select>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
-                            <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin kegiatan" value="{{ old('pemimpin_rapat') }}">
+                            <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin rapat / kegiatan" value="{{ old('pemimpin_rapat') }}">
                         </div>
 
-                        <div class="col-md-7">
+                        <div class="col-12">
                             <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                             <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" placeholder="Contoh: Aula Hotel Sinar Pelaihari" required value="{{ old('tempat_pelaksanaan') }}">
                         </div>
 
-                        <div class="col-md-5">
+                        <div class="col-12 col-md-6">
                             <label class="form-label fw-bold small text-dark">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-primary" style="cursor: pointer;" onclick="openIndoDatePicker(this)" title="Buka Kalender Bahasa Indonesia">
@@ -800,6 +982,16 @@
                             </small>
                         </div>
 
+                        <div class="col-6 col-md-3">
+                            <label class="form-label fw-bold small text-dark">Waktu Mulai</label>
+                            <input type="time" name="waktu_mulai" class="form-control rounded-3" value="{{ old('waktu_mulai') }}">
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <label class="form-label fw-bold small text-dark">Waktu Selesai</label>
+                            <input type="time" name="waktu_selesai" class="form-control rounded-3" value="{{ old('waktu_selesai') }}">
+                        </div>
+
                         <div class="col-md-6">
                             <label class="form-label fw-bold small text-dark">Jumlah Peserta (Orang) <span class="text-danger">*</span></label>
                             <div class="input-group">
@@ -810,25 +1002,25 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <small class="text-muted fw-normal">(Opsional)</small></label>
                             @php $oldAdminBiaya = old('jumlah_biaya'); @endphp
                             <div class="rupiah-field-group">
                                 <div class="input-group">
                                     <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($oldAdminBiaya !== null && $oldAdminBiaya !== '') ? number_format((int) $oldAdminBiaya, 0, ',', '.') : '' }}">
+                                    <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Kosongkan jika tidak ada biaya" value="{{ ($oldAdminBiaya !== null && $oldAdminBiaya !== '') ? number_format((int) $oldAdminBiaya, 0, ',', '.') : '' }}">
                                 </div>
                                 <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ $oldAdminBiaya }}">
                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
-                                    <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Boleh dikosongkan jika kegiatan tanpa biaya</small>
                                     <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label fw-bold small text-dark">Foto Dokumentasi Kegiatan (Opsional)</label>
-                            <input type="file" name="dokumentasi" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp">
-                            <small class="text-muted" style="font-size: 0.75rem;">Format file: JPG, PNG, WEBP (maksimal 5 MB).</small>
+                            <label class="form-label fw-bold small text-dark">Foto Dokumentasi Kegiatan <small class="text-muted fw-normal">(Opsional, bisa pilih lebih dari 1 foto)</small></label>
+                            <input type="file" name="dokumentasi_files[]" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp" multiple>
+                            <small class="text-muted" style="font-size: 0.75rem;">Format: JPG, PNG, WEBP (maks 5 MB/foto). Tahan Ctrl/Shift untuk memilih banyak foto sekaligus.</small>
                         </div>
 
                         <div class="col-12">
@@ -974,10 +1166,52 @@
                                 </small>
                             </div>
 
-                            <div class="col-12">
-                                <label class="form-label fw-bold small text-dark">Berkas SK3P3 bertanda tangan / hasil pindai</label>
-                                <input type="file" name="sk3p3_dokumen" class="form-control rounded-3" accept=".pdf,.jpg,.jpeg,.png,.webp">
-                                <small class="text-muted">PDF atau foto hasil pindai, maksimal 10 MB. @if ($p->sk3p3_dokumen)<a href="{{ asset($p->sk3p3_dokumen) }}" target="_blank" rel="noopener">Lihat berkas saat ini</a>@endif</small>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Scan / Upload Berkas SK3P3</label>
+                                <div class="input-group input-group-sm mb-1">
+                                    <input type="file" id="editSk3p3Doc{{ $p->id }}" name="sk3p3_dokumen" class="form-control" accept="image/*,.pdf" onchange="previewSk3p3File(this, 'prevSk3p3Doc{{ $p->id }}')">
+                                    <button type="button" class="btn btn-outline-primary" onclick="triggerCameraScan('editSk3p3Doc{{ $p->id }}')" title="Scan menggunakan kamera">
+                                        <i class="bi bi-camera-fill me-1"></i> Scan
+                                    </button>
+                                </div>
+                                <small class="text-muted d-block" style="font-size: 0.72rem;">PDF atau foto hasil scan (maks 10 MB).</small>
+                                <div id="prevSk3p3Doc{{ $p->id }}" class="mt-2">
+                                    @if ($p->sk3p3_dokumen)
+                                        @php $isPdfDoc = str_ends_with(strtolower($p->sk3p3_dokumen), '.pdf'); @endphp
+                                        <div class="p-2 bg-light border rounded-3 d-flex align-items-center justify-content-between gap-2">
+                                            @if (!$isPdfDoc)
+                                                <img src="{{ asset($p->sk3p3_dokumen) }}" alt="Scan SK3P3 {{ $p->akronim }}" class="rounded border" style="width: 48px; height: 36px; object-fit: cover;">
+                                            @else
+                                                <i class="bi bi-file-earmark-pdf-fill text-danger fs-4"></i>
+                                            @endif
+                                            <a href="{{ asset($p->sk3p3_dokumen) }}" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-primary text-decoration-none">Lihat Berkas SK3P3</a>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Tanda Tangan Surat / Foto Surat</label>
+                                <div class="input-group input-group-sm mb-1">
+                                    <input type="file" id="editSk3p3Ttd{{ $p->id }}" name="sk3p3_ttd_foto" class="form-control" accept="image/*,.pdf" onchange="previewSk3p3File(this, 'prevSk3p3Ttd{{ $p->id }}')">
+                                    <button type="button" class="btn btn-outline-primary" onclick="triggerCameraScan('editSk3p3Ttd{{ $p->id }}')" title="Ambil foto tanda tangan surat">
+                                        <i class="bi bi-camera-fill me-1"></i> Foto
+                                    </button>
+                                </div>
+                                <small class="text-muted d-block" style="font-size: 0.72rem;">Foto tanda tangan / surat pengesahan (maks 10 MB).</small>
+                                <div id="prevSk3p3Ttd{{ $p->id }}" class="mt-2">
+                                    @if ($p->sk3p3_ttd_foto)
+                                        @php $isPdfTtd = str_ends_with(strtolower($p->sk3p3_ttd_foto), '.pdf'); @endphp
+                                        <div class="p-2 bg-light border rounded-3 d-flex align-items-center justify-content-between gap-2">
+                                            @if (!$isPdfTtd)
+                                                <img src="{{ asset($p->sk3p3_ttd_foto) }}" alt="TTD Surat {{ $p->akronim }}" class="rounded border" style="width: 48px; height: 36px; object-fit: cover;">
+                                            @else
+                                                <i class="bi bi-file-earmark-pdf-fill text-danger fs-4"></i>
+                                            @endif
+                                            <a href="{{ asset($p->sk3p3_ttd_foto) }}" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-primary text-decoration-none">Lihat Foto / TTD</a>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
 
                             <div class="col-md-6">
@@ -1110,12 +1344,21 @@
                                 <td class="fw-bold text-dark">{{ $item->nama_kegiatan }}</td>
                             </tr>
                             <tr>
+                                <th class="text-secondary">Jenis Kegiatan</th>
+                                <td><span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle">{{ $item->jenis_kegiatan ?: 'Pendidikan Politik' }}</span></td>
+                            </tr>
+                            <tr>
                                 <th class="text-secondary">Tempat</th>
                                 <td>{{ $item->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</td>
                             </tr>
                             <tr>
-                                <th class="text-secondary">Waktu/Tanggal</th>
-                                <td>{{ $item->tanggal_pelaksanaan }}</td>
+                                <th class="text-secondary">Tanggal &amp; Waktu</th>
+                                <td>
+                                    {{ $item->tanggal_pelaksanaan }}
+                                    @if ($item->waktu_rentang)
+                                        <span class="badge bg-secondary bg-opacity-10 text-dark border ms-1">{{ $item->waktu_rentang }}</span>
+                                    @endif
+                                </td>
                             </tr>
                             <tr>
                                 <th class="text-secondary">Pemimpin Rapat</th>
@@ -1132,15 +1375,47 @@
                             @if ($item->keterangan)
                                 <tr>
                                     <th class="text-secondary">Catatan/Keterangan</th>
-                                    <td>{{ $item->keterangan }}</td>
+                                    <td>
+                                        @php
+                                            $ketRaw = trim($item->keterangan);
+                                            $ketParts = preg_split('/(?=(?:^|\s)\d+\.\s)/u', $ketRaw, -1, PREG_SPLIT_NO_EMPTY);
+                                            $ketParts = array_values(array_filter(array_map('trim', $ketParts)));
+                                            $isNumberedList = count($ketParts) > 1 && preg_match('/^\d+\.\s/', $ketParts[0]);
+                                        @endphp
+                                        @if ($isNumberedList)
+                                            <div class="d-flex flex-column gap-1">
+                                                @foreach ($ketParts as $part)
+                                                    @php
+                                                        preg_match('/^(\d+\.)\s*(.*)$/s', $part, $m);
+                                                    @endphp
+                                                    @if (!empty($m))
+                                                        <div class="d-flex align-items-start gap-2">
+                                                            <span class="fw-semibold text-secondary flex-shrink-0">{{ $m[1] }}</span>
+                                                            <span class="flex-grow-1">{{ $m[2] }}</span>
+                                                        </div>
+                                                    @else
+                                                        <div>{{ $part }}</div>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            {!! nl2br(e($ketRaw)) !!}
+                                        @endif
+                                    </td>
                                 </tr>
                             @endif
                         </tbody>
                     </table>
 
-                    @if ($item->dokumentasi)
-                        <div class="border rounded-3 overflow-hidden text-center bg-black">
-                            <img src="{{ asset($item->dokumentasi) }}" alt="Dokumentasi" class="img-fluid" style="max-height: 220px; object-fit: contain;">
+                    @if (!empty($item->all_dokumentasi))
+                        <div class="row g-2">
+                            @foreach ($item->all_dokumentasi as $foto)
+                                <div class="{{ count($item->all_dokumentasi) > 1 ? 'col-6' : 'col-12' }}">
+                                    <a href="{{ asset($foto) }}" target="_blank" rel="noopener noreferrer" class="d-block border rounded-3 overflow-hidden bg-black text-center">
+                                        <img src="{{ asset($foto) }}" alt="Dokumentasi {{ $item->nama_kegiatan }}" class="img-fluid" style="max-height: 200px; width: 100%; object-fit: cover;">
+                                    </a>
+                                </div>
+                            @endforeach
                         </div>
                     @endif
                 </div>
@@ -1183,16 +1458,25 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
-                                <input type="text" name="pemimpin_rapat" class="form-control rounded-3" value="{{ old('pemimpin_rapat', $item->pemimpin_rapat) }}">
+                                <label class="form-label fw-bold small text-dark">Jenis Kegiatan</label>
+                                <select name="jenis_kegiatan" class="form-select rounded-3">
+                                    @foreach (['Rapat / Musyawarah', 'Pendidikan Politik', 'Sosialisasi / Seminar', 'Konsolidasi Kader', 'Kegiatan Lainnya'] as $jns)
+                                        <option value="{{ $jns }}" {{ old('jenis_kegiatan', $item->jenis_kegiatan ?: 'Pendidikan Politik') == $jns ? 'selected' : '' }}>{{ $jns }}</option>
+                                    @endforeach
+                                </select>
                             </div>
 
-                            <div class="col-md-7">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-dark">Pemimpin / Ketua Rapat</label>
+                                <input type="text" name="pemimpin_rapat" class="form-control rounded-3" placeholder="Nama pemimpin rapat / kegiatan" value="{{ old('pemimpin_rapat', $item->pemimpin_rapat) }}">
+                            </div>
+
+                            <div class="col-12">
                                 <label class="form-label fw-bold small text-dark">Tempat / Lokasi Pelaksanaan <span class="text-danger">*</span></label>
                                 <input type="text" name="tempat_pelaksanaan" class="form-control rounded-3" required value="{{ old('tempat_pelaksanaan', $item->tempat_pelaksanaan) }}">
                             </div>
 
-                            <div class="col-md-5">
+                            <div class="col-12 col-md-6">
                                 <label class="form-label fw-bold small text-dark">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-primary" style="cursor: pointer;" onclick="openIndoDatePicker(this)" title="Buka Kalender Bahasa Indonesia">
@@ -1210,6 +1494,16 @@
                                 </small>
                             </div>
 
+                            <div class="col-6 col-md-3">
+                                <label class="form-label fw-bold small text-dark">Waktu Mulai</label>
+                                <input type="time" name="waktu_mulai" class="form-control rounded-3" value="{{ old('waktu_mulai', $item->waktu_mulai) }}">
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label class="form-label fw-bold small text-dark">Waktu Selesai</label>
+                                <input type="time" name="waktu_selesai" class="form-control rounded-3" value="{{ old('waktu_selesai', $item->waktu_selesai) }}">
+                            </div>
+
                             <div class="col-md-6">
                                 <label class="form-label fw-bold small text-dark">Jumlah Peserta (Orang) <span class="text-danger">*</span></label>
                                 <div class="input-group">
@@ -1220,31 +1514,37 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <span class="text-danger">*</span></label>
+                                <label class="form-label fw-bold small text-dark">Biaya Realisasi (Rp) <small class="text-muted fw-normal">(Opsional)</small></label>
                                 @php $editAdminBiayaVal = old('jumlah_biaya', $item->jumlah_biaya); @endphp
                                 <div class="rupiah-field-group">
                                     <div class="input-group">
                                         <span class="input-group-text bg-light fw-bold text-success">Rp</span>
-                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Contoh: 15.000.000" required value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? number_format((int) $editAdminBiayaVal, 0, ',', '.') : '' }}">
+                                        <input type="text" inputmode="numeric" autocomplete="off" class="form-control rupiah-display-input" placeholder="Kosongkan jika tidak ada biaya" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '' && (int)$editAdminBiayaVal > 0) ? number_format((int) $editAdminBiayaVal, 0, ',', '.') : '' }}">
                                     </div>
-                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '') ? (int) $editAdminBiayaVal : '' }}">
+                                    <input type="hidden" name="jumlah_biaya" class="rupiah-raw-input" value="{{ ($editAdminBiayaVal !== null && $editAdminBiayaVal !== '' && (int)$editAdminBiayaVal > 0) ? (int) $editAdminBiayaVal : '' }}">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1.5" style="margin-top: 6px;">
-                                        <small class="text-muted" style="font-size: 0.75rem;">Ketik angka nominal, pemisah ribuan otomatis terformat</small>
+                                        <small class="text-muted" style="font-size: 0.75rem;">Boleh dikosongkan jika kegiatan tanpa biaya</small>
                                         <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-2 py-1 fw-semibold rupiah-terbilang-badge" style="font-size: 0.75rem; display: none;"></span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label fw-bold small text-dark">Ganti Foto Dokumentasi (Opsional)</label>
-                                @if ($item->dokumentasi)
-                                    <div class="d-flex align-items-center gap-3 mb-2 p-2 bg-light rounded-3 border">
-                                        <img src="{{ asset($item->dokumentasi) }}" alt="Foto saat ini" class="rounded border" style="width: 60px; height: 45px; object-fit: cover;">
-                                        <span class="small text-muted">Foto saat ini tersimpan. Unggah berkas baru hanya jika ingin memperbaruinya.</span>
+                                <label class="form-label fw-bold small text-dark">Tambah / Ganti Foto Dokumentasi <small class="text-muted fw-normal">(Opsional, bisa pilih lebih dari 1 foto)</small></label>
+                                @if (!empty($item->all_dokumentasi))
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2 p-2 bg-light rounded-3 border">
+                                        @foreach ($item->all_dokumentasi as $foto)
+                                            <img src="{{ asset($foto) }}" alt="Foto saat ini" class="rounded border" style="width: 56px; height: 42px; object-fit: cover;">
+                                        @endforeach
+                                        <span class="small text-muted ms-1">{{ count($item->all_dokumentasi) }} foto tersimpan.</span>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="replace_dokumentasi" value="1" id="replaceDokAdmin{{ $item->id }}">
+                                        <label class="form-check-label small text-secondary" for="replaceDokAdmin{{ $item->id }}">Ganti semua foto lama dengan foto yang baru diunggah</label>
                                     </div>
                                 @endif
-                                <input type="file" name="dokumentasi" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp">
-                                <small class="text-muted" style="font-size: 0.75rem;">Maksimal 5 MB (JPG, PNG, WEBP).</small>
+                                <input type="file" name="dokumentasi_files[]" class="form-control rounded-3" accept="image/jpeg,image/png,image/jpg,image/webp" multiple>
+                                <small class="text-muted" style="font-size: 0.75rem;">Maksimal 5 MB/foto (JPG, PNG, WEBP).</small>
                             </div>
 
                             <div class="col-12">
@@ -1431,10 +1731,28 @@
                             </select>
                         </div>
 
-                        <div class="col-12">
-                            <label class="form-label fw-bold small text-dark">Berkas SK3P3 bertanda tangan / hasil pindai</label>
-                            <input type="file" name="sk3p3_dokumen" class="form-control rounded-3" accept=".pdf,.jpg,.jpeg,.png,.webp">
-                            <small class="text-muted">PDF atau foto hasil pindai, maksimal 10 MB.</small>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark">Scan / Upload Berkas SK3P3</label>
+                            <div class="input-group input-group-sm mb-1">
+                                <input type="file" id="addSk3p3Doc" name="sk3p3_dokumen" class="form-control" accept="image/*,.pdf" onchange="previewSk3p3File(this, 'prevAddSk3p3Doc')">
+                                <button type="button" class="btn btn-outline-primary" onclick="triggerCameraScan('addSk3p3Doc')" title="Scan menggunakan kamera">
+                                    <i class="bi bi-camera-fill me-1"></i> Scan
+                                </button>
+                            </div>
+                            <small class="text-muted d-block" style="font-size: 0.72rem;">PDF atau foto hasil scan, maksimal 10 MB.</small>
+                            <div id="prevAddSk3p3Doc" class="mt-2"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-dark">Tanda Tangan Surat / Foto Surat</label>
+                            <div class="input-group input-group-sm mb-1">
+                                <input type="file" id="addSk3p3Ttd" name="sk3p3_ttd_foto" class="form-control" accept="image/*,.pdf" onchange="previewSk3p3File(this, 'prevAddSk3p3Ttd')">
+                                <button type="button" class="btn btn-outline-primary" onclick="triggerCameraScan('addSk3p3Ttd')" title="Ambil foto tanda tangan surat">
+                                    <i class="bi bi-camera-fill me-1"></i> Foto
+                                </button>
+                            </div>
+                            <small class="text-muted d-block" style="font-size: 0.72rem;">Foto tanda tangan / surat pengesahan, maks 10 MB.</small>
+                            <div id="prevAddSk3p3Ttd" class="mt-2"></div>
                         </div>
 
                         <div class="col-md-6">
@@ -1657,6 +1975,60 @@
 
 @push('scripts')
 <script>
+    function triggerCameraScan(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.setAttribute('capture', 'environment');
+        input.click();
+        setTimeout(function () {
+            input.removeAttribute('capture');
+        }, 500);
+    }
+
+    function previewSk3p3File(input, previewContainerId) {
+        const container = document.getElementById(previewContainerId);
+        if (!container || !input.files || !input.files[0]) return;
+        const file = input.files[0];
+        if (file.type && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                container.innerHTML = '<div class="p-2 bg-light border rounded-3 d-flex align-items-center gap-2"><img src="' + e.target.result + '" alt="Pratinjau" class="rounded border" style="width:48px;height:36px;object-fit:cover;"><span class="small text-dark text-truncate">' + file.name + '</span></div>';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            container.innerHTML = '<div class="p-2 bg-light border rounded-3 d-flex align-items-center gap-2"><i class="bi bi-file-earmark-pdf-fill text-danger fs-5"></i><span class="small text-dark text-truncate">' + file.name + '</span></div>';
+        }
+    }
+
+    function filterAdminDikpolByParty(selectEl) {
+        const val = selectEl.value;
+        const cards = document.querySelectorAll('#adminDikpolList .dikpol-party-card');
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const match = val === 'all' || card.getAttribute('data-parpol-id') === val;
+            card.classList.toggle('d-none', !match);
+            if (match) {
+                visibleCount++;
+                if (val !== 'all') {
+                    const collapseEl = card.querySelector('.collapse');
+                    if (collapseEl && typeof bootstrap !== 'undefined') {
+                        bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+                    }
+                }
+            }
+        });
+
+        const emptyEl = document.getElementById('adminDikpolEmptyState');
+        const nameEl = document.getElementById('adminDikpolEmptyName');
+        if (emptyEl) {
+            emptyEl.classList.toggle('d-none', visibleCount > 0);
+        }
+        if (nameEl && selectEl.selectedOptions && selectEl.selectedOptions[0]) {
+            nameEl.textContent = selectEl.selectedOptions[0].getAttribute('data-party-name') || 'Partai terpilih';
+        }
+    }
+
     function toggleAdminPassword(inputId, btn) {
         const input = document.getElementById(inputId);
         if (!input) return;

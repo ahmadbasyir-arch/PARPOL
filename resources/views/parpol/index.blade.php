@@ -1011,45 +1011,193 @@
                 </div>
             </div>
 
-            <!-- Petunjuk Geser Layar Sentuh di Ponsel -->
-            <div class="swipe-hint d-md-none">
-                <i class="bi bi-arrow-left-right text-primary fs-6"></i>
-                <span>Pilih “Lihat rincian” untuk membuka data peserta, biaya, dan dokumentasi</span>
+            <!-- Bilah Filter Dropdown Partai Politik (Dikpol Per Partai) -->
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white border">
+                <div class="row g-3 align-items-center">
+                    <div class="col-12 col-md-7">
+                        <label for="filterPublicDikpolParpol" class="form-label fw-bold small text-dark mb-1">
+                            <i class="bi bi-funnel-fill text-primary me-1" aria-hidden="true"></i> Pilih Partai Politik (Rincian &amp; Total Anggaran Khusus Per Partai)
+                        </label>
+                        <select id="filterPublicDikpolParpol" class="form-select" onchange="filterDikpolByParty(this, '#publicDikpolList', 'publicDikpolEmptyState', 'publicDikpolEmptyName')" style="min-height: 44px;">
+                            <option value="all">-- Semua Partai yang Sudah Melaporkan ({{ $dikpolByParpol->count() }} Partai, Dipisahkan Per Partai) --</option>
+                            @foreach (($allParpols ?? $parpols) as $pf)
+                                @php $pfCount = $dikpolByParpol->has($pf->id) ? $dikpolByParpol->get($pf->id)->count() : 0; @endphp
+                                <option value="{{ $pf->id }}" data-party-name="{{ $pf->akronim }} ({{ $pf->nama_partai }})">
+                                    No. {{ sprintf('%02d', $pf->nomor_urut) }} - {{ $pf->akronim }} ({{ $pfCount }} Kegiatan)
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-5 text-md-end">
+                        <div class="p-2.5 px-3 rounded-3 bg-light border d-inline-flex align-items-center gap-2 small text-secondary w-100 w-md-auto justify-content-center justify-content-md-end">
+                            <i class="bi bi-shield-check text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
+                            <span>Data anggaran &amp; peserta dipisahkan per partai</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Matriks Tabel Realisasi Pendidikan Politik -->
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-                <div class="card-header bg-dark text-white p-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-table text-warning fs-5"></i>
-                        <span class="fw-bold">Matriks Laporan Pelaksanaan Pendidikan Politik T.A. 2026</span>
-                    </div>
-                    <span class="badge bg-success bg-opacity-25 border border-success text-white px-3 py-1 small">
-                        <i class="bi bi-check-circle-fill me-1"></i> Data Terverifikasi Bakesbangpol
-                    </span>
-                </div>
+            <!-- Empty State Jika Partai Dipilih Belum Ada Laporan -->
+            <div id="publicDikpolEmptyState" class="d-none bg-white border rounded-4 p-4 text-center mb-4 shadow-sm">
+                <i class="bi bi-journal-x fs-2 text-secondary d-block mb-2" aria-hidden="true"></i>
+                <h5 class="fw-bold text-dark mb-1">Belum Ada Laporan Dikpol</h5>
+                <p class="text-muted small mb-0">Partai <strong id="publicDikpolEmptyName">-</strong> belum memiliki catatan realisasi Pendidikan Politik T.A. 2026.</p>
+            </div>
 
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
-                        <thead class="table-light text-uppercase small text-secondary">
-                            <tr><th style="min-width: 180px;">Partai Politik</th><th>Jenis / Nama Kegiatan Dikpol</th><th class="text-end" style="width: 150px;">Rincian</th></tr>
-                        </thead>
-                        <tbody>
-                            @forelse ($dikpols as $d)
-                                <tr>
-                                    <td>
-                                        <strong class="text-dark d-block">{{ $d->parpol->akronim ?? 'Partai' }}</strong>
-                                        <span class="text-muted small">{{ $d->parpol->nama_partai ?? '' }}</span>
-                                    </td>
-                                    <td class="fw-semibold text-dark">{{ $d->nama_kegiatan }}</td>
-                                    <td class="text-end"><button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalRincianDikpol{{ $d->id }}">Lihat rincian</button></td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="3" class="text-center py-4 text-muted">Belum ada data realisasi pendidikan politik.</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+            <!-- Daftar Kartu Dikpol Terpisah Per Partai -->
+            <div id="publicDikpolList">
+                @forelse ($dikpolByParpol as $parpolId => $items)
+                    @php
+                        $party = $items->first()->parpol;
+                        $partyBiaya = $items->sum('jumlah_biaya');
+                        $partyPeserta = $items->sum('peserta_jumlah');
+                    @endphp
+                    <div class="dikpol-party-card" data-parpol-id="{{ $party->id }}">
+                        <div class="dikpol-party-header">
+                            <div class="d-flex align-items-center gap-3 min-w-0">
+                                <div class="logo-box flex-shrink-0" style="width: 50px !important; height: 50px !important; min-width: 50px !important; min-height: 50px !important;">
+                                    <img src="{{ asset($party->logo) }}?v=16" alt="Logo {{ $party->akronim }}">
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-0.5">
+                                        <span class="badge bg-dark rounded-pill px-2.5 py-1" style="font-size: 0.7rem;">No. {{ sprintf('%02d', $party->nomor_urut) }}</span>
+                                        <h5 class="fw-bold text-dark mb-0 fs-6">{{ $party->akronim }}</h5>
+                                    </div>
+                                    <div class="small text-muted text-truncate">{{ $party->nama_partai }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-lg-end gap-2 gap-md-3">
+                                <div class="dikpol-party-stats">
+                                    <span class="dikpol-stat-chip">
+                                        <i class="bi bi-journal-check text-primary" aria-hidden="true"></i>
+                                        <span>{{ $items->count() }} Agenda</span>
+                                    </span>
+                                    <span class="dikpol-stat-chip">
+                                        <i class="bi bi-people-fill text-warning" aria-hidden="true"></i>
+                                        <span>{{ number_format($partyPeserta, 0, ',', '.') }} Anggota</span>
+                                    </span>
+                                    <span class="dikpol-stat-chip text-success border-success-subtle bg-success bg-opacity-10">
+                                        <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                                        <span>Total: Rp {{ number_format($partyBiaya, 0, ',', '.') }}</span>
+                                    </span>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-toggle-rincian shadow-sm" data-bs-toggle="collapse" data-bs-target="#collapsePublicDikpol{{ $party->id }}" aria-expanded="false" aria-controls="collapsePublicDikpol{{ $party->id }}">
+                                    <span class="label-show"><i class="bi bi-chevron-down me-1" aria-hidden="true"></i> Lihat Rincian</span>
+                                    <span class="label-hide"><i class="bi bi-chevron-up me-1" aria-hidden="true"></i> Tutup Rincian</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="collapse border-top" id="collapsePublicDikpol{{ $party->id }}">
+                            <!-- Ringkasan Khusus Partai Ini -->
+                            <div class="dikpol-party-summary">
+                                <div class="row g-2 text-center text-md-start">
+                                    <div class="col-4">
+                                        <div class="small text-muted" style="font-size: 0.72rem;">Agenda {{ $party->akronim }}</div>
+                                        <div class="fw-bold text-dark">{{ $items->count() }} Kegiatan</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="small text-muted" style="font-size: 0.72rem;">Total Anggota / Peserta</div>
+                                        <div class="fw-bold text-primary">{{ number_format($partyPeserta, 0, ',', '.') }} Orang</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="small text-muted" style="font-size: 0.72rem;">Total Anggaran {{ $party->akronim }}</div>
+                                        <div class="fw-bold text-success">Rp {{ number_format($partyBiaya, 0, ',', '.') }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swipe-hint d-md-none mb-0 rounded-0 border-0 border-bottom">
+                                <i class="bi bi-arrow-left-right text-primary fs-6" aria-hidden="true"></i>
+                                <span>Geser tabel ke samping untuk melihat keterangan, biaya &amp; rincian kegiatan</span>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" style="font-size: 0.88rem;">
+                                    <thead class="table-light text-uppercase small text-secondary">
+                                        <tr>
+                                            <th class="text-center" style="width: 45px;">No</th>
+                                            <th style="min-width: 240px;">Jenis / Nama Kegiatan &amp; Keterangan</th>
+                                            <th style="min-width: 170px;">Tempat &amp; Tanggal</th>
+                                            <th class="text-center" style="min-width: 110px;">Anggota</th>
+                                            <th class="text-end text-nowrap" style="min-width: 140px;">Biaya (Rp)</th>
+                                            <th class="text-center" style="min-width: 130px;">Detail</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($items as $idx => $d)
+                                            <tr>
+                                                <td class="text-center fw-bold text-secondary">{{ $idx + 1 }}</td>
+                                                <td>
+                                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle mb-1" style="font-size: 0.7rem;">{{ $d->jenis_kegiatan ?: 'Pendidikan Politik' }}</span>
+                                                    <div class="fw-semibold text-dark text-capitalize">{{ $d->nama_kegiatan }}</div>
+                                                    @if ($d->pemimpin_rapat)
+                                                        <div class="small text-primary fw-medium mt-0.5"><i class="bi bi-person-badge me-1" aria-hidden="true"></i>Pemimpin Rapat: <strong>{{ $d->pemimpin_rapat }}</strong></div>
+                                                    @endif
+                                                    @if ($d->keterangan)
+                                                        @php
+                                                            $ketRaw = trim($d->keterangan);
+                                                            $ketParts = preg_split('/(?=(?:^|\s)\d+\.\s)/u', $ketRaw, -1, PREG_SPLIT_NO_EMPTY);
+                                                            $ketParts = array_values(array_filter(array_map('trim', $ketParts)));
+                                                            $isNumberedList = count($ketParts) > 1 && preg_match('/^\d+\.\s/', $ketParts[0]);
+                                                        @endphp
+                                                        @if ($isNumberedList)
+                                                            <div class="small text-muted mt-1 d-flex flex-column gap-1">
+                                                                @foreach ($ketParts as $part)
+                                                                    @php preg_match('/^(\d+\.)\s*(.*)$/s', $part, $m); @endphp
+                                                                    @if (!empty($m))
+                                                                        <div class="d-flex align-items-start gap-1">
+                                                                            <span class="fw-semibold text-secondary flex-shrink-0">{{ $m[1] }}</span>
+                                                                            <span class="flex-grow-1">{{ $m[2] }}</span>
+                                                                        </div>
+                                                                    @else
+                                                                        <div>{{ $part }}</div>
+                                                                    @endif
+                                                                @endforeach
+                                                            </div>
+                                                        @else
+                                                            <div class="small text-muted mt-1">{!! nl2br(e($ketRaw)) !!}</div>
+                                                        @endif
+                                                    @endif
+                                                </td>
+                                                <td class="small">
+                                                    <div class="text-dark fw-medium d-flex align-items-start gap-1"><i class="bi bi-geo-alt-fill text-danger flex-shrink-0" style="margin-top: 2px;" aria-hidden="true"></i><span>{{ $d->tempat_pelaksanaan ?? 'Kab. Tanah Laut' }}</span></div>
+                                                    <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-calendar-event text-primary me-1" aria-hidden="true"></i>{{ $d->tanggal_pelaksanaan }}</div>
+                                                    @if ($d->waktu_rentang)
+                                                        <div class="text-muted text-nowrap mt-0.5"><i class="bi bi-clock text-secondary me-1" aria-hidden="true"></i>{{ $d->waktu_rentang }}</div>
+                                                    @endif
+                                                </td>
+                                                <td class="text-center">
+                                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-2 py-1 fw-bold text-nowrap">{{ number_format($d->peserta_jumlah, 0, ',', '.') }} Orang</span>
+                                                </td>
+                                                <td class="text-end fw-bold text-success text-nowrap">
+                                                    Rp {{ number_format($d->jumlah_biaya, 0, ',', '.') }}
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-2.5 py-1 fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#modalRincianDikpol{{ $d->id }}">
+                                                        <i class="bi bi-eye me-1" aria-hidden="true"></i> Lihat rincian
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                    <tfoot class="table-light fw-bold">
+                                        <tr>
+                                            <td colspan="3" class="text-end text-uppercase text-secondary small">Total Khusus {{ $party->akronim }}:</td>
+                                            <td class="text-center text-primary text-nowrap">{{ number_format($partyPeserta, 0, ',', '.') }} Orang</td>
+                                            <td class="text-end text-success text-nowrap">Rp {{ number_format($partyBiaya, 0, ',', '.') }}</td>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="bg-white border rounded-4 p-4 text-center text-muted mb-4">Belum ada data realisasi pendidikan politik.</div>
+                @endforelse
             </div>
 
             <!-- Petunjuk Tambahan / Alur Bagi LO Partai -->
@@ -1074,13 +1222,27 @@
                 <div class="modal-header bg-dark text-white"><div><small class="text-white-50">{{ $d->parpol->akronim ?? '' }}</small><h5 class="modal-title" id="modalRincianLabel{{ $d->id }}">{{ $d->nama_kegiatan }}</h5></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
                 <div class="modal-body"><dl class="row mb-0">
                     <dt class="col-sm-4">Tanggal</dt><dd class="col-sm-8">{{ $d->tanggal_pelaksanaan }}</dd>
+                    @if ($d->waktu_rentang)<dt class="col-sm-4">Waktu</dt><dd class="col-sm-8">{{ $d->waktu_rentang }}</dd>@endif
                     <dt class="col-sm-4">Tempat</dt><dd class="col-sm-8">{{ $d->tempat_pelaksanaan }}</dd>
+                    <dt class="col-sm-4">Jenis Kegiatan</dt><dd class="col-sm-8">{{ $d->jenis_kegiatan ?: 'Pendidikan Politik' }}</dd>
                     <dt class="col-sm-4">Pemimpin / Ketua Rapat</dt><dd class="col-sm-8">{{ $d->pemimpin_rapat ?: 'Belum dicantumkan' }}</dd>
                     <dt class="col-sm-4">Jumlah anggota / peserta</dt><dd class="col-sm-8">{{ number_format($d->peserta_jumlah, 0, ',', '.') }} orang</dd>
                     <dt class="col-sm-4">Biaya kegiatan</dt><dd class="col-sm-8">Rp {{ number_format($d->jumlah_biaya, 0, ',', '.') }}</dd>
                     @if ($d->keterangan)<dt class="col-sm-4">Keterangan</dt><dd class="col-sm-8">{{ $d->keterangan }}</dd>@endif
                 </dl>
-                @if ($d->dokumentasi)<div class="mt-3"><img src="{{ asset($d->dokumentasi) }}" alt="Dokumentasi {{ $d->nama_kegiatan }}" class="img-fluid rounded" style="max-height: 420px; object-fit: contain;"></div>@else<div class="mt-3 text-muted">Dokumentasi foto belum diunggah.</div>@endif
+                @if (!empty($d->all_dokumentasi))
+                    <div class="row g-2 mt-3">
+                        @foreach ($d->all_dokumentasi as $foto)
+                            <div class="{{ count($d->all_dokumentasi) > 1 ? 'col-6' : 'col-12' }}">
+                                <a href="{{ asset($foto) }}" target="_blank" rel="noopener noreferrer" class="d-block border rounded overflow-hidden bg-black text-center">
+                                    <img src="{{ asset($foto) }}" alt="Dokumentasi {{ $d->nama_kegiatan }}" class="img-fluid" style="max-height: 280px; width: 100%; object-fit: cover;">
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="mt-3 text-muted">Dokumentasi foto belum diunggah.</div>
+                @endif
                 </div>
             </div></div>
         </div>
@@ -1429,8 +1591,19 @@
                                     @else
                                         <span class="badge bg-warning text-dark text-uppercase">{{ $p->sk3p3 }} (Dalam Proses)</span>
                                     @endif
-                                    @if ($p->sk3p3_dokumen)
-                                        <a class="btn btn-sm btn-outline-primary mt-2" href="{{ asset($p->sk3p3_dokumen) }}" target="_blank" rel="noopener">Lihat berkas SK3P3</a>
+                                    @if ($p->sk3p3_dokumen || $p->sk3p3_ttd_foto)
+                                        <div class="d-flex flex-wrap gap-2 mt-2">
+                                            @if ($p->sk3p3_dokumen)
+                                                <a class="btn btn-sm btn-outline-primary" href="{{ asset($p->sk3p3_dokumen) }}" target="_blank" rel="noopener noreferrer">
+                                                    <i class="bi bi-file-earmark-check me-1"></i> Lihat Scan SK3P3
+                                                </a>
+                                            @endif
+                                            @if ($p->sk3p3_ttd_foto)
+                                                <a class="btn btn-sm btn-outline-secondary" href="{{ asset($p->sk3p3_ttd_foto) }}" target="_blank" rel="noopener noreferrer">
+                                                    <i class="bi bi-pen me-1"></i> Lihat Tanda Tangan / Foto Surat
+                                                </a>
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
 
@@ -1848,6 +2021,35 @@
                 bootstrap.Modal.getOrCreateInstance(laporModalEl).show();
             }
         @endif
+
+        window.filterDikpolByParty = function (selectEl, listSelector, emptyId, emptyNameId) {
+            const val = selectEl.value;
+            const cards = document.querySelectorAll(listSelector + ' .dikpol-party-card');
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+                const match = val === 'all' || card.getAttribute('data-parpol-id') === val;
+                card.classList.toggle('d-none', !match);
+                if (match) {
+                    visibleCount++;
+                    if (val !== 'all') {
+                        const collapseEl = card.querySelector('.collapse');
+                        if (collapseEl && typeof bootstrap !== 'undefined') {
+                            bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+                        }
+                    }
+                }
+            });
+
+            const emptyEl = document.getElementById(emptyId);
+            const nameEl = document.getElementById(emptyNameId);
+            if (emptyEl) {
+                emptyEl.classList.toggle('d-none', visibleCount > 0);
+            }
+            if (nameEl && selectEl.selectedOptions && selectEl.selectedOptions[0]) {
+                nameEl.textContent = selectEl.selectedOptions[0].getAttribute('data-party-name') || 'Partai terpilih';
+            }
+        };
 
         document.querySelectorAll('.modal-foto-dikpol').forEach(function (modalEl) {
             modalEl.addEventListener('hidden.bs.modal', function () {
