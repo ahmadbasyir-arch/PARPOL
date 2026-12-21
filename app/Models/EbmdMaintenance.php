@@ -25,6 +25,9 @@ class EbmdMaintenance extends Model
         'bku_number',
         'receipt_number',
         'receipt_path',
+        'account_code',
+        'quantity',
+        'unit_price',
     ];
 
     protected function casts(): array
@@ -33,6 +36,8 @@ class EbmdMaintenance extends Model
             'reported_at' => 'date',
             'paid_at' => 'date',
             'cost' => 'decimal:2',
+            'quantity' => 'decimal:2',
+            'unit_price' => 'decimal:2',
         ];
     }
 

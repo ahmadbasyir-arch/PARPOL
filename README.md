@@ -119,11 +119,27 @@ Admin masuk melalui `/umpeg/pemeliharaan-ebmd/admin/login`. Jangan menggunakan
 kata sandi contoh atau membagikan kredensial admin di repositori.
 
 Panel admin mengelola aset kendaraan (Kaban/operasional) dan elektronik,
-riwayat service, BBM, pajak kendaraan, pembayaran, serta transaksi BKU dan
-kwitansi. Laporan dapat difilter berdasarkan jenis, tanggal, bulan, tahun,
-kategori, dan status pembayaran. Unduhan CSV dapat dibuka di Excel; laporan
-juga dapat dicetak atau disimpan sebagai PDF dari browser. Lampiran kwitansi
+riwayat service termasuk kode rekening, banyaknya, dan harga satuan, BBM, pajak
+kendaraan, pembayaran, serta transaksi BKU dan kwitansi. Laporan dapat difilter
+berdasarkan jenis, tanggal, bulan, tahun, kategori, dan status pembayaran.
+Unduhan CSV dapat dibuka di Excel; laporan juga dapat dicetak atau disimpan
+sebagai PDF dari browser. Lampiran kwitansi
 disimpan privat dan hanya dapat diunduh oleh admin yang sudah masuk.
+
+PDF dengan teks yang dapat diseleksi dibaca langsung. PDF hasil scan memakai
+OCR lokal gratis (Tesseract) setelah memasang Tesseract OCR dan Poppler
+(program `pdftoppm`) pada server. Pastikan paket bahasa `ind` dan `eng`
+Tesseract tersedia. Atur lokasi executable dan bahasa melalui variabel
+`EBMD_TESSERACT_BINARY`, `EBMD_PDFTOPPM_BINARY`, dan
+`EBMD_TESSERACT_LANGUAGE` di `.env`. OCR memproses maksimal 10 halaman per PDF
+secara default; batas, resolusi, dan timeout dapat diatur melalui
+`EBMD_OCR_MAX_PAGES`, `EBMD_OCR_DPI`, dan `EBMD_OCR_TIMEOUT`. Untuk Windows,
+buka PowerShell sebagai Administrator dan jalankan
+`choco install tesseract poppler -y`, lalu buka ulang terminal agar PATH
+diperbarui. Pastikan `tesseract --list-langs` menampilkan `ind` dan `eng`,
+serta `pdftoppm -v` berhasil.
+Jalankan `php artisan migrate` setelah memperbarui aplikasi agar kolom tambahan
+riwayat pemeliharaan tersedia.
 
 ---
 

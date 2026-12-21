@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\EbmdOcrException;
 use App\Models\EbmdAsset;
 use App\Models\EbmdActivity;
 use App\Models\EbmdAssetResponsibility;
@@ -12,10 +13,12 @@ use App\Models\EbmdMaintenance;
 use App\Models\EbmdRoom;
 use App\Models\EbmdVehicleTax;
 use App\Models\User;
+use App\Services\EbmdReceiptDataExtractor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -206,6 +209,28 @@ class UmpegController extends Controller
         return back()->with('success', 'Data aset berhasil diperbarui.');
     }
 
+    public function destroyPemeliharaanAsset(EbmdAsset $asset)
+    {
+        if (
+            $asset->maintenances()->exists()
+            || $asset->fuelLogs()->exists()
+            || $asset->vehicleTaxes()->exists()
+            || $asset->loans()->exists()
+            || $asset->documents()->exists()
+            || $asset->responsibility()->exists()
+            || $asset->kirInspectionItems()->exists()
+            || EbmdBkuTransaction::where('asset_id', $asset->id)->exists()
+        ) {
+            return back()->withErrors([
+                'asset' => 'Aset masih memiliki riwayat atau terkait fitur lain, sehingga tidak dapat dihapus.',
+            ]);
+        }
+
+        $asset->delete();
+
+        return back()->with('success', 'Data aset berhasil dihapus.');
+    }
+
     public function storePemeliharaanAdminRecord(Request $request)
     {
         $validated = $request->validate([
@@ -222,6 +247,9 @@ class UmpegController extends Controller
             'technician' => ['nullable', 'string', 'max:150'],
             'bku_number' => ['nullable', 'string', 'max:80'],
             'receipt_number' => ['nullable', 'string', 'max:80'],
+            'account_code' => ['nullable', 'string', 'max:80'],
+            'quantity' => ['nullable', 'numeric', 'gt:0', 'max:99999999.99'],
+            'unit_price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ], [
             'item_name.required_without' => 'Pilih aset atau isi nama barang.',
@@ -250,12 +278,16 @@ class UmpegController extends Controller
             'payment_status' => ['required', Rule::in(['belum_dibayar', 'lunas'])],
             'reported_at' => ['required', 'date'],
             'description' => ['required', 'string', 'max:3000'],
+            'item_name' => ['nullable', 'string', 'max:150'],
             'service_type' => ['nullable', 'string', 'max:100'],
             'complaint' => ['nullable', 'string', 'max:3000'],
             'action_taken' => ['nullable', 'string', 'max:3000'],
             'technician' => ['nullable', 'string', 'max:150'],
             'bku_number' => ['nullable', 'string', 'max:80'],
             'receipt_number' => ['nullable', 'string', 'max:80'],
+            'account_code' => ['nullable', 'string', 'max:80'],
+            'quantity' => ['nullable', 'numeric', 'gt:0', 'max:99999999.99'],
+            'unit_price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
             'receipt' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:10240'],
         ]);
 
@@ -269,6 +301,111 @@ class UmpegController extends Controller
         $maintenance->update($validated);
 
         return back()->with('success', 'Data pemeliharaan berhasil diperbarui.');
+    }
+
+    public function parsePemeliharaanReceipt(
+        Request $request,
+        EbmdReceiptDataExtractor $extractor
+    ) {
+        $validated = $request->validate([
+            'type' => ['required', Rule::in(['maintenance', 'fuel', 'tax', 'bku'])],
+            'receipt' => ['required', 'file', 'mimes:pdf', 'max:10240'],
+        ]);
+
+        $text = '';
+        try {
+            $text = $extractor->readText($validated['receipt']->getRealPath(), $validated['type']);
+        } catch (EbmdOcrException $exception) {
+            Log::notice('Local OCR could not read EBMD receipt PDF.', [
+                'type' => $validated['type'],
+                'exception' => $exception->getMessage(),
+            ]);
+
+            return response()->json([
+                'message' => $exception->getMessage(),
+            ], 422);
+        } catch (\Throwable $exception) {
+            Log::notice('Local text extraction failed for EBMD receipt PDF.', [
+                'type' => $validated['type'],
+                'exception' => $exception->getMessage(),
+            ]);
+
+            return response()->json([
+                'message' => 'PDF tidak dapat dibaca. Jika berupa hasil scan, silakan isi data secara manual.',
+            ], 422);
+        }
+
+        $data = $extractor->extractText($text, $validated['type']);
+
+        if ($data === []) {
+            return response()->json([
+                'message' => trim($text) === ''
+                    ? 'PDF hasil scan tidak memiliki teks yang bisa dibaca. Silakan isi data secara manual.'
+                    : 'Teks PDF terbaca, tetapi data formulir tidak dikenali. Silakan isi data secara manual.',
+            ], 422);
+        }
+
+        return response()->json([
+            'data' => $data,
+            'message' => 'Data dari PDF berhasil dibaca. Periksa dan sesuaikan isian sebelum menyimpan.',
+        ]);
+    }
+
+    public function destroyPemeliharaanRecord(EbmdMaintenance $maintenance)
+    {
+        if (! $this->deleteReceiptAttachment($maintenance->receipt_path)) {
+            return back()->withErrors([
+                'maintenance' => 'Lampiran kwitansi tidak dapat dihapus. Catatan pemeliharaan belum dihapus.',
+            ]);
+        }
+
+        $maintenance->delete();
+
+        return back()->with('success', 'Riwayat pemeliharaan berhasil dihapus.');
+    }
+
+    public function destroyPemeliharaanFuel(EbmdFuelLog $fuelLog)
+    {
+        if (! $this->deleteReceiptAttachment($fuelLog->receipt_path)) {
+            return back()->withErrors([
+                'fuel' => 'Lampiran bukti BBM tidak dapat dihapus. Catatan BBM belum dihapus.',
+            ]);
+        }
+
+        $fuelLog->delete();
+
+        return back()->with('success', 'Catatan BBM berhasil dihapus.');
+    }
+
+    public function destroyPemeliharaanTax(EbmdVehicleTax $vehicleTax)
+    {
+        if (! $this->deleteReceiptAttachment($vehicleTax->receipt_path)) {
+            return back()->withErrors([
+                'tax' => 'Lampiran bukti pajak tidak dapat dihapus. Catatan pajak belum dihapus.',
+            ]);
+        }
+
+        $assetId = $vehicleTax->asset_id;
+        $vehicleTax->delete();
+
+        EbmdAsset::whereKey($assetId)->update([
+            'tax_due_date' => EbmdVehicleTax::where('asset_id', $assetId)->max('due_date'),
+        ]);
+
+        return back()->with('success', 'Catatan pajak kendaraan berhasil dihapus.');
+    }
+
+    public function destroyPemeliharaanBku(EbmdBkuTransaction $transaction)
+    {
+        if (! $this->deleteReceiptAttachment($transaction->receipt_path)) {
+            return back()->withErrors([
+                'bku' => 'Lampiran kwitansi tidak dapat dihapus. Transaksi BKU belum dihapus.',
+            ]);
+        }
+
+        $transaction->delete();
+
+        return back()->with('success', 'Transaksi BKU berhasil dihapus.');
     }
 
     public function pemeliharaanWorkbookReport(Request $request)
@@ -519,6 +656,13 @@ class UmpegController extends Controller
         }
 
         return $validated;
+    }
+
+    private function deleteReceiptAttachment(?string $path): bool
+    {
+        $disk = Storage::disk('local');
+
+        return ! $path || ! $disk->exists($path) || $disk->delete($path);
     }
 
     private function expenseTotal(?string $paymentStatus = null): float

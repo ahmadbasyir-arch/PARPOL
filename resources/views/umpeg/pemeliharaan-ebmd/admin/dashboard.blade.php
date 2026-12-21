@@ -50,11 +50,12 @@
         </nav>
     </aside>
 
-    <main class="main">
+    <main class="main" data-receipt-parser-url="{{ route('umpeg.pemeliharaan.admin.receipts.parse') }}">
         <header class="topbar d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
                 <h1 class="h4 fw-bold mb-1" style="color:var(--navy)">Dashboard Pemeliharaan EBMD</h1>
                 <div class="muted">Selamat datang, {{ $admin->name }} · {{ now()->translatedFormat('l, d F Y') }}</div>
+                <div class="muted mt-1">PDF berteks dan hasil scan dibaca otomatis (OCR lokal memerlukan Tesseract dan Poppler). Periksa dan sesuaikan data sebelum menyimpan.</div>
             </div>
             <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.logout') }}">
                 @csrf
@@ -143,6 +144,10 @@
                                         <input name="tax_due_date" type="date" class="form-control form-control-sm mb-2" value="{{ $asset->tax_due_date?->format('Y-m-d') }}">
                                         <button class="btn btn-sm btn-primary" type="submit">Simpan perubahan</button>
                                     </form>
+                                    <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.assets.destroy', $asset) }}" class="pt-2" onsubmit="return confirm('Hapus aset ini? Jika masih terkait riwayat atau fitur lain, penghapusan akan ditolak.')">
+                                        @csrf @method('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Hapus aset</button>
+                                    </form>
                                 </details>
                             </td>
                         </tr>
@@ -174,7 +179,7 @@
                 <h2 class="panel-title mb-1">Riwayat & Laporan Pemeliharaan</h2>
                 <p class="muted mb-0">Catat pemeliharaan baru atau tindak lanjuti laporan dari pengguna umum.</p>
             </div>
-            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.records.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4">
+            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.records.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4" data-receipt-type="maintenance">
                 @csrf
                 <div class="col-md-3">
                     <label class="form-label" for="maintenance_asset_id">Aset</label>
@@ -185,6 +190,7 @@
                 </div>
                 <div class="col-md-3"><label class="form-label" for="maintenance_item_name">Nama barang jika tidak terdaftar</label><input id="maintenance_item_name" name="item_name" class="form-control" maxlength="150"></div>
                 <div class="col-md-3"><label class="form-label" for="maintenance_description">Rincian pemeliharaan</label><input id="maintenance_description" name="description" class="form-control" maxlength="3000" required></div>
+                <div class="col-md-3"><label class="form-label">Kode rekening</label><input name="account_code" class="form-control" maxlength="80"></div>
                 <div class="col-md-3"><label class="form-label">Jenis service</label><input name="service_type" class="form-control" maxlength="100" placeholder="Contoh: service berkala"></div>
                 <div class="col-md-3"><label class="form-label">Keluhan / kerusakan</label><input name="complaint" class="form-control" maxlength="3000"></div>
                 <div class="col-md-3"><label class="form-label">Tindakan perbaikan</label><input name="action_taken" class="form-control" maxlength="3000"></div>
@@ -192,6 +198,8 @@
                 <div class="col-md-3"><label class="form-label" for="maintenance_reported_at">Tanggal</label><input id="maintenance_reported_at" name="reported_at" type="date" class="form-control" value="{{ today()->format('Y-m-d') }}" required></div>
                 <div class="col-md-3"><label class="form-label">Nomor BKU</label><input name="bku_number" class="form-control" maxlength="80"></div>
                 <div class="col-md-3"><label class="form-label">Nomor kwitansi</label><input name="receipt_number" class="form-control" maxlength="80"></div>
+                <div class="col-md-3"><label class="form-label">Banyaknya</label><input name="quantity" type="number" min="0.01" step="0.01" class="form-control"></div>
+                <div class="col-md-3"><label class="form-label">Harga satuan (Rp)</label><input name="unit_price" type="number" min="0" step="0.01" class="form-control"></div>
                 <div class="col-md-3"><label class="form-label">Unggah kwitansi (PDF/JPG/PNG, maks 10 MB)</label><input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control"></div>
                 <div class="col-md-3"><label class="form-label" for="maintenance_status">Status</label><select id="maintenance_status" name="status" class="form-select"><option value="menunggu">Menunggu</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option><option value="ditolak">Ditolak</option></select></div>
                 <div class="col-md-3"><label class="form-label" for="maintenance_cost">Biaya (Rp)</label><input id="maintenance_cost" name="cost" type="number" min="0" step="1000" class="form-control" value="0" required></div>
@@ -207,17 +215,25 @@
                                 <div class="fw-bold" style="color:var(--navy)">{{ $maintenance->asset_name }}</div>
                                 <div class="muted">{{ $maintenance->reported_at->format('d-m-Y') }} · Pelapor: {{ $maintenance->reporter_name ?: 'Admin' }} {{ $maintenance->reporter_phone ? '· '.$maintenance->reporter_phone : '' }}</div>
                             </div>
-                            <span class="badge text-bg-light border">{{ ucfirst($maintenance->status) }} · {{ $maintenance->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</span>
+                            <div class="d-flex align-items-start gap-2">
+                                <span class="badge text-bg-light border">{{ ucfirst($maintenance->status) }} · {{ $maintenance->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</span>
+                                <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.records.destroy', $maintenance) }}" onsubmit="return confirm('Hapus riwayat pemeliharaan ini? Data dan lampiran kwitansi akan dihapus permanen.')">
+                                    @csrf @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                                </form>
+                            </div>
                         </div>
                         <p class="small mb-1">{{ $maintenance->complaint ?: $maintenance->description }}</p>
                         @if ($maintenance->action_taken)<p class="small mb-2"><strong>Tindakan:</strong> {{ $maintenance->action_taken }}</p>@endif
                         @if ($maintenance->receipt_path)<a class="small d-inline-block mb-2" href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'maintenance', 'id' => $maintenance->id]) }}">Unduh kwitansi</a>@endif
-                        <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.records.update', $maintenance) }}" class="row g-2 align-items-end">
+                        <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.records.update', $maintenance) }}" class="row g-2 align-items-end" data-receipt-type="maintenance">
                             @csrf @method('PUT')
                             <div class="col-md-3"><label class="form-label">Tanggal</label><input name="reported_at" type="date" class="form-control form-control-sm" value="{{ $maintenance->reported_at->format('Y-m-d') }}" required></div>
+                            <div class="col-md-3"><label class="form-label">Nama produk / barang</label><input name="item_name" class="form-control form-control-sm" value="{{ $maintenance->item_name }}" maxlength="150"></div>
                             <div class="col-md-3"><label class="form-label">Jenis service</label><input name="service_type" class="form-control form-control-sm" value="{{ $maintenance->service_type }}" maxlength="100"></div>
                             <div class="col-md-3"><label class="form-label">Bengkel / teknisi</label><input name="technician" class="form-control form-control-sm" value="{{ $maintenance->technician }}" maxlength="150"></div>
                             <div class="col-md-3"><label class="form-label">Nomor BKU</label><input name="bku_number" class="form-control form-control-sm" value="{{ $maintenance->bku_number }}" maxlength="80"></div>
+                            <div class="col-md-3"><label class="form-label">Kode rekening</label><input name="account_code" class="form-control form-control-sm" value="{{ $maintenance->account_code }}" maxlength="80"></div>
                             <div class="col-md-3"><label class="form-label">Status</label><select name="status" class="form-select form-select-sm" required>
                                 <option value="menunggu" @selected($maintenance->status === 'menunggu')>Menunggu</option>
                                 <option value="diproses" @selected($maintenance->status === 'diproses')>Diproses</option>
@@ -230,6 +246,8 @@
                                 <option value="lunas" @selected($maintenance->payment_status === 'lunas')>Lunas</option>
                             </select></div>
                             <div class="col-md-2"><label class="form-label">Nomor kwitansi</label><input name="receipt_number" class="form-control form-control-sm" value="{{ $maintenance->receipt_number }}" maxlength="80"></div>
+                            <div class="col-md-2"><label class="form-label">Banyaknya</label><input name="quantity" type="number" min="0.01" step="0.01" class="form-control form-control-sm" value="{{ $maintenance->quantity }}"></div>
+                            <div class="col-md-2"><label class="form-label">Harga satuan (Rp)</label><input name="unit_price" type="number" min="0" step="0.01" class="form-control form-control-sm" value="{{ $maintenance->unit_price }}"></div>
                             <div class="col-md-3"><label class="form-label">Unggah kwitansi baru</label><input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm"></div>
                             <div class="col-md-2"><button class="btn btn-sm btn-outline-primary w-100" type="submit">Simpan</button></div>
                             <div class="col-md-6"><label class="form-label">Keluhan / kerusakan</label><textarea name="complaint" rows="2" maxlength="3000" class="form-control form-control-sm">{{ $maintenance->complaint }}</textarea></div>
@@ -245,7 +263,7 @@
 
         <section id="bbm" class="panel mb-4">
             <h2 class="panel-title">Pengelolaan BBM</h2>
-            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.fuel.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4">
+            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.fuel.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4" data-receipt-type="fuel">
                 @csrf
                 <div class="col-md-3"><label class="form-label">Kendaraan</label><select name="asset_id" class="form-select" required><option value="">Pilih kendaraan</option>@foreach ($assets->where('category', 'kendaraan') as $asset)<option value="{{ $asset->id }}">{{ $asset->name }} · {{ $asset->plate_number }}</option>@endforeach</select></div>
                 <div class="col-md-2"><label class="form-label">Tanggal pengisian</label><input name="filled_at" type="date" class="form-control" value="{{ today()->format('Y-m-d') }}" required></div>
@@ -260,7 +278,7 @@
             </form>
             <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Tanggal</th><th>Kendaraan</th><th>BBM / liter</th><th>Biaya</th><th>BKU / kwitansi</th><th>Pembayaran</th><th>Perbarui</th></tr></thead><tbody>
                 @forelse ($fuelLogs as $fuel)
-                    <tr><td>{{ $fuel->filled_at->format('d-m-Y') }}</td><td>{{ $fuel->asset->name }}<br><small class="muted">{{ $fuel->asset->plate_number }}</small></td><td>{{ $fuel->fuel_type }} · {{ $fuel->liters }} L</td><td>Rp {{ number_format((float) $fuel->cost, 0, ',', '.') }}</td><td>{{ $fuel->bku_number ?: '—' }}<br><small>{{ $fuel->receipt_number ?: '—' }}</small>@if($fuel->receipt_path)<br><a href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'fuel', 'id' => $fuel->id]) }}">Bukti</a>@endif</td><td>{{ $fuel->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</td><td><form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.fuel.update', $fuel) }}" class="d-flex flex-column gap-1">@csrf @method('PUT')<select name="payment_status" class="form-select form-select-sm"><option value="belum_dibayar" @selected($fuel->payment_status === 'belum_dibayar')>Belum dibayar</option><option value="lunas" @selected($fuel->payment_status === 'lunas')>Lunas</option></select><input name="bku_number" class="form-control form-control-sm" value="{{ $fuel->bku_number }}" placeholder="Nomor BKU"><input name="receipt_number" class="form-control form-control-sm" value="{{ $fuel->receipt_number }}" placeholder="Nomor kwitansi"><input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm"><button class="btn btn-sm btn-outline-primary">Simpan</button></form></td></tr>
+                    <tr><td>{{ $fuel->filled_at->format('d-m-Y') }}</td><td>{{ $fuel->asset->name }}<br><small class="muted">{{ $fuel->asset->plate_number }}</small></td><td>{{ $fuel->fuel_type }} · {{ $fuel->liters }} L</td><td>Rp {{ number_format((float) $fuel->cost, 0, ',', '.') }}</td><td>{{ $fuel->bku_number ?: '—' }}<br><small>{{ $fuel->receipt_number ?: '—' }}</small>@if($fuel->receipt_path)<br><a href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'fuel', 'id' => $fuel->id]) }}">Bukti</a>@endif</td><td>{{ $fuel->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</td><td><form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.fuel.update', $fuel) }}" class="d-flex flex-column gap-1" data-receipt-type="fuel">@csrf @method('PUT')<select name="payment_status" class="form-select form-select-sm"><option value="belum_dibayar" @selected($fuel->payment_status === 'belum_dibayar')>Belum dibayar</option><option value="lunas" @selected($fuel->payment_status === 'lunas')>Lunas</option></select><input name="bku_number" class="form-control form-control-sm" value="{{ $fuel->bku_number }}" placeholder="Nomor BKU"><input name="receipt_number" class="form-control form-control-sm" value="{{ $fuel->receipt_number }}" placeholder="Nomor kwitansi"><input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm"><button class="btn btn-sm btn-outline-primary">Simpan</button></form><form method="POST" action="{{ route('umpeg.pemeliharaan.admin.fuel.destroy', $fuel) }}" class="mt-1" onsubmit="return confirm('Hapus catatan BBM ini? Data dan lampiran buktinya akan dihapus permanen.')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger w-100" type="submit">Hapus</button></form></td></tr>
                 @empty
                     <tr><td colspan="7" class="text-center muted">Belum ada data BBM.</td></tr>
                 @endforelse
@@ -269,7 +287,7 @@
 
         <section class="panel mb-4">
             <h2 class="panel-title">Pengelolaan Pajak Kendaraan</h2>
-            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.taxes.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4">
+            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.taxes.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4" data-receipt-type="tax">
                 @csrf
                 <div class="col-md-3"><label class="form-label">Kendaraan</label><select name="asset_id" class="form-select" required><option value="">Pilih kendaraan</option>@foreach ($assets->where('category', 'kendaraan') as $asset)<option value="{{ $asset->id }}">{{ $asset->name }} · {{ $asset->plate_number }}</option>@endforeach</select></div>
                 <div class="col-md-2"><label class="form-label">Jenis pajak</label><input name="tax_type" class="form-control" placeholder="PKB / SWDKLLJ" required></div>
@@ -284,7 +302,29 @@
             </form>
             <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Kendaraan</th><th>Jenis pajak</th><th>Jatuh tempo</th><th>Nominal</th><th>BKU / kwitansi</th><th>Status</th><th>Perbarui</th></tr></thead><tbody>
                 @forelse ($vehicleTaxes as $tax)
-                    <tr><td>{{ $tax->asset->name }}<br><small class="muted">{{ $tax->asset->plate_number }}</small></td><td>{{ $tax->tax_type }}</td><td>{{ $tax->due_date->format('d-m-Y') }}</td><td>Rp {{ number_format((float) $tax->amount, 0, ',', '.') }}</td><td>{{ $tax->bku_number ?: '—' }}<br>{{ $tax->receipt_number ?: '—' }}@if($tax->receipt_path)<br><a href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'tax', 'id' => $tax->id]) }}">Bukti</a>@endif</td><td>{{ $tax->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</td><td><form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.taxes.update', $tax) }}" class="d-flex flex-column gap-1">@csrf @method('PUT')<select name="payment_status" class="form-select form-select-sm"><option value="belum_dibayar" @selected($tax->payment_status === 'belum_dibayar')>Belum dibayar</option><option value="lunas" @selected($tax->payment_status === 'lunas')>Lunas</option></select><input name="paid_at" type="date" class="form-control form-control-sm" value="{{ $tax->paid_at?->format('Y-m-d') }}" aria-label="Tanggal pembayaran"><input name="bku_number" class="form-control form-control-sm" value="{{ $tax->bku_number }}" placeholder="Nomor BKU"><input name="receipt_number" class="form-control form-control-sm" value="{{ $tax->receipt_number }}" placeholder="Nomor kwitansi"><input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm"><button class="btn btn-sm btn-outline-primary">Simpan</button></form></td></tr>
+                    <tr>
+                        <td>{{ $tax->asset->name }}<br><small class="muted">{{ $tax->asset->plate_number }}</small></td>
+                        <td>{{ $tax->tax_type }}</td>
+                        <td>{{ $tax->due_date->format('d-m-Y') }}</td>
+                        <td>Rp {{ number_format((float) $tax->amount, 0, ',', '.') }}</td>
+                        <td>{{ $tax->bku_number ?: '—' }}<br>{{ $tax->receipt_number ?: '—' }}@if($tax->receipt_path)<br><a href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'tax', 'id' => $tax->id]) }}">Bukti</a>@endif</td>
+                        <td>{{ $tax->payment_status === 'lunas' ? 'Lunas' : 'Belum dibayar' }}</td>
+                        <td>
+                            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.taxes.update', $tax) }}" class="d-flex flex-column gap-1" data-receipt-type="tax">
+                                @csrf @method('PUT')
+                                <select name="payment_status" class="form-select form-select-sm"><option value="belum_dibayar" @selected($tax->payment_status === 'belum_dibayar')>Belum dibayar</option><option value="lunas" @selected($tax->payment_status === 'lunas')>Lunas</option></select>
+                                <input name="paid_at" type="date" class="form-control form-control-sm" value="{{ $tax->paid_at?->format('Y-m-d') }}" aria-label="Tanggal pembayaran">
+                                <input name="bku_number" class="form-control form-control-sm" value="{{ $tax->bku_number }}" placeholder="Nomor BKU">
+                                <input name="receipt_number" class="form-control form-control-sm" value="{{ $tax->receipt_number }}" placeholder="Nomor kwitansi">
+                                <input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm">
+                                <button class="btn btn-sm btn-outline-primary">Simpan</button>
+                            </form>
+                            <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.taxes.destroy', $tax) }}" class="mt-1" onsubmit="return confirm('Hapus catatan pajak ini? Data dan lampiran buktinya akan dihapus permanen.')">
+                                @csrf @method('DELETE')
+                                <button class="btn btn-sm btn-outline-danger w-100" type="submit">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
                 @empty
                     <tr><td colspan="7" class="text-center muted">Belum ada data pajak kendaraan.</td></tr>
                 @endforelse
@@ -293,7 +333,7 @@
 
         <section id="bku" class="panel mb-4">
             <h2 class="panel-title">Administrasi BKU dan Kwitansi</h2>
-            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.bku.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4">
+            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.bku.store') }}" class="row g-2 align-items-end border rounded-3 p-3 mb-4" data-receipt-type="bku">
                 @csrf
                 <div class="col-md-2"><label class="form-label">Nomor BKU</label><input name="bku_number" class="form-control" maxlength="80" required></div>
                 <div class="col-md-2"><label class="form-label">Tanggal transaksi</label><input name="transaction_date" type="date" value="{{ today()->format('Y-m-d') }}" class="form-control" required></div>
@@ -308,7 +348,27 @@
             </form>
             <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Tanggal</th><th>Nomor BKU</th><th>Kategori / aset</th><th>Uraian</th><th>Nominal</th><th>Kwitansi</th><th>Status / aksi</th></tr></thead><tbody>
                 @forelse ($bkuTransactions as $transaction)
-                    <tr><td>{{ $transaction->transaction_date->format('d-m-Y') }}</td><td>{{ $transaction->bku_number }}</td><td>{{ ucfirst($transaction->expense_category) }}<br><small class="muted">{{ $transaction->asset?->name ?? '—' }}</small></td><td>{{ $transaction->description }}</td><td>Rp {{ number_format((float) $transaction->amount, 0, ',', '.') }}</td><td>{{ $transaction->receipt_number ?: '—' }}@if($transaction->receipt_path)<br><a href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'bku', 'id' => $transaction->id]) }}">Lihat</a>@endif</td><td><form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.bku.update', $transaction) }}" class="d-flex flex-column gap-1">@csrf @method('PUT')<select name="payment_status" class="form-select form-select-sm"><option value="belum_dibayar" @selected($transaction->payment_status === 'belum_dibayar')>Belum dibayar</option><option value="lunas" @selected($transaction->payment_status === 'lunas')>Lunas</option></select><input name="receipt_number" class="form-control form-control-sm" value="{{ $transaction->receipt_number }}" placeholder="Nomor kwitansi"><input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm"><button class="btn btn-sm btn-outline-primary">Simpan</button></form></td></tr>
+                    <tr>
+                        <td>{{ $transaction->transaction_date->format('d-m-Y') }}</td>
+                        <td>{{ $transaction->bku_number }}</td>
+                        <td>{{ ucfirst($transaction->expense_category) }}<br><small class="muted">{{ $transaction->asset?->name ?? '—' }}</small></td>
+                        <td>{{ $transaction->description }}</td>
+                        <td>Rp {{ number_format((float) $transaction->amount, 0, ',', '.') }}</td>
+                        <td>{{ $transaction->receipt_number ?: '—' }}@if($transaction->receipt_path)<br><a href="{{ route('umpeg.pemeliharaan.admin.receipts.download', ['type' => 'bku', 'id' => $transaction->id]) }}">Lihat</a>@endif</td>
+                        <td>
+                            <form method="POST" enctype="multipart/form-data" action="{{ route('umpeg.pemeliharaan.admin.bku.update', $transaction) }}" class="d-flex flex-column gap-1" data-receipt-type="bku">
+                                @csrf @method('PUT')
+                                <select name="payment_status" class="form-select form-select-sm"><option value="belum_dibayar" @selected($transaction->payment_status === 'belum_dibayar')>Belum dibayar</option><option value="lunas" @selected($transaction->payment_status === 'lunas')>Lunas</option></select>
+                                <input name="receipt_number" class="form-control form-control-sm" value="{{ $transaction->receipt_number }}" placeholder="Nomor kwitansi">
+                                <input name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm">
+                                <button class="btn btn-sm btn-outline-primary">Simpan</button>
+                            </form>
+                            <form method="POST" action="{{ route('umpeg.pemeliharaan.admin.bku.destroy', $transaction) }}" class="mt-1" onsubmit="return confirm('Hapus transaksi BKU ini? Data dan lampiran kwitansinya akan dihapus permanen.')">
+                                @csrf @method('DELETE')
+                                <button class="btn btn-sm btn-outline-danger w-100" type="submit">Hapus</button>
+                            </form>
+                        </td>
+                    </tr>
                 @empty
                     <tr><td colspan="7" class="text-center muted">Belum ada transaksi BKU.</td></tr>
                 @endforelse
@@ -325,5 +385,86 @@
             </div>
         </section>
     </main>
+    <script>
+        const receiptParserUrl = document.querySelector('[data-receipt-parser-url]')?.dataset.receiptParserUrl;
+
+        document.addEventListener('input', (event) => {
+            if (event.isTrusted && event.target.form?.matches('[data-receipt-type]')) {
+                event.target.dataset.userEdited = 'true';
+            }
+        });
+        document.addEventListener('change', (event) => {
+            if (event.isTrusted && event.target.form?.matches('[data-receipt-type]') && event.target.name !== 'receipt') {
+                event.target.dataset.userEdited = 'true';
+            }
+        });
+
+        document.querySelectorAll('form[data-receipt-type]').forEach((form) => {
+            const fileInput = form.querySelector('input[name="receipt"][type="file"]');
+            if (!fileInput) return;
+
+            const status = document.createElement('small');
+            status.className = 'text-muted';
+            status.setAttribute('role', 'status');
+            status.setAttribute('aria-live', 'polite');
+            fileInput.insertAdjacentElement('afterend', status);
+
+            fileInput.addEventListener('change', async () => {
+                const file = fileInput.files?.[0];
+                if (!file || !file.name.toLowerCase().endsWith('.pdf')) return;
+
+                status.className = 'text-muted';
+                status.textContent = 'Membaca PDF...';
+
+                const payload = new FormData();
+                payload.append('_token', form.querySelector('input[name="_token"]').value);
+                payload.append('type', form.dataset.receiptType);
+                payload.append('receipt', file);
+
+                try {
+                    const response = await fetch(receiptParserUrl, {
+                        method: 'POST',
+                        headers: { Accept: 'application/json' },
+                        body: payload,
+                    });
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        status.className = 'text-danger';
+                        status.textContent = result.message || 'PDF tidak dapat dibaca. Silakan isi data secara manual.';
+                        return;
+                    }
+
+                    Object.entries(result.data).forEach(([name, value]) => {
+                        if (name === 'asset_reference') {
+                            const assetSelect = form.elements.namedItem('asset_id');
+                            if (!assetSelect || assetSelect.dataset.userEdited === 'true') return;
+
+                            const reference = value.toLowerCase().replace(/[^a-z0-9]/g, '');
+                            const match = Array.from(assetSelect.options).find((option) =>
+                                option.textContent.toLowerCase().replace(/[^a-z0-9]/g, '').includes(reference)
+                            );
+                            if (match) assetSelect.value = match.value;
+                            return;
+                        }
+
+                        const field = form.elements.namedItem(name);
+                        if (!field || field.type === 'file' || field.dataset.userEdited === 'true') return;
+                        if (field.tagName === 'SELECT' && !Array.from(field.options).some((option) => option.value === value)) return;
+
+                        field.value = value;
+                        field.dispatchEvent(new Event('input', { bubbles: true }));
+                        field.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+
+                    status.className = 'text-success';
+                    status.textContent = result.message;
+                } catch {
+                    status.className = 'text-danger';
+                    status.textContent = 'Gagal membaca PDF. Periksa koneksi aplikasi atau isi data secara manual.';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
