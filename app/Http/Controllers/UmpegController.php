@@ -14,6 +14,7 @@ use App\Models\EbmdVehicleTax;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -96,12 +97,7 @@ class UmpegController extends Controller
             ->get();
 
         return view('umpeg.pemeliharaan-ebmd.dashboard', [
-            'vehicleCount' => EbmdAsset::where('category', 'kendaraan')->count(),
-            'electronicsCount' => EbmdAsset::where('category', 'elektronik')->count(),
-            'maintenanceCount' => EbmdMaintenance::count(),
-            'totalCost' => $this->expenseTotal(),
-            'paidTotal' => $this->expenseTotal('lunas'),
-            'unpaidTotal' => $this->expenseTotal('belum_dibayar'),
+            ...$this->maintenanceDashboardSummary(),
             'taxDueAssets' => $taxDueAssets,
             'assets' => EbmdAsset::orderBy('name')->get(['id', 'name', 'category']),
         ]);
@@ -180,12 +176,7 @@ class UmpegController extends Controller
 
         return view('umpeg.pemeliharaan-ebmd.admin.dashboard', [
             'admin' => Auth::guard('umpeg_admin')->user(),
-            'vehicleCount' => EbmdAsset::where('category', 'kendaraan')->count(),
-            'electronicsCount' => EbmdAsset::where('category', 'elektronik')->count(),
-            'maintenanceCount' => EbmdMaintenance::count(),
-            'totalCost' => $this->expenseTotal(),
-            'paidTotal' => $this->expenseTotal('lunas'),
-            'unpaidTotal' => $this->expenseTotal('belum_dibayar'),
+            ...$this->maintenanceDashboardSummary(),
             'taxDueAssets' => $taxDueAssets,
             'legacyTaxDueAssets' => EbmdAsset::where('category', 'kendaraan')
                 ->whereNotNull('tax_due_date')
@@ -278,6 +269,47 @@ class UmpegController extends Controller
         $maintenance->update($validated);
 
         return back()->with('success', 'Data pemeliharaan berhasil diperbarui.');
+    }
+
+    public function pemeliharaanWorkbookReport(Request $request)
+    {
+        $filters = $request->validate([
+            'sheet_id' => ['nullable', 'integer', Rule::exists('ebmd_maintenance_workbook_sheets', 'id')->where('report_type', 'maintenance')],
+            'row_type' => ['nullable', Rule::in(['detail', 'summary'])],
+        ]);
+
+        $sheets = DB::table('ebmd_maintenance_workbook_sheets')
+            ->where('report_type', 'maintenance')
+            ->orderBy('sheet_name')
+            ->get();
+
+        $query = DB::table('ebmd_maintenance_workbook_entries as entries')
+            ->join('ebmd_maintenance_workbook_sheets as sheets', 'sheets.id', '=', 'entries.sheet_id')
+            ->where('sheets.report_type', 'maintenance')
+            ->when($filters['sheet_id'] ?? null, fn ($query, $sheetId) => $query->where('sheets.id', $sheetId))
+            ->when($filters['row_type'] ?? null, fn ($query, $rowType) => $query->where('entries.row_type', $rowType));
+
+        $entries = $query
+            ->select([
+                'entries.*',
+                'sheets.sheet_name',
+                'sheets.fiscal_year',
+                'sheets.sub_activity_code',
+                'sheets.sub_activity_name',
+            ])
+            ->orderBy('sheets.sheet_name')
+            ->orderBy('entries.source_row')
+            ->paginate(40)
+            ->withQueryString();
+
+        return view('umpeg.pemeliharaan-ebmd.admin.workbook-report', [
+            'admin' => Auth::guard('umpeg_admin')->user(),
+            'sheets' => $sheets,
+            'entries' => $entries,
+            'filters' => $filters,
+            'import' => DB::table('ebmd_maintenance_workbook_imports')->latest('imported_at')->first(),
+            'archiveSheetCount' => DB::table('ebmd_maintenance_workbook_sheets')->where('report_type', 'other')->count(),
+        ]);
     }
 
     public function storePemeliharaanFuel(Request $request)
@@ -496,6 +528,60 @@ class UmpegController extends Controller
         $tax = EbmdVehicleTax::when($paymentStatus, fn ($query) => $query->where('payment_status', $paymentStatus))->sum('amount');
 
         return (float) $maintenance + (float) $fuel + (float) $tax;
+    }
+
+    private function maintenanceDashboardSummary(): array
+    {
+        $workbookSummary = $this->maintenanceWorkbookSummary();
+        $manualMaintenanceCount = EbmdMaintenance::count();
+
+        return [
+            'vehicleCount' => EbmdAsset::where('category', 'kendaraan')->count(),
+            'electronicsCount' => EbmdAsset::where('category', 'elektronik')->count(),
+            'maintenanceCount' => $manualMaintenanceCount + $workbookSummary['entryCount'],
+            'manualMaintenanceCount' => $manualMaintenanceCount,
+            'workbookMaintenanceCount' => $workbookSummary['entryCount'],
+            'workbookRealizedTotal' => $workbookSummary['realizedTotal'],
+            'totalCost' => $this->expenseTotal() + $workbookSummary['realizedTotal'],
+            'paidTotal' => $this->expenseTotal('lunas'),
+            'unpaidTotal' => $this->expenseTotal('belum_dibayar'),
+        ];
+    }
+
+    private function maintenanceWorkbookSummary(): array
+    {
+        $entries = DB::table('ebmd_maintenance_workbook_entries as entries')
+            ->join('ebmd_maintenance_workbook_sheets as sheets', 'sheets.id', '=', 'entries.sheet_id')
+            ->where('sheets.report_type', 'maintenance');
+
+        $entryCount = (clone $entries)
+            ->where('entries.row_type', 'detail')
+            ->count();
+
+        $accountRows = DB::table('ebmd_maintenance_workbook_entries as entries')
+            ->join('ebmd_maintenance_workbook_sheets as sheets', 'sheets.id', '=', 'entries.sheet_id')
+            ->where('sheets.report_type', 'maintenance')
+            ->where('entries.row_type', 'summary')
+            ->whereNotNull('entries.account_code')
+            ->whereNotNull('entries.realized_amount')
+            ->get(['entries.sheet_id', 'entries.account_code', 'entries.realized_amount']);
+
+        $realizedTotal = 0.0;
+
+        // Account subtotals repeat up the hierarchy, so sum only leaf codes.
+        foreach ($accountRows as $accountRow) {
+            $hasChildAccount = $accountRows->contains(fn ($candidate) => (int) $candidate->sheet_id === (int) $accountRow->sheet_id
+                && str_starts_with($candidate->account_code, $accountRow->account_code.'.'));
+
+            if (! $hasChildAccount) {
+                $realizedTotal += (float) $accountRow->realized_amount;
+            }
+        }
+
+        return [
+            'entryCount' => (int) $entryCount,
+            'realizedTotal' => (float) $realizedTotal,
+        ];
     }
 
     private function reportTypes(): array

@@ -75,11 +75,12 @@
         <section class="row g-3 mb-4" aria-label="Ringkasan data pemeliharaan">
             <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon"><i class="bi bi-car-front"></i></div><div class="stat-label">Kendaraan dinas</div><div class="stat-value">{{ number_format($vehicleCount) }}</div></div></div>
             <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon"><i class="bi bi-pc-display"></i></div><div class="stat-label">Barang elektronik</div><div class="stat-value">{{ number_format($electronicsCount) }}</div></div></div>
-            <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon"><i class="bi bi-tools"></i></div><div class="stat-label">Jumlah pemeliharaan</div><div class="stat-value">{{ number_format($maintenanceCount) }}</div></div></div>
-            <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon"><i class="bi bi-wallet2"></i></div><div class="stat-label">Total biaya pemeliharaan</div><div class="stat-value fs-5">Rp {{ number_format((float) $totalCost, 0, ',', '.') }}</div></div></div>
+            <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon"><i class="bi bi-tools"></i></div><div class="stat-label">Jumlah pemeliharaan tercatat</div><div class="stat-value">{{ number_format($maintenanceCount) }}</div><small class="muted">Manual {{ number_format($manualMaintenanceCount) }} · Excel {{ number_format($workbookMaintenanceCount) }}</small></div></div>
+            <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon"><i class="bi bi-wallet2"></i></div><div class="stat-label">Total biaya tercatat</div><div class="stat-value fs-5">Rp {{ number_format((float) $totalCost, 0, ',', '.') }}</div><small class="muted">Realisasi Excel: Rp {{ number_format((float) $workbookRealizedTotal, 0, ',', '.') }}</small></div></div>
             <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon text-success"><i class="bi bi-check-circle"></i></div><div class="stat-label">Pembayaran sudah dilakukan</div><div class="stat-value fs-5">Rp {{ number_format((float) $paidTotal, 0, ',', '.') }}</div></div></div>
             <div class="col-6 col-lg-4"><div class="stat-card"><div class="stat-icon text-danger"><i class="bi bi-hourglass-split"></i></div><div class="stat-label">Pembayaran belum dilakukan</div><div class="stat-value fs-5">Rp {{ number_format((float) $unpaidTotal, 0, ',', '.') }}</div></div></div>
         </section>
+        <p class="muted small mb-4">Status pembayaran lunas/belum dibayar hanya dihitung dari transaksi yang dicatat di sistem. Laporan Excel tidak menetapkan status pembayaran secara langsung.</p>
 
         <section class="row g-4">
             <div class="col-lg-7">

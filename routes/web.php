@@ -137,6 +137,7 @@ Route::prefix('umpeg')->name('umpeg.')->group(function () {
         Route::put('/bku/{transaction}', [UmpegController::class, 'updatePemeliharaanBku'])->name('bku.update');
         Route::get('/laporan', [UmpegController::class, 'pemeliharaanReports'])->name('reports');
         Route::get('/laporan/export', [UmpegController::class, 'exportPemeliharaanReports'])->name('reports.export');
+        Route::get('/laporan-workbook', [UmpegController::class, 'pemeliharaanWorkbookReport'])->name('workbook');
         Route::get('/lampiran/{type}/{id}', [UmpegController::class, 'downloadPemeliharaanReceipt'])->name('receipts.download');
     });
 

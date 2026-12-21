@@ -45,6 +45,7 @@
             <a href="#pajak"><i class="bi bi-calendar-check me-2"></i>Pajak Kendaraan</a>
             <a href="#bku"><i class="bi bi-receipt me-2"></i>BKU & Kwitansi</a>
             <a href="{{ route('umpeg.pemeliharaan.admin.reports') }}"><i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan</a>
+            <a href="{{ route('umpeg.pemeliharaan.admin.workbook') }}"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Realisasi Excel</a>
             <a href="{{ route('umpeg.pemeliharaan') }}" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Halaman Publik</a>
         </nav>
     </aside>
@@ -74,11 +75,12 @@
         <section id="ringkasan" class="row g-3 mb-4">
             <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-car-front stat-icon"></i><div class="stat-label mt-2">Kendaraan dinas</div><div class="stat-value">{{ number_format($vehicleCount) }}</div></div></div>
             <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-pc-display stat-icon"></i><div class="stat-label mt-2">Barang elektronik</div><div class="stat-value">{{ number_format($electronicsCount) }}</div></div></div>
-            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-tools stat-icon"></i><div class="stat-label mt-2">Jumlah pemeliharaan</div><div class="stat-value">{{ number_format($maintenanceCount) }}</div></div></div>
-            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-wallet2 stat-icon"></i><div class="stat-label mt-2">Total biaya</div><div class="stat-value">Rp {{ number_format((float) $totalCost, 0, ',', '.') }}</div></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-tools stat-icon"></i><div class="stat-label mt-2">Jumlah pemeliharaan tercatat</div><div class="stat-value">{{ number_format($maintenanceCount) }}</div><small class="muted">Manual {{ number_format($manualMaintenanceCount) }} · Excel {{ number_format($workbookMaintenanceCount) }}</small></div></div>
+            <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-wallet2 stat-icon"></i><div class="stat-label mt-2">Total biaya tercatat</div><div class="stat-value">Rp {{ number_format((float) $totalCost, 0, ',', '.') }}</div><small class="muted">Realisasi Excel: Rp {{ number_format((float) $workbookRealizedTotal, 0, ',', '.') }}</small></div></div>
             <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-check-circle text-success stat-icon"></i><div class="stat-label mt-2">Pembayaran sudah dilakukan</div><div class="stat-value">Rp {{ number_format((float) $paidTotal, 0, ',', '.') }}</div></div></div>
             <div class="col-6 col-xl-4"><div class="stat-card"><i class="bi bi-hourglass-split text-danger stat-icon"></i><div class="stat-label mt-2">Pembayaran belum dilakukan</div><div class="stat-value">Rp {{ number_format((float) $unpaidTotal, 0, ',', '.') }}</div></div></div>
         </section>
+        <p class="muted small mb-4">Status pembayaran lunas/belum dibayar hanya dihitung dari transaksi yang dicatat di sistem. Laporan Excel tidak menetapkan status pembayaran secara langsung.</p>
 
         <section id="aset" class="panel mb-4">
             <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
@@ -314,7 +316,13 @@
         </section>
 
         <section class="panel mb-4">
-            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap"><div><h2 class="panel-title mb-1">Laporan</h2><p class="muted mb-0">Filter data dan unduh sebagai CSV yang dapat dibuka di Excel.</p></div><a class="btn btn-primary" href="{{ route('umpeg.pemeliharaan.admin.reports') }}"><i class="bi bi-file-earmark-bar-graph me-1"></i>Buka Laporan</a></div>
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                <div><h2 class="panel-title mb-1">Laporan</h2><p class="muted mb-0">Filter data dan unduh sebagai CSV yang dapat dibuka di Excel.</p></div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a class="btn btn-outline-primary" href="{{ route('umpeg.pemeliharaan.admin.workbook') }}"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Realisasi dari Excel</a>
+                    <a class="btn btn-primary" href="{{ route('umpeg.pemeliharaan.admin.reports') }}"><i class="bi bi-file-earmark-bar-graph me-1"></i>Buka Laporan</a>
+                </div>
+            </div>
         </section>
     </main>
 </body>
